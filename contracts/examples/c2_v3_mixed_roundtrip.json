@@ -1,0 +1,308 @@
+{
+  "fixture_version": 1,
+  "name": "c2_v3_mixed_text_voice_image_roundtrip",
+  "target": {
+    "conversation_id": "11111111-1111-1111-1111-111111111111",
+    "remark_code": "CJCONTRACT01",
+    "rpa_session_key": "wx:rpa:v1:contract-fixture",
+    "display_name": "合同客户-CJCONTRACT01",
+    "authorization_revision": "fixture-authorization-revision"
+  },
+  "omniauto_output": {
+    "ok": true,
+    "state": "messages_ocr",
+    "sidecar_run_id": "fixture-sidecar-run",
+    "observation_schema_version": 3,
+    "authoritative_frame_source": "final_read",
+    "observations": [
+      {
+        "schema_version": 3,
+        "observation_id": "fixture-text-1",
+        "_worker_stable_id": "worker-message-1",
+        "_worker_identity_scope": "committed",
+        "_worker_committed_message": {
+          "object_type": "committed_message",
+          "worker_stable_id": "worker-message-1",
+          "commit_basis": "new_suffix",
+          "observation_id": "fixture-text-1",
+          "sender_role": "customer",
+          "message_type": "text",
+          "proof": {
+            "alignment_status": "not_required",
+            "old_tail_fully_consumed": true,
+            "new_suffix_observation_id": "fixture-text-1"
+          }
+        },
+        "row_kind": "text_bubble",
+        "sender_role": "customer",
+        "sender_role_source": "same_row_avatar",
+        "message_type": "text",
+        "voice_state": "not_voice",
+        "content_clean": "这辆车还在吗？",
+        "bubble_rect": [420, 180, 650, 226],
+        "source_message": {
+          "id": "fixture-source-text-1",
+          "type": "text",
+          "sender_role": "customer",
+          "content": "这辆车还在吗？"
+        }
+      },
+      {
+        "schema_version": 3,
+        "observation_id": "fixture-voice-1",
+        "_worker_stable_id": "worker-message-2",
+        "_worker_identity_scope": "committed",
+        "_worker_committed_message": {
+          "object_type": "committed_message",
+          "worker_stable_id": "worker-message-2",
+          "commit_basis": "confirmed_voice_action",
+          "observation_id": "fixture-voice-1",
+          "sender_role": "customer",
+          "message_type": "voice",
+        "proof": {
+          "canonical_action_id": "fixture-voice-action-1",
+          "reserved_worker_stable_id": "worker-message-2",
+          "pre_observation_id": "fixture-voice-1",
+          "trigger_observation_id": "fixture-voice-1",
+          "post_observation_id": "fixture-voice-1",
+          "selected_action_token": "fixture-voice-token-1",
+          "physical_identity_inherited_from_prepare": false,
+          "physical_action_count": 1,
+          "result_candidate_count": 1,
+          "stable_business_content_signature": "48804e95d963300168d7340497bc273fb9171e7bc7cbe7a7e6f96587f3395d05",
+          "result_screen_order": 1,
+          "binding_confirmed": true
+      }
+        },
+        "_worker_voice_action_summary": {
+          "confirmed_action_mapping": {
+            "canonical_action_id": "fixture-voice-action-1",
+          "reserved_worker_stable_id": "worker-message-2",
+          "pre_observation_id": "fixture-voice-1",
+          "trigger_observation_id": "fixture-voice-1",
+          "post_observation_id": "fixture-voice-1",
+          "selected_action_token": "fixture-voice-token-1",
+          "physical_identity_inherited_from_prepare": false,
+          "physical_action_count": 1,
+          "result_candidate_count": 1,
+          "stable_business_content_signature": "48804e95d963300168d7340497bc273fb9171e7bc7cbe7a7e6f96587f3395d05",
+          "result_screen_order": 1,
+          "binding_confirmed": true
+          }
+        },
+        "row_kind": "voice_transcript",
+        "sender_role": "customer",
+        "sender_role_source": "parent_voice",
+        "message_type": "voice",
+        "voice_state": "transcribed",
+        "content_clean": "我明天下午三点方便。",
+        "parent_voice_anchor_key": "fixture-voice-anchor-1",
+        "bubble_rect": [420, 246, 720, 304],
+        "source_message": {
+          "id": "fixture-source-voice-1",
+          "type": "voice",
+          "sender_role": "customer",
+          "content": "我明天下午三点方便。",
+          "voice_anchor_stable_key": "fixture-voice-anchor-1"
+        }
+      },
+      {
+        "schema_version": 3,
+        "observation_id": "fixture-image-1",
+        "_worker_stable_id": "worker-message-3",
+        "_worker_identity_scope": "committed",
+        "_worker_image_action_summary": {
+        "confirmed_action_mapping": {
+          "canonical_action_id": "fixture-image-action-1",
+          "reserved_worker_stable_id": "worker-message-3",
+          "pre_observation_id": "fixture-image-1",
+          "trigger_observation_id": "fixture-image-1",
+          "post_observation_id": "fixture-image-1",
+          "physical_identity_inherited_from_prepare": false,
+          "result_screen_order": 2,
+          "binding_confirmed": true
+        },
+        "image_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "result_screen_order": 2
+        },
+        "_worker_committed_message": {
+          "object_type": "committed_message",
+          "worker_stable_id": "worker-message-3",
+          "commit_basis": "confirmed_image_action",
+          "observation_id": "fixture-image-1",
+          "sender_role": "self",
+          "message_type": "image",
+      "proof": {
+        "canonical_action_id": "fixture-image-action-1",
+          "reserved_worker_stable_id": "worker-message-3",
+          "pre_observation_id": "fixture-image-1",
+          "trigger_observation_id": "fixture-image-1",
+          "post_observation_id": "fixture-image-1",
+          "physical_identity_inherited_from_prepare": false,
+          "result_screen_order": 2,
+          "binding_confirmed": true,
+          "image_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+        },
+        "row_kind": "image_bubble",
+        "sender_role": "self",
+        "sender_role_source": "same_row_avatar",
+        "message_type": "image",
+        "voice_state": "not_voice",
+        "item_state": "completed",
+        "image_physical_anchor": {
+          "sender_role": "self",
+          "preceding_stable_message": "fixture-voice-1",
+          "following_stable_message": "",
+          "occurrence_index": 0,
+          "bubble_visual_fingerprint": "dhash64:0123456789abcdef"
+        },
+        "content_clean": "销售发送了一张白色 SUV 外观图。",
+        "bubble_rect": [690, 324, 930, 500],
+        "customer_image_understanding": {
+          "schema_version": 1,
+          "enabled": true,
+          "applied": true,
+          "adoptable": true,
+          "reason": "vision_ready",
+          "provider": "https://model.example.invalid/v1",
+          "request_style": "anthropic_messages_vision",
+          "model": "doubao-seed-2-0-lite-260428",
+          "vision_summary": "销售发送了一张白色 SUV 外观图。",
+          "image_ocr_text": [],
+          "classification": {
+            "is_vehicle": true,
+            "vehicle_confidence": 0.9,
+            "unknown": false,
+            "non_vehicle_reason": ""
+          },
+          "entities": {
+            "brand_candidates": [],
+            "series_candidates": [],
+            "model_clues": [],
+            "body_type": "SUV",
+            "color": "白色",
+            "year_clues": []
+          },
+          "intent_hints": {
+            "wants_catalog_match": false,
+            "wants_similar_recommendation": false,
+            "wants_general_chat": false,
+            "needs_clarification": false
+          },
+          "bridge": {
+            "normalized_vehicle_query": "白色 SUV",
+            "brain_mode": "",
+            "catalog_lookup_mode": ""
+          },
+          "catalog_alignment": {
+            "selected_product_id": "",
+            "selected_product_name": "",
+            "alignment_confidence": 0.0,
+            "alignment_reason": "",
+            "uncertain_reason": ""
+          },
+          "audit": {
+            "latency_ms": 10,
+            "used_fallback": false,
+            "provider_error": "",
+            "retry_error": "",
+            "retry_after_non_json": false,
+            "catalog_identity_candidate_count": 0
+          }
+        },
+        "visual_bridge_input": {
+          "schema_version": 1,
+          "present": true,
+          "vision_summary": "销售发送了一张白色 SUV 外观图。",
+          "classification": {
+            "is_vehicle": true,
+            "vehicle_confidence": 0.9,
+            "unknown": false
+          },
+          "catalog_assist": {
+            "normalized_vehicle_query": "白色 SUV",
+            "candidate_names": [],
+            "exact_candidate_name": ""
+          },
+          "intent_hints": {
+            "wants_catalog_match": false,
+            "wants_similar_recommendation": false,
+            "needs_clarification": false
+          },
+          "vehicle_image_retrieval": {
+            "matched": false,
+            "candidate_names": []
+          },
+          "source_message_ids": ["fixture-image-1"]
+        },
+        "source_message": {
+          "id": "fixture-source-image-1",
+          "image_physical_anchor": {
+            "sender_role": "self",
+            "preceding_stable_message": "fixture-voice-1",
+            "following_stable_message": "",
+            "occurrence_index": 0
+          },
+          "type": "image",
+          "sender_role": "self",
+          "content": "销售发送了一张白色 SUV 外观图。"
+        }
+      }
+    ],
+    "slot_ledger_states": [
+      {
+        "observation_id": "fixture-text-1",
+        "screen_order": 1,
+        "order_source": "observation_index_fallback",
+        "row_kind": "text_bubble",
+        "source_message_key": "fixture-worker-sequence-1",
+        "origin_read_run_id": "read-shared-mixed-roundtrip",
+        "fact_scope": "current_read_run",
+        "delivery_state": "not_enqueued",
+        "item_state": "completed"
+      },
+      {
+        "observation_id": "fixture-voice-1",
+        "screen_order": 2,
+        "order_source": "observation_index_fallback",
+        "row_kind": "voice_transcript",
+        "source_message_key": "fixture-worker-sequence-2",
+        "origin_read_run_id": "read-shared-mixed-roundtrip",
+        "fact_scope": "current_read_run",
+        "delivery_state": "not_enqueued",
+        "item_state": "completed"
+      },
+      {
+        "observation_id": "fixture-image-1",
+        "screen_order": 3,
+        "order_source": "observation_index_fallback",
+        "row_kind": "image_bubble",
+        "source_message_key": "fixture-worker-sequence-3",
+        "origin_read_run_id": "read-shared-mixed-roundtrip",
+        "fact_scope": "current_read_run",
+        "delivery_state": "not_enqueued",
+        "item_state": "completed"
+      }
+    ],
+    "sequence_alignment_evidence": {
+      "pre_sequence_source": "empty_checkpoint",
+      "pre_frame_id": "checkpoint:none:11111111-1111-1111-1111-111111111111",
+      "post_frame_id": "frame:read-shared-mixed-roundtrip",
+      "alignment_status": "not_required",
+      "candidate_alignment_count": 0,
+      "matched_pairs": [],
+      "old_tail_fully_consumed": true,
+      "new_suffix_observation_ids": [
+        "fixture-text-1",
+        "fixture-voice-1",
+        "fixture-image-1"
+      ]
+    }
+  },
+  "expected_messages": [
+    {"screen_order": 1, "message_type": "text", "sender_role_hint": "customer"},
+    {"screen_order": 2, "message_type": "voice", "sender_role_hint": "customer"},
+    {"screen_order": 3, "message_type": "image", "sender_role_hint": "self"}
+  ]
+}

@@ -1,0 +1,2955 @@
+{
+  "contract_version": 3,
+  "contract_revision": "0.9.78",
+  "observation_schema_version": 3,
+  "control_schema_version": 1,
+  "client_update_contract": {
+    "release": "0.9.68",
+    "trigger": "manual_settings_check_only",
+    "eligible_runtime": "official_frozen_windows_x64_exe_delivery_package_only",
+    "fast_uat_runtime": "not_an_update_target",
+    "release_authority": "backend_worker_client_releases_published_rows",
+    "query_endpoint": "GET_/api/client-releases/latest",
+    "query_binding_requirement": "none",
+    "backend_release_record_immutability": "version_channel_platform_artifact_size_artifact_sha256_git_commit_package_manifest_sha256_manifest_signature_signature_key_id_published_at_minimum_updater_version_rollback_safe_artifact_storage_key_and_release_notes_are_immutable_after_registration_except_status_may_transition_to_withdrawn",
+    "client_download_identity": "version_channel_platform_artifact_size_artifact_sha256_git_commit_package_manifest_sha256_manifest_signature_signature_key_id_published_at_minimum_updater_version_and_rollback_safe",
+    "signed_timestamp_canonicalization": "published_at_is_signed_and_verified_as_utc_iso8601_with_exactly_six_fractional_digits_and_Z_regardless_of_transport_or_database_formatting",
+    "download_lease_rule": "each_successful_update_query_mints_a_fresh_short_lived_https_url_and_append_only_audit_row_without_mutating_release_identity",
+    "download_lease_renewal_rule": "expired_url_may_be_renewed_once_per_download_attempt_only_when_all_client_visible_download_identity_fields_match_the_original_request",
+    "withdrawal_rule": "withdrawn_release_cannot_issue_new_download_leases_and_all_existing_leases_fail_closed",
+    "single_flight": true,
+    "new_work_gate_order": "persist_local_gate_before_requesting_backend_pause_and_before_download",
+    "operator_start_during_update": "reject_locally_without_calling_backend_or_changing_run_status_until_the_update_gate_is_cleared",
+    "active_business_rule": "never_cancel_or_force_fail_current_c1_c2_c3_c4_or_recovery_flow",
+    "download_rule": "background_without_ui_lock_task_lease_or_business_database_transaction",
+    "installation_blockers": [
+      "backend_stopped_status_not_confirmed_for_bound_worker",
+      "current_task_or_task_lease",
+      "inflight_flow",
+      "ui_lock",
+      "running_sidecar_process",
+      "action_journal",
+      "waiting_ledger",
+      "c2_outbox",
+      "reply_sent_ack_or_unknown_send_result"
+    ],
+    "telemetry_installation_role": "never_blocks_install_and_survives_in_data_directory",
+    "package_verification_order": [
+      "artifact_size",
+      "artifact_sha256",
+      "ed25519_release_manifest_signature",
+      "internal_manifest_identity",
+      "internal_file_inventory_and_sha256",
+      "minimum_updater_version",
+      "rollback_safe",
+      "zip_path_safety"
+    ],
+    "forbidden_archive_entries": [
+      "absolute_path",
+      "parent_traversal",
+      "symbolic_link",
+      "device_file",
+      "path_outside_staging"
+    ],
+    "installation_process": [
+      "worker_writes_secret_free_update_plan",
+      "independent_updater_revalidates_and_writes_ready_marker",
+      "worker_exits_normally",
+      "updater_waits_old_pid",
+      "current_renamed_to_previous",
+      "staging_atomically_renamed_to_current",
+      "new_worker_started",
+      "taskrunner_c2_and_thread_monitor_enter_real_loops",
+      "runtime_liveness_is_sampled_across_a_stability_window",
+      "local_health_marker_waited_up_to_120_seconds"
+    ],
+    "local_health_requirements": [
+      "actual_version_matches_target",
+      "package_manifest_and_file_hashes_match",
+      "local_configuration_readable",
+      "sqlite_openable",
+      "binding_and_frozen_business_fields_unchanged",
+      "ui_event_loop_alive",
+      "taskrunner_c2_and_thread_monitor_entered_and_alive_without_startup_fault_for_the_minimum_stability_window"
+    ],
+    "health_rule_authority": "one_shared_pure_runtime_health_contract_consumed_by_worker_and_updater",
+    "health_marker_rule": "starting_threads_is_insufficient_marker_is_written_only_after_at_least_two_live_samples_spanning_one_second_and_is_bound_to_request_version_and_one_time_token",
+    "health_timeout_authority": "worker_reads_health_timeout_seconds_120_from_the_verified_update_plan_and_must_not_apply_a_shorter_hidden_timeout",
+    "health_external_dependencies": "backend_and_wechat_must_not_be_required",
+    "updater_process_identity": "pid_process_create_time_and_normalized_executable_path_must_all_match_before_treating_or_terminating_a_process_as_this_requests_updater_pid_alone_is_insufficient",
+    "updater_identity_unknown_rule": "if_process_identity_cannot_be_read_do_not_assume_exit_do_not_terminate_and_do_not_launch_parallel_recovery_settle_explicit_fault_after_the_total_deadline_while_preserving_the_new_work_gate",
+    "updater_result_deadline": "the_verified_plan_sets_a_180_second_total_result_deadline_that_is_never_reset_merely_because_the_updater_process_still_exists",
+    "missing_updater_result_rule": "after_the_original_updater_identity_is_confirmed_gone_or_confirmed_hung_and_safely_terminated_and_a_bounded_grace_window_expires_validate_current_directory_and_authenticated_health_to_settle_success_otherwise_launch_the_independent_updater_exactly_once_to_restore_previous_no_infinite_wait_or_parallel_directory_mutation",
+    "invalid_updater_result_rule": "corrupt_non_object_or_request_mismatched_results_settle_failed_with_result_reconciled_true_clear_only_this_requests_new_work_gate_preserve_paused_or_faulted_and_never_restore_running",
+    "rollback_rule": "on_new_start_version_exit_or_health_failure_preserve_failed_program_restore_previous_and_restart_old_worker",
+    "previous_retention_count": 1,
+    "downloaded_payload_retention": "remove_only_the_completed_or_preinstall_failed_request_download_and_staging_payload_while_preserving_control_results_and_failed_program_evidence",
+    "program_data_separation": "program_staging_and_business_data_directories_must_be_distinct",
+    "protected_local_data": [
+      "binding",
+      "configuration",
+      "sqlite_business_tables",
+      "ledger",
+      "action_journal",
+      "c2_outbox",
+      "sent_ack",
+      "fault_evidence",
+      "operator_paused_or_faulted_state"
+    ],
+    "protected_database_snapshot_rule": "versioned_frozen_business_field_sets_detect_value_or_required_field_changes_while_ignoring_new_backward_compatible_default_columns",
+    "state_restore_rule": "restore_running_only_when_pre_update_running_and_no_later_operator_pause_or_fault_otherwise_preserve_latest_state",
+    "faulted_installation_rule": "backend_confirmed_faulted_may_install_only_when_all_business_settlement_and_action_boundaries_are_clear_and_must_remain_faulted_after_restart_until_explicit_operator_start",
+    "offline_restore_rule": "start_paused_and_retry_backend_state_restore_idempotently",
+    "first_install_rule": "v0.9.59_requires_one_manual_install_then_later_versions_may_use_check_update",
+    "windows_process_gate": "at_least_one_success_case_must_start_the_actual_packaged_CheJinWorkerClient_exe_and_prove_live_taskrunner_c2_and_monitor_threads_probe_only_workers_cover_directory_switch_and_failure_rollback_only"
+  },
+  "observability_contract": {
+    "release": "0.9.58",
+    "authority": "backend_process_stage_runs_and_api_obs_02",
+    "worker_local_store_role": "bounded_offline_upload_buffer_quarantine_and_backend_authority_evidence_cache_only",
+    "business_decision_use": "forbidden",
+    "reply_send_standard_timing_boundary": "worker_monotonic_timer_from_immediately_before_sidecar_process_launch_through_sidecar_return_or_exception",
+    "reply_send_sidecar_timing_role": "internal_diagnostic_only_never_the_standard_c3_or_c4_reply_send_duration",
+    "stage_attempt_identity_rule": "each_real_retry_increments_attempt_and_uses_a_fresh_distinct_stage_run_id_that_cannot_collide_after_bounded_attempt_metadata_is_pruned",
+    "transient_delivery_failure_rule": "timeout_network_408_425_429_and_5xx_are_exponential_backoff_retryable",
+    "permanent_delivery_failure_rule": "non_retryable_4xx_contract_rejections_are_quarantined_and_never_retried",
+    "worker_buffer_limits": {
+      "max_stage_events": 5000,
+      "max_event_payload_bytes": 65536,
+      "max_total_storage_bytes": 67108864,
+      "max_process_links": 5000,
+      "max_stage_attempt_rows": 5000,
+      "max_backend_authority_snapshots": 500,
+      "max_backend_authority_snapshot_bytes": 524288
+    },
+    "business_neutrality_direct_comparison_scenarios": [
+      "c0_lead_received_and_auto_assignment",
+      "c1_add_friend",
+      "c2_message_read",
+      "c3_reply_send",
+      "c4_recall",
+      "handoff_and_feishu"
+    ],
+    "backend_authority_snapshot_rule": "successful_authenticated_upload_response_returns_backend_computed_process_run_reports_cached_locally_only_for_bounded_uat_evidence_export",
+    "standard_stage_names": [
+      "c0.lead_received",
+      "c0.lead_assigned",
+      "c1.add_friend_queued",
+      "c1.add_friend_execute",
+      "c1.friend_acceptance_wait",
+      "c2.scan",
+      "c2.read_queued",
+      "c2.target_locate",
+      "c2.message_read",
+      "c2.voice_transcription",
+      "c2.image_vision",
+      "c2.message_ingest",
+      "c3.brain_queued",
+      "c3.brain_generate",
+      "c3.pre_send_refresh",
+      "c3.reply_queued",
+      "c3.reply_send_confirm",
+      "c4.recall_wait",
+      "c4.recall_precheck",
+      "c4.brain_generate",
+      "c4.reply_queued",
+      "c4.reply_send_confirm",
+      "handoff.event_create",
+      "handoff.feishu_notify",
+      "handoff.wait_sales",
+      "handoff.close"
+    ],
+    "timing_source_inventory": [
+      {
+        "source": "backend.process_stage_runs",
+        "writers": [
+          "backend_observability_service",
+          "worker_api_obs_01"
+        ],
+        "readers": [
+          "api_obs_02"
+        ],
+        "standard_stage": "all_applicable_standard_stages",
+        "diagnostic_use": true,
+        "disposition": "keep_source"
+      },
+      {
+        "source": "worker.worker_telemetry.sqlite3",
+        "fields": [
+          "telemetry_stage_events",
+          "telemetry_process_links",
+          "telemetry_stage_attempts",
+          "telemetry_authority_snapshots",
+          "upload_attempt_count",
+          "delivery_state",
+          "quarantine_metadata"
+        ],
+        "writers": [
+          "worker_telemetry"
+        ],
+        "readers": [
+          "worker_telemetry_uploader",
+          "new_evidence_pending_quarantine_and_backend_authority_snapshot"
+        ],
+        "standard_stage": "all_worker_emitted_standard_stages",
+        "diagnostic_use": true,
+        "disposition": "keep_source"
+      },
+      {
+        "source": "worker.task_runner.flow_timing.phases",
+        "fields": [
+          "name",
+          "duration_seconds",
+          "completed",
+          "failed",
+          "error_code"
+        ],
+        "writers": [
+          "task_runner_c2_read"
+        ],
+        "readers": [
+          "enqueue_c2_flow_timing_stages"
+        ],
+        "standard_stage": "c2.target_locate|c2.message_read|c2.voice_transcription|c2.image_vision",
+        "diagnostic_use": true,
+        "disposition": "map_once"
+      },
+      {
+        "source": "worker.c2_message_read_timing_and_ingest_evidence_timing",
+        "writers": [
+          "task_runner_c2_read"
+        ],
+        "readers": [
+          "legacy_uat_timing_projection"
+        ],
+        "standard_stage": "none_after_standard_mapping",
+        "diagnostic_use": false,
+        "disposition": "delete_duplicate"
+      },
+      {
+        "source": "sidecar.timing_timing_ms_ocr_total_duration_ms",
+        "writers": [
+          "omniauto_sidecar"
+        ],
+        "readers": [
+          "worker_standard_mapper",
+          "incident_diagnostics"
+        ],
+        "standard_stage": "source_for_owning_non_reply_send_stage_and_internal_diagnostic_for_reply_send",
+        "diagnostic_use": true,
+        "disposition": "keep_source"
+      },
+      {
+        "source": "worker.sidecar_standard_stage_mapping",
+        "writers": [
+          "worker_standard_mapper"
+        ],
+        "readers": [
+          "worker_telemetry_uploader"
+        ],
+        "standard_stage": "owning_non_reply_send_c1_c2_c3_or_c4_stage",
+        "diagnostic_use": false,
+        "disposition": "map_once"
+      },
+      {
+        "source": "brain.stage_timings_stage_timeline_latency_trace",
+        "writers": [
+          "omniauto_brain"
+        ],
+        "readers": [
+          "brain_adapter_diagnostics",
+          "incident_diagnostics"
+        ],
+        "standard_stage": "source_for_c3.brain_generate|c4.brain_generate",
+        "diagnostic_use": true,
+        "disposition": "keep_source"
+      },
+      {
+        "source": "adapter.brain_standard_stage_mapping",
+        "writers": [
+          "brain_adapter"
+        ],
+        "readers": [
+          "backend.process_stage_runs"
+        ],
+        "standard_stage": "c3.brain_generate|c4.brain_generate",
+        "diagnostic_use": false,
+        "disposition": "map_once"
+      },
+      {
+        "source": "vision.duration_ms_total_duration_ms",
+        "writers": [
+          "omniauto_vision"
+        ],
+        "readers": [
+          "worker_standard_mapper",
+          "incident_diagnostics"
+        ],
+        "standard_stage": "source_for_c2.image_vision",
+        "diagnostic_use": true,
+        "disposition": "keep_source"
+      },
+      {
+        "source": "worker.vision_standard_stage_mapping",
+        "writers": [
+          "worker_standard_mapper"
+        ],
+        "readers": [
+          "worker_telemetry_uploader"
+        ],
+        "standard_stage": "c2.image_vision",
+        "diagnostic_use": false,
+        "disposition": "map_once"
+      },
+      {
+        "source": "add_friend_and_send_action_timing",
+        "fields": [
+          "timing_ms",
+          "timing",
+          "send_timing",
+          "send_observability"
+        ],
+        "writers": [
+          "omniauto_add_friend",
+          "omniauto_send"
+        ],
+        "readers": [
+          "worker_standard_mapper",
+          "incident_diagnostics"
+        ],
+        "standard_stage": "source_for_c1.add_friend_execute_and_internal_diagnostic_only_for_reply_send",
+        "diagnostic_use": true,
+        "disposition": "keep_source"
+      },
+      {
+        "source": "worker.add_friend_stage_perf_counter",
+        "writers": [
+          "worker_stage_timer"
+        ],
+        "readers": [
+          "worker_telemetry_uploader"
+        ],
+        "standard_stage": "c1.add_friend_execute",
+        "diagnostic_use": false,
+        "disposition": "map_once"
+      },
+      {
+        "source": "worker.reply_send_outer_stage_timer",
+        "writers": [
+          "worker_stage_timer"
+        ],
+        "readers": [
+          "worker_telemetry_uploader"
+        ],
+        "standard_stage": "c3.reply_send_confirm|c4.reply_send_confirm",
+        "diagnostic_use": false,
+        "disposition": "map_once"
+      },
+      {
+        "source": "published_legacy_uat_timing_files",
+        "fields": [
+          "timing/flow_timing.json",
+          "timing/brain.json",
+          "timing/send_confirm_ocr.json"
+        ],
+        "writers": [
+          "released_pre_1_1_evidence_collectors"
+        ],
+        "readers": [
+          "legacy_incident_tools_only"
+        ],
+        "standard_stage": "none",
+        "diagnostic_use": true,
+        "disposition": "history_read_only"
+      }
+    ],
+    "new_evidence_rule": "bounded_backend_authority_snapshots_plus_pending_and_quarantined_worker_delivery_evidence_without_local_report_recalculation",
+    "legacy_timing_files_new_write": "forbidden"
+  },
+  "private_multiline_text_grouping_contract": {
+    "release": "0.9.57",
+    "owner": "omniauto_sidecar",
+    "scope": "same_current_screenshot_private_chat_ordinary_text_only",
+    "processing_order": [
+      "filter_non_message_ui_and_non_text_structures",
+      "collect_same_row_explicit_avatar_evidence_and_weak_geometry_diagnostics",
+      "group_ocr_lines_into_one_physical_text_bubble",
+      "lock_the_group_role_from_one_unique_explicit_avatar_component",
+      "emit_one_complete_text_observation"
+    ],
+    "required_anchor_roles": [
+      "customer",
+      "self"
+    ],
+    "explicit_avatar_required": true,
+    "conflicting_or_multiple_avatar_components_behavior": "do_not_merge",
+    "continuation_rule_owner": "reuse_the_single_v0_9_56_sidecar_text_continuation_rule_without_a_second_threshold_set",
+    "continuation_function": "message_line_continues_anchored_text_bubble",
+    "continuation_vertical_gap_rule": "-4px<=current.top-previous.bottom<=max(8px,min(14px,max(previous_text_height,current_text_height)*0.65))",
+    "continuation_edge_rule": "customer_and_self_ocr_text_left_edge_absolute_difference<=32px",
+    "same_viewport_and_role_column_required": true,
+    "weak_geometry_role_behavior": "diagnostic_only_never_overrides_the_unique_explicit_avatar_anchor",
+    "content_raw_ocr_rule": "preserve_every_grouped_ocr_line_without_truncation_summary_or_rewrite",
+    "excluded_row_kinds": [
+      "voice_bubble",
+      "voice_transcript",
+      "image_bubble",
+      "system_message",
+      "call_event",
+      "file_card",
+      "quote_card",
+      "timestamp",
+      "input_text",
+      "ui_text"
+    ],
+    "group_chat_behavior": "forbidden",
+    "worker_behavior": "validate_contract_duplicates_conflicts_and_cross_frame_order_without_second_line_grouping_or_sender_inference",
+    "backend_behavior": "persist_dedupe_and_settle_without_second_line_grouping_or_sender_inference",
+    "coordinate_lifetime": "current_screenshot_grouping_diagnostics_only_never_durable_identity_or_cross_frame_continuity",
+    "frame_avatar_evidence_contract": {
+      "release": "0.9.64",
+      "owner": "omniauto_sidecar_single_raw_frame_avatar_table",
+      "consumers": [
+        "text",
+        "voice",
+        "image"
+      ],
+      "search_columns": "derived_from_valid_current_chat_layout_and_dpi_not_each_ocr_row",
+      "candidate_rule": "independent_outer_boundary_background_isolation_and_plausible_scale_never_union_of_search_region_pixels_or_square_shape_alone",
+      "interior_rule": "white_space_and_disconnected_internal_colours_do_not_invalidate_a_confirmed_outer_boundary",
+      "original_frame_rule": "enhanced_cropped_and_same_image_full_ocr_reuse_one_raw_image_table_after_mapping_coordinates_back",
+      "lifetime": "new_frame_new_table_no_cross_frame_component_identity",
+      "absence_rule": "valid_completed_detection_without_relevant_unresolved_candidate_only",
+      "unresolved_rule": "invalid_frame_or_layout_clipped_candidate_detector_exception_or_conflicting_association_is_technical_failure_not_absence",
+      "error_code": "C2_AVATAR_EVIDENCE_INVALID",
+      "noise_rule": "positively_excluded_bubble_or_window_edge_noise_does_not_block_ordinary_continuation",
+      "unchanged": [
+        "text_continuation_tolerances",
+        "cross_frame_identity",
+        "media_orchestration",
+        "six_read_only_send_confirmations",
+        "send_match_threshold",
+        "unknown_ack_no_resend"
+      ]
+    },
+    "forbidden_shortcuts": [
+      "duplicated_or_modified_text_continuation_thresholds",
+      "avatar_free_private_role_generation",
+      "worker_compensating_line_merge",
+      "backend_compensating_line_merge"
+    ]
+  },
+  "performance_fast_path_contract": {
+    "release": "0.9.57",
+    "business_semantics_unchanged": true,
+    "flags": [
+      "CHEJIN_TASK_SAFE_WAKE_ENABLED",
+      "CHEJIN_C2_LOCATE_FRAME_REUSE_ENABLED",
+      "CHEJIN_C3_PRE_SEND_ROI_REUSE_ENABLED",
+      "CHEJIN_C3_SEND_FRAME_LOCAL_REUSE_ENABLED"
+    ],
+    "required_diagnostics": [
+      "fast_path_attempted",
+      "fast_path_used",
+      "fallback_reason",
+      "frame_digest_equal",
+      "ocr_call_count",
+      "ocr_total_duration_ms"
+    ],
+    "locate_reuse_rule": "only a fresh frame with identical hwnd, geometry, dpi, and sidebar pixel digest may reuse the immutable visible scan candidate; the full screenshot digest remains bound diagnostic evidence, and every click still requires a fresh strict private-title confirmation",
+    "pre_send_rule": "the post-Brain pre_send_refresh must use a fresh physical frame; validators may share only immutable observations from that exact frame",
+    "send_frame_rule": "S0, S1, and S2 are distinct physical captures; OCR and calculations may be shared only within one frame",
+    "fallback_rule": "missing, conflicting, or unequal evidence executes the 0.9.10 full path without changing business state",
+    "formal_flag_rule": "all ROI and same-transaction locate optimizations are controlled only by the three declared CHEJIN flags; disabling them restores the prior full-frame and separate-search paths",
+    "pre_send_same_frame_full_ocr_rule": "when title message role content or sequence evidence from ROI OCR is insufficient the exact persisted screenshot must receive one authenticated full-window OCR before any passive reread may capture a newer frame",
+    "pre_send_same_frame_binding_rule": "the full-window replay must preserve the original frame_id and verify hwnd geometry dpi artifact path and decoded pixel sha256 before OCR; failure is zero action",
+    "sidebar_search_safety_rule": "sidebar ROI may identify a candidate only; login overlays central dialogs and whole-window blocking state must be decided from full-window OCR of the exact same screenshot"
+  },
+  "startup_layout_calibration_contract": {
+    "schema_version": "0.9.57",
+    "owner": "omniauto",
+    "worker_role": "persist_path_transport_contract_validation_and_execution_only",
+    "single_runtime_path": true,
+    "capture_mode": "client_area",
+    "forbidden_capture_modes": [
+      "print_window",
+      "desktop_fullscreen",
+      "offscreen"
+    ],
+    "required_fields": [
+      "calibration_id",
+      "schema_version",
+      "hwnd",
+      "process_id",
+      "window_rect",
+      "client_rect",
+      "client_screen_origin",
+      "dpi_scale",
+      "image_width",
+      "image_height",
+      "capture_mode",
+      "left_nav_bounds",
+      "sidebar_bounds",
+      "sidebar_header_bounds",
+      "session_list_bounds",
+      "chat_header_bounds",
+      "message_viewport_bounds",
+      "toolbar_bounds",
+      "input_bounds",
+      "anchors",
+      "confidence",
+      "conflicts",
+      "calibrated_at",
+      "executable"
+    ],
+    "normalization_profiles": {
+      "100%": [
+        800,
+        852
+      ],
+      "125%": [
+        1000,
+        1065
+      ],
+      "150%": [
+        1200,
+        1278
+      ],
+      "other": "round([800,852] * dpi_scale)"
+    },
+    "position_rule": "current_monitor.work_area.origin + round([12,12] * dpi_scale)",
+    "minimum_actual_client_size": [
+      700,
+      720
+    ],
+    "reference_map_revision": "gray-v0.9.20-region-local",
+    "business_frame_identity_field": "frame_id",
+    "calibration_identity_field": "calibration_id",
+    "passive_state_action": "calibration-status",
+    "passive_state_action_rule": "manual_diagnostic_only_zero_screenshot_zero_ocr_zero_click_zero_window_mutation_and_never_a_per_transaction_business_gate",
+    "startup_normalization_rule": "normalize_once_after_wechat_appears_then_status_and_heartbeat_are_passive",
+    "startup_dpi_awareness_rule": "query_actual_process_awareness_and_require_per_monitor_aware_before_normalization_or_calibration",
+    "startup_dpi_awareness_failure_rule": "WECHAT_UI_STARTUP_CALIBRATION_FAILED_zero_click_and_never_silently_continue",
+    "runtime_change_rule": "never_poll_or_compare_window_geometry_size_or_dpi_per_transaction; only an already_available_windows_event_may_invalidate_the_map_and_prompt_restart",
+    "inflight_change_rule": "no_worker_geometry_gate; an already_invalidated_map_settles_via_existing_journal_outbox_sent_ack_without_new_ui_actions",
+    "business_window_rule": "c1_c2_c3_c4_never_move_resize_restore_or_normalize_wechat",
+    "business_entry_rule": "select_primary_visible_main_window_then_activate_window_then_original_gray_v0_9_20_dispatch",
+    "calibration_owner_rule": "selected_visible_hwnd_must_equal_calibration_hwnd_before_map_consumption",
+    "business_geometry_gate_rule": "forbidden_to_compare_window_rect_client_size_or_dpi_again_at_worker_transaction_entry_or_sidecar_business_dispatch",
+    "popup_foreground_rule": "wechat_menu_dialog_and_form_hwnds_must_not_be_rejected_by_main_hwnd_foreground_equality",
+    "input_click_surface_rule": "physical_input_focus_and_clicks_use_the_full_calibrated_input_bounds",
+    "input_text_detection_rule": "draft_ocr_and_visual_text_detection_use_a_calibrated_proportional_inner_roi_that_excludes_the_bottom_toolbar; toolbar_pixels_never_establish_a_draft_but_text_shaped_pixels_inside_the_text_roi_do",
+    "failure_error_code": "WECHAT_UI_STARTUP_CALIBRATION_FAILED",
+    "failure_rule": "zero_wechat_clicks_no_message_fact_no_brain_no_business_handoff"
+  },
+  "runtime_control_contract": {
+    "local_settings_key": "runtime_control_v1",
+    "flow_kinds": [
+      "task",
+      "c2_read",
+      "chat_reply"
+    ],
+    "backend_states": [
+      "active",
+      "draining"
+    ],
+    "continuation_header": "X-Inflight-Flow-Id",
+    "start_scope": {
+      "c2_read_required_fields": [
+        "conversation_id",
+        "unread_generation",
+        "authorization_revision"
+      ],
+      "conversation_id_rule": "every_scoped_c2_or_c3_flow_must_be_bound_to_the_authorized_conversation_before_any_recovery_hold_or_recall_transition",
+      "unread_generation_rule": "c2_read_must_carry_the_exact_backend_issued_unread_generation"
+    },
+    "lead_followup_eligibility": {
+      "owner": "backend",
+      "block_reason": "LEAD_INVALID",
+      "command_http_status": 409,
+      "query_behavior": "allowed=false; no new target or action permit",
+      "invalidation_rule": "lock Lead before downstream rows; increment binding revision once per transition; preserve configured listening and Handoff",
+      "settlement_rule": "original registered Flow and revoked revision may settle only original facts; no new Brain, reply or physical action",
+      "worker_rule": "business cancellation; no fault, handoff or locate cooldown; finish read_cancelled only after pending Journal Ledger Outbox and sent_ack are settled",
+      "restore_rule": "new revision and authoritative reread; never revive old Task, ReplyAction or authorization"
+    },
+    "pause_rule": "reject_new_work_and_allow_only_the_exact_registered_flow_to_settle",
+    "emergency_stop_rule": "prevent_every_not_yet_started_wechat_ui_action",
+    "finish_request": {
+      "required_fields": [
+        "flow_id",
+        "terminal_kind"
+      ],
+      "terminal_kinds": [
+        "task_terminal",
+        "read_confirmed",
+        "retry_required",
+        "failed_before_message_action",
+        "read_failed_no_fact",
+        "read_cancelled",
+        "technical_failed"
+      ],
+      "conversation_id_rule": "required_for_c2_read_and_null_for_task_terminal",
+      "error_code_rule": "required_for_retry_required_failed_before_message_action_read_failed_no_fact_read_cancelled_and_technical_failed",
+      "backend_proof_rule": "read_cancelled requires LEAD_INVALID and the same registered Flow revocation audit plus completed original action settlement; task_terminal_requires_a_terminal_task; read_confirmed_requires_matching last_read_run_id plus completed_at and new_facts_or_no_change; retry_required_requires_matching last_read_run_id plus completed_at retry_required and the backend reread schedule; failed_before_message_action requires no attempted message read and no message fact; read_failed_no_fact requires an attempted read with no trusted message fact; technical_failed requires matching backend technical_failed plus faulted Worker; every non_success terminal requires an audit log",
+      "local_proof_rule": "every terminal kind requires the UI lock plus same-flow pending Outbox, Ledger, ActionJournal, and sent_ack to be settled; both no-fact failure terminals additionally forbid any same-flow Outbox, Ledger, or Journal artifact"
+    },
+    "local_atomicity_rule": "request_pause, clear_pause, begin_flow, and finish_flow must read, validate, and update runtime_control_v1 in one SQLite BEGIN IMMEDIATE transaction",
+    "row_lock_rule": "Lead_first_then_each_business_path_preserves_its_existing_relative_downstream_lock_order; recovery_and_recall_then_WechatSessionBinding_Worker_Conversation_open_HandoffEvent; read_targets_must_refresh_the_Worker_under_that_lock_even_after_its_route_level_check",
+    "faulted_sticky_rule": "faulted_is_a_persisted_local_authority_and_must_never_be_downgraded_to_paused_by_heartbeat_restart_reconciliation_backend_sync_failure_or_any_central_pause_helper;_only_an_explicit_successful_operator_start_transition_may_clear_it",
+    "confirmed_media_reconciliation_rule": "one_confirmed_physical_voice_or_image_action_journal_may_repair_only_the_same_origin_read_run_same_message_type_same_source_key_failed_waiting_ledger_before_backend_ack;_the_previous_failed_result_remains_nested_audit_evidence_and_confirmed_or_already_completed_facts_are_immutable",
+    "confirmed_journal_archive_retry_rule": "after_backend_or_ledger_confirmation_a_transient_windows_file_lock_while_archiving_the_exact_action_journal_keeps_the_old_flow_and_retries_archive_on_the_next_tick_with_zero_repeat_http_or_wechat_action",
+    "restart_fault_sync_rule": "a_permanent_restart_reconciliation_conflict_is_persisted_before_remote_status_or_flow_finish_calls;_network_failure_keeps_heartbeat_and_ui_faulted_while_retrying_only_remote_settlement"
+  },
+  "ai_reply_boundary_contract": {
+    "read_reason": "recent_ai_sent",
+    "required_fields": [
+      "reply_action_id",
+      "sent_at",
+      "reply_text_hash"
+    ],
+    "boundary_relations": [
+      "before_or_equal",
+      "after",
+      "unknown"
+    ],
+    "recoverable_gate_codes": [
+      "MESSAGE_IDENTITY_UNCONFIRMED",
+      "MESSAGE_CROSS_ROUND_IDENTITY_AMBIGUOUS",
+      "C2_MESSAGE_HISTORY_GAP"
+    ],
+    "eligibility_rule": "recent_ai_sent_with_all_required_boundary_fields_enables_reply_suffix_boundary_classification; generic_identity_unresolved_recovery_remains_mandatory_without_an_ai_boundary",
+    "generic_recovery_gate_codes": [
+      "MESSAGE_IDENTITY_UNCONFIRMED",
+      "MESSAGE_CROSS_ROUND_IDENTITY_AMBIGUOUS",
+      "C2_MESSAGE_HISTORY_GAP"
+    ],
+    "generic_recovery_rule": "only the listed conversation/message-history identity gates enter one conversation-local hold for at most two distinct passive stable rereads or 120 seconds before one idempotent handoff; media action invariant failures are technical failures and are never recovery or handoff gates",
+    "gate_key_rule": "sha256(conversation_id + '|' + reply_action_id + '|' + gate_identity_key + '|' + '|'.join(sorted(all_recoverable_codes)) + '|' + gate_scope + '|' + origin_unread_generation)",
+    "hold_scope_fields": [
+      "gate_key",
+      "gate_identity_key",
+      "originating_read_run_id",
+      "origin_unread_generation",
+      "first_seen_at",
+      "recovery_attempt_count",
+      "last_counted_read_run_id"
+    ],
+    "flow_interlock_rule": "a_newer_unread_generation_or_same_conversation_C2_or_C3_flow_suspends_the_old_hold; authorization_media_continuation_ingest_heartbeat_and_C4_are_forbidden_to_expire_it_while_that_flow_or_its_Journal_Ledger_Outbox_is_unsettled",
+    "flow_terminal_rule": "only_after_the_scoped_flow_terminal_may_one_deferred_resolved_same_identity_or_different_identity_transition_be_applied; same_identity_preserves_first_seen_at_and_counts_the_read_once; different_identity_supersedes_the_old_gate_and_starts_at_count_zero_with_a_new_first_seen_at",
+    "same_gate_rule": "same_gate_requires_both_gate_identity_key_and_origin_unread_generation_to_match; an_identical_error_fingerprint_in_a_new_unread_generation_is_a_new_hold_with_count_zero_and_a_new_first_seen_at",
+    "c3_terminal_rule": "a_terminal_C3_flow_without_a_new_C2_identity_decision_resumes_the_exact_suspended_hold_with_its_original_first_seen_at_then_may_evaluate_expiry; it_must_never_leave_the_hold_permanently_suspended_or_reset_the_timer",
+    "paused_worker_rule": "a_non_running_worker_must_never_expire_or_escalate_a_hold; a_flow_terminal_while_paused_preserves_suspended_evidence_and_schedules_one_authoritative_reread_before_any_expiry_check_after_manual_resume",
+    "scheduler_run_status_rule": "after_locking_all_candidate_bindings_then_locking_and_refreshing_the_Worker_row_read_targets_must_return_no_targets_when_run_status_is_not_running_before_binding_degrade_timer_expiry_C4_transition_or_read_dispatch",
+    "legacy_hold_rule": "a_pre_0_9_52_hold_missing_origin_unread_generation_or_gate_identity_key_can_never_handoff_from_its_old_timestamp_and_requires_one_current_authoritative_read",
+    "lightweight_authorization_rule": "read_authorization_is_validation_only_and_must_not_expire_a_hold_prepare_recall_or_create_any_business_terminal",
+    "scheduler_priority": [
+      "registered_inflight_flow",
+      "new_unread_generation",
+      "same_generation_bounded_reread",
+      "due_recovery_hold",
+      "c4_recall"
+    ],
+    "c4_interlock_rule": "recall_precheck_is_forbidden_while_the_conversation_has_pending_unread_or_a_scoped_C2_or_C3_flow; a_new_customer_fact_cancels_the_due_recall",
+    "relation_rule": "aggregate every recoverable gate: any after wins, otherwise any unknown wins, otherwise before_or_equal",
+    "attempt_rule": "discovery_or_checkpoint_merge_establishes_the_hold_without_consuming_an_attempt; only_a_different_read_run_stable_reread_counts; duplicate_transport_pause_offline_and_timeout_do_not_count",
+    "unknown_rule": "after_two_real_attempts an unresolved reply-suffix unknown creates one idempotent handoff",
+    "no_new_message_rule": "no_change_and_keep_waiting_user_reply"
+  },
+  "unread_generation_contract": {
+    "owner": "backend",
+    "current_field": "unread_generation",
+    "consumed_field": "consumed_unread_generation",
+    "request_field": "unread_generation",
+    "result_generation_field": "last_read_result_unread_generation",
+    "new_generation_evidence": [
+      "normalized_message_preview",
+      "preview_time",
+      "reliable_message_observation_id",
+      "observed_unread_false_then_true"
+    ],
+    "forbidden_generation_evidence": [
+      "absolute_coordinates",
+      "row_y_bucket",
+      "unread_badge_bounds",
+      "whole_row_fingerprint"
+    ],
+    "completion_rule": "consume_only_the_generation_carried_by_the_authorized_read_after_a_complete_no_change_new_facts_or_terminal_media_result",
+    "complete_viewport_no_change_rule": "a_same_frame_authoritative_viewport_with_valid_tail_complete_guard_observations_and_business_projection_is_conclusive_no_change_even_when_no_new_message_is_ingested",
+    "inconclusive_read_rule": "text_may_be_ingested_but_any_still_unresolved_media_or_untrusted_viewport_returns_retry_required_preserves_consumed_unread_generation_and_finishes_the_current_transport_flow_only_after_the_backend_receipt_is_confirmed",
+    "inconclusive_error_code": "C2_UNREAD_RESULT_INCONCLUSIVE",
+    "inconclusive_max_authoritative_reads": 2,
+    "inconclusive_attempt_scope_rule": "retry_required_and_the_two_read_limit_are_counted_per_unread_generation; a_new_generation_bypasses_the_previous_generation_retry_cooldown_and_starts_its_own_first_attempt",
+    "inconclusive_terminal_result": "technical_failed",
+    "inconclusive_terminal_error_code": "C2_UNREAD_RESULT_REPEATEDLY_INCONCLUSIVE",
+    "bounded_identity_recovery_rule": "an_existing_recoverable_hold_keeps_its_own_distinct_reread_limit_and_terminal_handoff;_generic_inconclusive_counting_must_not_preempt_that_state_machine_and_the_terminal_handoff_consumes_the_authorized_generation",
+    "worker_retry_cooldown_rule": "retry_required_is_a_confirmed_backend_reread_schedule_and_must_not_add_the_worker_local_failure_or_success_cooldown",
+    "terminal_media_rule": "a_formally_persisted_media_success_or_failure_with_its_required_batch_or_handoff_settlement_is_conclusive_and_consumes_the_authorized_generation",
+    "conclusive_duplicate_rule": "a_non_gated_complete_message_set_may_consume_the_generation_even_when_every_message_is_an_idempotent_duplicate",
+    "same_generation_rule": "a_repeated_visible_badge_for_the_same_semantic_evidence_must_not_reset_read_backoff",
+    "identical_preview_rule": "when_a_new_generation_cannot_be_proven_from_stable_evidence_wait_until_the_normal_read_due_time"
+  },
+  "sender_roles": [
+    "customer",
+    "self",
+    "system",
+    "unknown"
+  ],
+  "message_types": [
+    "text",
+    "image",
+    "voice",
+    "system",
+    "file",
+    "unknown"
+  ],
+  "row_kinds": [
+    "text_bubble",
+    "voice_bubble",
+    "voice_transcript",
+    "image_bubble",
+    "system_message",
+    "call_event",
+    "system_banner",
+    "unknown"
+  ],
+  "ingestible_row_kinds": [
+    "text_bubble",
+    "voice_transcript",
+    "image_bubble",
+    "system_message"
+  ],
+  "chat_message_row_kinds": [
+    "text_bubble",
+    "voice_transcript",
+    "image_bubble"
+  ],
+  "voice_states": [
+    "not_voice",
+    "untranscribed",
+    "transcribed"
+  ],
+  "action_phases": [
+    "not_attempted",
+    "cancelled_before_trigger",
+    "trigger_attempted",
+    "failed",
+    "confirmed",
+    "quarantined"
+  ],
+  "action_result_contract": {
+    "send": {
+      "not_attempted": "failed",
+      "trigger_attempted": "unknown",
+      "confirmed": "sent"
+    },
+    "voice": {
+      "not_attempted": "failed",
+      "cancelled_before_trigger": "failed",
+      "trigger_attempted": "failed",
+      "failed": "failed",
+      "confirmed": "completed",
+      "quarantined": "failed"
+    },
+    "image": {
+      "not_attempted": "failed",
+      "trigger_attempted": "failed",
+      "confirmed": "completed"
+    },
+    "unknown_error_codes": {
+      "send": "SEND_RESULT_UNKNOWN",
+      "voice": "VOICE_TRANSCRIBE_RESULT_UNKNOWN",
+      "image": "IMAGE_COPY_RESULT_UNKNOWN"
+    },
+    "missing_phase_fallback": "trigger_attempted",
+    "business_completion": {
+      "send": {
+        "completed_states": [
+          "sent"
+        ],
+        "unconfirmed_result": "unknown",
+        "unconfirmed_error_code": "SEND_RESULT_UNKNOWN"
+      },
+      "voice": {
+        "completed_states": [
+          "completed"
+        ],
+        "unconfirmed_result": "failed",
+        "unconfirmed_error_code": "VOICE_TRANSCRIBE_RESULT_UNCONFIRMED"
+      },
+      "image": {
+        "completed_states": [
+          "completed"
+        ],
+        "unconfirmed_result": "failed",
+        "unconfirmed_error_code": "IMAGE_UNDERSTANDING_RESULT_UNCONFIRMED"
+      }
+    },
+    "rule": "OmniAuto owns action_phase and raw evidence; Worker is the only owner of result mapping. A missing per-item phase is conservatively treated as trigger_attempted and can never authorize a repeated physical action."
+  },
+  "item_outcome_contract": {
+    "key_field": "source_message_key",
+    "terminal_results": [
+      "completed",
+      "failed"
+    ],
+    "merge_rule": "completed and failed outcomes are monotonic; later empty or partial results cannot erase prior outcomes",
+    "conflict_rule": "a source_message_key cannot change terminal result inside one flow"
+  },
+  "sender_role_sources": [
+    "same_row_avatar",
+    "parent_voice",
+    "system",
+    "unknown"
+  ],
+  "item_states": [
+    "completed",
+    "failed"
+  ],
+  "flow_states": [
+    "completed",
+    "partial",
+    "failed",
+    "cancelled"
+  ],
+  "reply_text_contract": {
+    "owner": "shared_machine_contract",
+    "normalization": "unicode_whitespace_collapse",
+    "hash": "sha256_utf8_canonical_text",
+    "backend_behavior": "issue_only_canonical_text_and_hash",
+    "worker_behavior": "reject_noncanonical_claim_and_ack_exact_hash"
+  },
+  "message_identity_text_contract": {
+    "owner": "shared_machine_contract",
+    "normalization": "legacy_preserving_visual_cjk_line_wrap",
+    "hash": "sha256_utf8_canonical_identity_text",
+    "line_wrap_behavior": "remove_visual_newline_adjacent_to_east_asian_text_or_punctuation",
+    "horizontal_whitespace_behavior": "collapse_to_single_space",
+    "upgrade_behavior": "unwrapped_legacy_hashes_remain_unchanged",
+    "backend_behavior": "persist_checkpoint_hash_from_canonical_identity_text",
+    "worker_behavior": "align_cross_round_text_from_canonical_identity_text"
+  },
+  "message_limits": {
+    "content_max_chars": 20000,
+    "raw_payload_max_bytes": 262144,
+    "batch_max_items": 200,
+    "ingest_max_bytes": 2097152,
+    "split_target_bytes": 1572864,
+    "raw_payload_transport_fields": [
+      "contract_version",
+      "contract_revision",
+      "contract_sha256",
+      "observation_schema_version",
+      "source_message_key",
+      "dedupe_confidence",
+      "dedupe_basis",
+      "message_position",
+      "business_projection",
+      "strong_boundary_tokens",
+      "strong_boundary_anchor",
+      "message_identity_commit_record",
+      "message_identity_runtime_evidence",
+      "message_commit_evidence",
+      "image_sha256",
+      "observation",
+      "voice_transcription",
+      "voice_transcription_meta",
+      "error_code",
+      "reason_detail",
+      "ai_reply_receipt",
+      "customer_image_understanding",
+      "visual_bridge_input"
+    ],
+    "observation_transport_fields": [
+      "schema_version",
+      "observation_id",
+      "row_kind",
+      "sender_role",
+      "sender_role_source",
+      "message_type",
+      "voice_state",
+      "content_clean",
+      "source_message",
+      "item_state",
+      "action_phase",
+      "voice_anchor_key",
+      "anchor_aliases",
+      "parent_voice_anchor_key",
+      "error_code",
+      "reason_detail",
+      "image_physical_anchor",
+      "customer_image_understanding",
+      "visual_bridge_input",
+      "bubble_rect",
+      "contract_errors"
+    ],
+    "source_message_transport_fields": [
+      "id",
+      "source_adapter",
+      "type",
+      "frame_visual_id",
+      "native_source_message_id",
+      "message_type",
+      "sender_role",
+      "sender_role_source",
+      "content",
+      "content_clean",
+      "occurred_at",
+      "ocr_confidence",
+      "bubble_rect",
+      "rect",
+      "voice_duration",
+      "voice_duration_text",
+      "quality_flags",
+      "avatar_alignment",
+      "sender_role_algorithm",
+      "voice_anchor_stable_key",
+      "voice_anchor_key",
+      "parent_voice_anchor_key",
+      "image_physical_anchor",
+      "item_state",
+      "voice_state"
+    ],
+    "preflight_rule": "persist the original complete outbox before compaction, size validation, or partitioning; transport compaction may remove only fields outside these allowlists",
+    "incremental_delivery_rule": "messages contains only facts not already settled while evidence.observations and slot_ledger_states retain the complete authoritative frame",
+    "partition_commit_rule": "nonfinal transport partitions may carry only their owned observations but the final partition must carry every authoritative frame observation; if that complete final evidence cannot fit the transport limit the worker must fail before sending any partition"
+  },
+  "row_rules": {
+    "text_bubble": {
+      "ingestible": true,
+      "message_type": "text",
+      "allowed_sender_roles": [
+        "customer",
+        "self"
+      ],
+      "allowed_sender_role_sources": [
+        "same_row_avatar"
+      ],
+      "discovery_allowed_sender_roles": [
+        "customer",
+        "self",
+        "system",
+        "unknown"
+      ],
+      "discovery_allowed_sender_role_sources": [
+        "same_row_avatar",
+        "system",
+        "unknown"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "content_clean",
+        "source_message"
+      ]
+    },
+    "voice_bubble": {
+      "ingestible": false,
+      "failed_ingestible": true,
+      "message_type": "voice",
+      "allowed_sender_roles": [
+        "customer",
+        "self"
+      ],
+      "allowed_sender_role_sources": [
+        "same_row_avatar"
+      ],
+      "allowed_voice_states": [
+        "untranscribed",
+        "transcribed"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state"
+      ],
+      "failed_required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "item_state",
+        "voice_anchor_key",
+        "error_code",
+        "reason_detail",
+        "source_message"
+      ]
+    },
+    "voice_transcript": {
+      "ingestible": true,
+      "failed_ingestible": true,
+      "message_type": "voice",
+      "allowed_sender_roles": [
+        "customer",
+        "self"
+      ],
+      "allowed_sender_role_sources": [
+        "parent_voice"
+      ],
+      "allowed_voice_states": [
+        "transcribed"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "content_clean",
+        "parent_voice_anchor_key",
+        "source_message"
+      ],
+      "failed_required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "item_state",
+        "parent_voice_anchor_key",
+        "error_code",
+        "reason_detail",
+        "source_message"
+      ]
+    },
+    "image_bubble": {
+      "ingestible": true,
+      "failed_ingestible": true,
+      "message_type": "image",
+      "allowed_sender_roles": [
+        "customer",
+        "self"
+      ],
+      "allowed_sender_role_sources": [
+        "same_row_avatar"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "discovery_required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "bubble_rect",
+        "image_physical_anchor",
+        "source_message"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "content_clean",
+        "image_physical_anchor",
+        "customer_image_understanding",
+        "visual_bridge_input",
+        "source_message"
+      ],
+      "failed_required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "item_state",
+        "image_physical_anchor",
+        "error_code",
+        "reason_detail",
+        "source_message"
+      ],
+      "terminal_non_ingestible_item_states": []
+    },
+    "system_message": {
+      "ingestible": true,
+      "message_type": "system",
+      "allowed_sender_roles": [
+        "system"
+      ],
+      "allowed_sender_role_sources": [
+        "system"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "content_clean",
+        "source_message"
+      ]
+    },
+    "call_event": {
+      "ingestible": false,
+      "message_type": "system",
+      "allowed_sender_roles": [
+        "system"
+      ],
+      "allowed_sender_role_sources": [
+        "system"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state"
+      ]
+    },
+    "system_banner": {
+      "ingestible": false,
+      "message_type": "system",
+      "allowed_sender_roles": [
+        "system"
+      ],
+      "allowed_sender_role_sources": [
+        "system"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state"
+      ]
+    },
+    "unknown": {
+      "ingestible": false,
+      "message_type": "unknown",
+      "allowed_sender_roles": [
+        "unknown"
+      ],
+      "allowed_sender_role_sources": [
+        "unknown"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state"
+      ]
+    }
+  },
+  "required_request_fields": [
+    "contract_version",
+    "contract_revision",
+    "contract_sha256",
+    "observation_schema_version",
+    "read_run_id",
+    "conversation_id",
+    "remark_code",
+    "authorization_revision",
+    "unread_generation",
+    "messages",
+    "evidence"
+  ],
+  "required_observation_fields": [
+    "schema_version",
+    "observation_id",
+    "row_kind",
+    "sender_role",
+    "sender_role_source",
+    "message_type",
+    "voice_state"
+  ],
+  "required_canonical_message_fields": [
+    "source_message_key",
+    "dedupe_key",
+    "sender_role_hint",
+    "message_type",
+    "message_position",
+    "item_state",
+    "flow_state",
+    "raw_payload"
+  ],
+  "message_position_schema": {
+    "required_fields": [
+      "screen_order",
+      "frame_source",
+      "order_source"
+    ],
+    "order_sources": [
+      "visual_top",
+      "observation_index_fallback"
+    ],
+    "safety_rule": "screen_order may sort messages, but only visual_top may prove that one message is physically below another for state or handoff decisions"
+  },
+  "authoritative_frame_source_values": [
+    "initial_read",
+    "final_read",
+    "action_journal_recovery"
+  ],
+  "authoritative_frame_source_contract": {
+    "owner": "worker",
+    "initial_read_rule": "allowed only when no voice or image UI action invalidated the initial complete frame; the original payload and observations must be preserved",
+    "final_read_rule": "required when the initial complete frame was invalidated by any voice or image UI action or by an observed concurrent page change, and must represent the latest stable complete frame before ingest or Brain",
+    "action_journal_recovery_rule": "allowed only for fact settlement reconstructed without reading or operating the current WeChat UI",
+    "voice_orchestrator_entry_rule": "voice prepare or execute may be called only when the current authoritative observations contain an executable untranscribed voice not already terminally settled",
+    "forbidden_values": [
+      "voice_execute_final"
+    ],
+    "invalid_error_code": "C2_AUTHORITATIVE_FRAME_SOURCE_INVALID"
+  },
+  "target_location_recovery_contract": {
+    "owner": "omniauto_observation_worker_execution",
+    "error_code": "C2_VISIBLE_TARGET_STALE_AFTER_CLICK",
+    "source_target_mode": "visible",
+    "required_evidence_fields": [
+      "ui_click_performed",
+      "active_title_nonempty",
+      "target_remark_code_confirmed",
+      "message_read_attempted",
+      "media_action_attempted",
+      "input_or_send_attempted",
+      "safe_relocation_allowed"
+    ],
+    "required_evidence_values": {
+      "ui_click_performed": true,
+      "active_title_nonempty": true,
+      "target_remark_code_confirmed": false,
+      "message_read_attempted": false,
+      "media_action_attempted": false,
+      "input_or_send_attempted": false,
+      "safe_relocation_allowed": true
+    },
+    "classification_rule": "only a performed visible-row click followed by a non-empty active title that explicitly does not confirm the authorized remark code may enter safe relocation",
+    "terminal_rule": "group, unknown with the target remark code already confirmed, empty title evidence, revoked authorization, or any message/media/input/send side effect must fail closed",
+    "worker_rule": "preserve the same UI lock and read_run_id, revalidate authorization_revision, discard stale coordinates, and execute search_by_remark_code at most once",
+    "max_relocations_per_read_run": 1,
+    "example": {
+      "error_code": "C2_VISIBLE_TARGET_STALE_AFTER_CLICK",
+      "targeting": {
+        "stale_after_click": {
+          "ui_click_performed": true,
+          "active_title_nonempty": true,
+          "target_remark_code_confirmed": false,
+          "message_read_attempted": false,
+          "media_action_attempted": false,
+          "input_or_send_attempted": false,
+          "safe_relocation_allowed": true
+        }
+      }
+    }
+  },
+  "required_evidence_fields": [
+    "contract_revision",
+    "contract_sha256",
+    "observation_schema_version",
+    "authoritative_frame_source",
+    "observations",
+    "authorization_read_reason",
+    "finished_at",
+    "flow_gate_errors",
+    "flow_gate_details",
+    "slot_ledger_states",
+    "sequence_alignment_evidence"
+  ],
+  "optional_evidence_fields": [
+    "continuation_batch_id",
+    "continuation_token",
+    "recovery_attempt_kind",
+    "ai_reply_boundary",
+    "tail_complete",
+    "send_context_guard",
+    "business_projection",
+    "observation_validation_errors",
+    "history_gap"
+  ],
+  "recovery_attempt_kind_values": [
+    "checkpoint_merge",
+    "stable_reread"
+  ],
+  "recovery_attempt_rule": "only a real checkpoint merge or a different-read-run stable reread may increment the reply-boundary recovery hold; transport retry, duplicate read_run, pause, offline, or timeout must not increment it",
+  "batch_continuation_rule": "continuation_batch_id and continuation_token must be present together and may only advance the exact backend-issued batch",
+  "flow_gate_detail_schema": {
+    "required_fields": [
+      "error_code",
+      "position_source"
+    ],
+    "optional_position_fields": [
+      "min_screen_order",
+      "max_screen_order"
+    ],
+    "optional_subject_fields": [
+      "subject_sender_role"
+    ],
+    "strong_position_sources": [
+      "slot_ledger_visual_top",
+      "identity_error_visual_top",
+      "failed_image_visual_top",
+      "failed_voice_visual_top"
+    ],
+    "weak_position_source": "position_unavailable",
+    "position_rule": "a customer gate may be cleared only by a later human sales message; a failed self voice gate may also close at the same screen_order because that failed voice is itself the persisted human-sales fact"
+  },
+  "temporary_capability_gate_codes": [
+    "C2_INGEST_PARTITION_INCOMPLETE"
+  ],
+  "retired_flow_gate_codes": [
+    "C2_VISION_CAPABILITY_PAUSED",
+    "C2_IMAGE_PROCESSING_DEFERRED"
+  ],
+  "temporary_capability_gate_rule": "temporary capability gates are request-level protocol gates only; Vision configuration and individual image processing must never use this mechanism",
+  "flow_gate_action_contract": {
+    "classes": [
+      "non_blocking_warning",
+      "item_handoff",
+      "recoverable_hold",
+      "hard_stop"
+    ],
+    "customer_media_failure": "settle_each_failed_fact_then_handoff_without_brain_or_automatic_clarification",
+    "self_media_failure": "persist_warning_and_continue_latest_complete_customer_tail",
+    "recoverable_identity_history": "close_matching_temporary_handoff_after_authoritative_clean_read",
+    "high_intent": "notify_sales_by_handoff_event_and_enter_waiting_sales_reply_without_normal_ai_reply",
+    "high_intent_reason_code": "CUSTOMER_HIGH_INTENT"
+  },
+  "slot_ledger_state_schema": {
+    "owner": "worker",
+    "required_fields": [
+      "observation_id",
+      "screen_order",
+      "order_source",
+      "row_kind",
+      "source_message_key",
+      "origin_read_run_id",
+      "fact_scope",
+      "delivery_state",
+      "item_state"
+    ],
+    "fact_scopes": [
+      "current_read_run",
+      "historical",
+      "unknown"
+    ],
+    "delivery_states": [
+      "not_enqueued",
+      "outbox_waiting",
+      "backend_confirmed"
+    ],
+    "item_states": [
+      "completed",
+      "failed"
+    ],
+    "legacy_display_ledger_states": [
+      "NEW_MESSAGE",
+      "OUTBOX_WAITING",
+      "OLD_FAILED",
+      "OLD_COMPLETED"
+    ],
+    "order_sources": [
+      "visual_top",
+      "observation_index_fallback"
+    ],
+    "identity_rule": "source_message_key is the only cross-round slot identity and screen_order is ordering evidence only",
+    "read_run_ownership_rule": "origin_read_run_id is immutable fact ownership; fact_scope is derived only by comparing it with the active read_run_id",
+    "delivery_independence_rule": "delivery_state and item_state must never determine fact_scope or history continuity",
+    "legacy_display_rule": "legacy ledger_state may be emitted only for logs and compatibility display; business gates must not read it",
+    "history_gap_rule": "only a historical slot below a current_read_run slot is C2_MESSAGE_HISTORY_GAP; unknown is an identity gate",
+    "unknown_fact_gate_rule": "an ingestible unknown observation omitted from messages is accepted only with an explicit identity-unresolved flow gate covering that slot; a missing gate or C2_MESSAGE_HISTORY_GAP alone must be rejected",
+    "safety_rule": "only visual_top is strong physical-order evidence; observation_index_fallback must never clear a flow gate or handoff",
+    "uniqueness_rule": "source_message_key and screen_order must each be unique inside one authoritative frame"
+  },
+  "image_contract": {
+    "source_limits": {
+      "max_encoded_source_bytes": 12582912,
+      "max_decoded_pixels": 20000000,
+      "max_decoded_rgba_bytes": 80000000,
+      "max_provider_payload_bytes": 3145728,
+      "max_provider_edge_px": 2048,
+      "max_visible_image_candidates": 64,
+      "clipboard_no_progress_timeout_seconds": 15
+    },
+    "provider_contract": {
+      "api_key_env": "CUSTOMER_IMAGE_UNDERSTANDING_API_KEY",
+      "max_provider_attempts": 2,
+      "process_overhead_seconds": 15,
+      "production_requires_https": true,
+      "development_modes": [
+        "dev",
+        "test",
+        "development",
+        "mock"
+      ],
+      "development_http_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "allowed_combinations": [
+        {
+          "provider": "anthropic_compatible",
+          "host": "model.example.invalid",
+          "request_style": "anthropic_messages_vision",
+          "models": [
+            "doubao-seed-2-0-lite-260428"
+          ]
+        }
+      ]
+    },
+    "error_codes": [
+      "C2_IMAGE_OBSERVATION_FAILED",
+      "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "C2_IMAGE_MENU_OPERATION_FAILED",
+      "C2_IMAGE_SOURCE_INVALID",
+      "C2_IMAGE_PROVIDER_PAYLOAD_TOO_LARGE",
+      "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "C2_IMAGE_VISION_CONFIG_INVALID",
+      "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "C2_IMAGE_UNDERSTANDING_FAILED",
+      "C2_PRE_SEND_IMAGE_TARGET_NOT_FOUND",
+      "C2_PRE_SEND_LAYOUT_INVALID"
+    ],
+    "default_failure_error_code": "C2_IMAGE_UNDERSTANDING_FAILED",
+    "failure_reason_to_error_code": {
+      "C2_IMAGE_OBSERVATION_FAILED": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_host_ports_incomplete": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_context_capture_missing": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_capture_failed": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_frame_finalize_failed": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_ocr_failed": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_context_missing": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_frame_unavailable": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_frame_invalid": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_message_parse_failed": "C2_IMAGE_OBSERVATION_FAILED",
+      "C2_PRE_SEND_LAYOUT_INVALID": "C2_PRE_SEND_LAYOUT_INVALID",
+      "C2_PRE_SEND_IMAGE_TARGET_NOT_FOUND": "C2_PRE_SEND_IMAGE_TARGET_NOT_FOUND",
+      "C2_IMAGE_SLOT_RECONFIRM_FAILED": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "MESSAGE_IDENTITY_UNCONFIRMED": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_sender_role_untrusted": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_action_policy_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_slot_identity_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_bubble_rect_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_clipboard_side_filter_invalid": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "vision_target_confirmation_failed": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_bubble_not_visible_after_refresh": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_bubble_current_bounds_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_bubble_clipboard_fingerprint_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "C2_IMAGE_MENU_OPERATION_FAILED": "C2_IMAGE_MENU_OPERATION_FAILED",
+      "image_context_menu_screen_click_unavailable": "C2_IMAGE_MENU_OPERATION_FAILED",
+      "C2_IMAGE_SOURCE_INVALID": "C2_IMAGE_SOURCE_INVALID",
+      "clipboard_current_content_not_bitmap": "C2_IMAGE_SOURCE_INVALID",
+      "clipboard_current_image_invalid": "C2_IMAGE_SOURCE_INVALID",
+      "image_decode_failed": "C2_IMAGE_SOURCE_INVALID",
+      "image_pixel_limit_exceeded": "C2_IMAGE_SOURCE_INVALID",
+      "C2_IMAGE_PROVIDER_PAYLOAD_TOO_LARGE": "C2_IMAGE_PROVIDER_PAYLOAD_TOO_LARGE",
+      "image_provider_payload_too_large": "C2_IMAGE_PROVIDER_PAYLOAD_TOO_LARGE",
+      "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_sequence_missing_before_copy": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_sequence_unchanged_after_copy": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_sequence_changed_during_read": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_replaced_by_external": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_image_fingerprint_mismatch": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "image_clipboard_transaction_lock_timeout": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "vision_cancelled": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "vision_cancelled_before_start": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "vision_cancelled_after_provider": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "vision_port_transaction_exception": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "C2_IMAGE_CLIPBOARD_CLEAR_FAILED": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "clipboard_clear_port_missing": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "clipboard_clear_exception": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "clipboard_clear_invalid_result": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "clipboard_clear_failed": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "C2_IMAGE_VISION_CONFIG_INVALID": "C2_IMAGE_VISION_CONFIG_INVALID",
+      "vision_configuration_incomplete": "C2_IMAGE_VISION_CONFIG_INVALID",
+      "vision_configuration_invalid": "C2_IMAGE_VISION_CONFIG_INVALID",
+      "customer_image_understanding_provider_not_configured": "C2_IMAGE_VISION_CONFIG_INVALID",
+      "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID": "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "image_understanding_contract_invalid": "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "image_understanding_text_missing": "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "C2_IMAGE_UNDERSTANDING_FAILED": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "customer_image_understanding_provider_failed": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "vision_plugin_exception": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "vision_provider_exception": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "vision_result_invalid": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "vision_understanding_missing": "C2_IMAGE_UNDERSTANDING_FAILED"
+    },
+    "schemas": {
+      "customer_image_understanding_v1": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "enabled",
+          "applied",
+          "adoptable",
+          "reason",
+          "provider",
+          "request_style",
+          "model",
+          "vision_summary",
+          "image_ocr_text",
+          "classification",
+          "entities",
+          "intent_hints",
+          "bridge",
+          "catalog_alignment",
+          "audit"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "applied": {
+                  "const": true
+                }
+              },
+              "required": [
+                "applied"
+              ]
+            },
+            "then": {
+              "properties": {
+                "vision_summary": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "applied": {
+            "type": "boolean"
+          },
+          "adoptable": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "request_style": {
+            "type": "string",
+            "enum": [
+              "anthropic_messages_vision",
+              "openai_chat_vision"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "vision_summary": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "image_ocr_text": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "classification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "is_vehicle",
+              "vehicle_confidence",
+              "unknown",
+              "non_vehicle_reason"
+            ],
+            "properties": {
+              "is_vehicle": {
+                "type": "boolean"
+              },
+              "vehicle_confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "unknown": {
+                "type": "boolean"
+              },
+              "non_vehicle_reason": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          },
+          "entities": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "brand_candidates",
+              "series_candidates",
+              "model_clues",
+              "body_type",
+              "color",
+              "year_clues"
+            ],
+            "properties": {
+              "brand_candidates": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "series_candidates": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "model_clues": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "body_type": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "color": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "year_clues": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              }
+            }
+          },
+          "intent_hints": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wants_catalog_match",
+              "wants_similar_recommendation",
+              "wants_general_chat",
+              "needs_clarification"
+            ],
+            "properties": {
+              "wants_catalog_match": {
+                "type": "boolean"
+              },
+              "wants_similar_recommendation": {
+                "type": "boolean"
+              },
+              "wants_general_chat": {
+                "type": "boolean"
+              },
+              "needs_clarification": {
+                "type": "boolean"
+              }
+            }
+          },
+          "bridge": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "normalized_vehicle_query",
+              "brain_mode",
+              "catalog_lookup_mode"
+            ],
+            "properties": {
+              "normalized_vehicle_query": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "brain_mode": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "catalog_lookup_mode": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          },
+          "catalog_alignment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "selected_product_id",
+              "selected_product_name",
+              "alignment_confidence",
+              "alignment_reason",
+              "uncertain_reason"
+            ],
+            "properties": {
+              "selected_product_id": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "selected_product_name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "alignment_confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "alignment_reason": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "uncertain_reason": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          },
+          "audit": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "latency_ms",
+              "used_fallback",
+              "provider_error",
+              "retry_error",
+              "retry_after_non_json",
+              "catalog_identity_candidate_count"
+            ],
+            "properties": {
+              "latency_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3600000
+              },
+              "used_fallback": {
+                "type": "boolean"
+              },
+              "provider_error": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "retry_error": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "retry_after_non_json": {
+                "type": "boolean"
+              },
+              "catalog_identity_candidate_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "image_sha256": {
+                "type": "string",
+                "pattern": "^(|[0-9a-f]{64})$"
+              }
+            }
+          }
+        }
+      },
+      "visual_bridge_input_v1": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "present",
+          "vision_summary",
+          "classification",
+          "catalog_assist",
+          "intent_hints",
+          "vehicle_image_retrieval",
+          "source_message_ids"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "present": {
+            "type": "boolean"
+          },
+          "vision_summary": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "classification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "is_vehicle",
+              "vehicle_confidence",
+              "unknown"
+            ],
+            "properties": {
+              "is_vehicle": {
+                "type": "boolean"
+              },
+              "vehicle_confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "unknown": {
+                "type": "boolean"
+              }
+            }
+          },
+          "catalog_assist": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "normalized_vehicle_query",
+              "candidate_names",
+              "exact_candidate_name"
+            ],
+            "properties": {
+              "normalized_vehicle_query": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "candidate_names": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "exact_candidate_name": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          },
+          "intent_hints": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wants_catalog_match",
+              "wants_similar_recommendation",
+              "needs_clarification"
+            ],
+            "properties": {
+              "wants_catalog_match": {
+                "type": "boolean"
+              },
+              "wants_similar_recommendation": {
+                "type": "boolean"
+              },
+              "needs_clarification": {
+                "type": "boolean"
+              }
+            }
+          },
+          "vehicle_image_retrieval": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "matched",
+              "candidate_names"
+            ],
+            "properties": {
+              "matched": {
+                "type": "boolean"
+              },
+              "candidate_names": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            }
+          },
+          "source_message_ids": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        }
+      }
+    }
+  },
+  "image_persistence_policy": {
+    "allowed_raw_payload_fields": [
+      "customer_image_understanding",
+      "visual_bridge_input"
+    ],
+    "customer_image_understanding_allowed_fields": [
+      "schema_version",
+      "enabled",
+      "applied",
+      "adoptable",
+      "reason",
+      "provider",
+      "request_style",
+      "model",
+      "vision_summary",
+      "image_ocr_text",
+      "classification",
+      "entities",
+      "intent_hints",
+      "bridge",
+      "catalog_alignment",
+      "audit"
+    ],
+    "visual_bridge_input_allowed_fields": [
+      "schema_version",
+      "present",
+      "vision_summary",
+      "classification",
+      "catalog_assist",
+      "intent_hints",
+      "vehicle_image_retrieval",
+      "source_message_ids"
+    ],
+    "customer_image_understanding_audit_allowed_fields": [
+      "latency_ms",
+      "used_fallback",
+      "provider_error",
+      "retry_error",
+      "retry_after_non_json",
+      "catalog_identity_candidate_count",
+      "image_sha256"
+    ],
+    "forbidden_field_names": [
+      "image_local_path",
+      "image_recognition",
+      "image_bytes",
+      "bytes",
+      "base64",
+      "data_url",
+      "thumbnail",
+      "asset_id",
+      "provider_response",
+      "provider_response_text",
+      "provider_response_diagnostics",
+      "raw_provider_response",
+      "retry_response_text",
+      "retry_response_diagnostics",
+      "original_image",
+      "clipboard_image",
+      "picture_ref"
+    ],
+    "text_only": true,
+    "original_image_upload": false,
+    "local_image_persistence": false
+  },
+  "ingest_response_contract": {
+    "result_required_fields": [
+      "source_message_key",
+      "dedupe_key",
+      "ingest_result"
+    ],
+    "ingest_results": [
+      "ingested",
+      "duplicated",
+      "ignored"
+    ],
+    "source_message_key_owner": "worker",
+    "confirmation_rule": "worker_must_confirm_local_ledger_by_exact_source_message_key"
+  },
+  "image_transaction_recovery_contract": {
+    "authorization_endpoint": "GET /api/workers/{worker_id}/wechat/conversations/{conversation_id}/read-authorization",
+    "decisions": [
+      "allowed",
+      "retry_later",
+      "target_terminated"
+    ],
+    "decision_field": "recovery_decision",
+    "allowed_target_field": "target",
+    "not_attempted_rule": "an image action journal whose every item is explicitly not_attempted may be removed locally before the global transaction barrier only when it is a pure action intent with no terminal payload, no completed or failed ledger fact, and no corresponding outbox record; any formed completed or failed fact must enter settlement regardless of action_phase",
+    "retry_later_rule": "retain the exact ledger and action journal, block new UI actions, and retry the lightweight authorization check without reopening another conversation",
+    "target_terminated_rule": "only a backend-confirmed permanent target termination may mark the exact conversation's waiting image facts not_required and remove its image action journals",
+    "unknown_decision_rule": "missing or unknown decisions fail closed as retry_later"
+  },
+  "legacy_media_upgrade_recovery_contract": {
+    "applies_only_to_records_before_first_0_9_31_cutover": true,
+    "classification_persistence_rule": "classify the exact legacy record digest once before any backend or local terminal side effect; retry and restart must reuse the persisted digest decision and conversation scope",
+    "settlement_endpoint": "POST /api/workers/{worker_id}/legacy-media-recovery/settle",
+    "decisions": [
+      "legacy_cancelled_before_trigger",
+      "legacy_proven_identity_migration",
+      "legacy_identity_unresolved_handoff",
+      "legacy_owner_unknown_incident"
+    ],
+    "proven_identity_rule": "only an already durable exact source_message_key and conflict-free worker-message-N order may use the normal Journal Ledger Outbox ingest recovery path",
+    "cancel_rule": "an explicitly not_attempted or cancelled_before_trigger legacy action with no formed Ledger ActionJournal or Outbox fact is archived without message handoff Brain or UI action",
+    "customer_handoff_rule": "when exactly one authorized conversation is durable but exact message identity or order is not provable create one idempotent handoff with LEGACY_MEDIA_IDENTITY_UNRESOLVED and create no MessageEvent Brain reply or UI action",
+    "owner_unknown_rule": "when no single authorized conversation is provable create one Worker-level pending_manual_review incident with LEGACY_MEDIA_OWNER_UNKNOWN and create no guessed conversation handoff MessageEvent Brain reply or UI action",
+    "stale_owner_rule": "a requested customer handoff whose binding is missing or no longer belongs to the worker degrades to the owner_unknown terminal instead of guessing ownership",
+    "backend_confirmation_rule": "retain the old Flow Journal Ledger and Outbox until one idempotent backend terminal confirmation is durably recorded; only then archive local legacy records and release the old Flow",
+    "lost_response_rule": "an identical retry after backend commit returns the original terminal result even if conversation binding state later changes",
+    "temporary_failure_rule": "connection timeout connection failure HTTP 5xx or an explicit retryable=true keep the exact old Flow and original operator run status then retry with persisted backoff",
+    "permanent_failure_rule": "HTTP 4xx idempotency conflict or contradictory confirmation persists manual_review_required disables automatic retry keeps the exact old Flow and explicitly pauses the Worker with a visible incident",
+    "restart_after_ack_rule": "a crash after backend confirmation but before local archive resumes archive without a second backend side effect",
+    "release_rule": "after backend confirmation and local archive clear only the legacy Flow barrier and resume normal task pull without changing an intentional operator pause",
+    "forbidden_behaviors": [
+      "repeat_wechat_ui_action",
+      "repeat_voice_transcription",
+      "repeat_image_vision",
+      "invent_source_message_key",
+      "invent_worker_message_sequence",
+      "create_message_or_brain_for_unresolved_legacy_media",
+      "reclassify_on_each_heartbeat",
+      "silent_running_permanent_pull_block"
+    ]
+  },
+  "outbox_recovery_contract": {
+    "actions": [
+      "retry",
+      "refresh_and_rebuild",
+      "split_and_retry",
+      "capability_paused",
+      "identity_quarantined",
+      "target_terminated",
+      "conversation_terminated"
+    ],
+    "response_field": "data.recovery_action",
+    "released_malformed_sequence_evidence_rule": {
+      "eligible_error": "C2_SEQUENCE_ALIGNMENT_EVIDENCE_INVALID",
+      "eligible_revision": "persisted_numeric_contract_revision_strictly_older_than_running_revision",
+      "current_revision_behavior": "capability_paused_and_fail_closed",
+      "released_revision_behavior": "atomically_preserve_exact_outbox_mark_identity_quarantined_close_only_matching_waiting_ledger_as_failed_not_required_and_remove_global_retry_barrier",
+      "conversation_scope": "persist_one_identity_quarantine_for_the_exact_conversation_and_continue_other_customers",
+      "flow_rule": "finish_only_the_exact_matching_legacy_c2_read_flow_as_technical_failed_without_http_or_wechat_ui",
+      "manual_start_rule": "after_the_legacy_global_barrier_is_released_an_explicit_operator_start_remains_running_and_may_pull_new_tasks",
+      "forbidden": [
+        "delete_original_outbox_payload",
+        "retry_malformed_payload_over_http",
+        "repeat_wechat_ui_action",
+        "clear_all_local_worker_data",
+        "treat_current_revision_defect_as_legacy_compatibility"
+      ]
+    },
+    "identity_quarantined_codes": [
+      "MESSAGE_IDENTITY_COLLISION",
+      "MESSAGE_IDENTITY_COLLISION_NOT_REKEYABLE",
+      "IMAGE_UNDERSTANDING_REQUIRED",
+      "IMAGE_UNDERSTANDING_EVIDENCE_MISMATCH",
+      "IMAGE_UNDERSTANDING_FIELD_INVALID",
+      "IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "IMAGE_VISUAL_BRIDGE_FIELD_INVALID",
+      "IMAGE_BRIDGE_EVIDENCE_MISMATCH",
+      "IMAGE_FAILURE_REASON_MISSING",
+      "VOICE_FAILURE_REASON_MISSING",
+      "VOICE_FAILURE_REASON_MISMATCH",
+      "VOICE_TRANSCRIBE_EMPTY",
+      "VOICE_TRANSCRIBE_INVALID_CONTENT",
+      "VOICE_FAILURE_CONTENT_INVALID"
+    ],
+    "refresh_and_rebuild_codes": [
+      "MESSAGE_AUTHORIZATION_REVISION_EXPIRED"
+    ],
+    "split_and_retry_codes": [
+      "MESSAGE_INGEST_REQUEST_TOO_LARGE"
+    ],
+    "target_terminated_codes": [
+      "LEAD_INVALID",
+      "MESSAGE_CONVERSATION_NOT_BOUND",
+      "MESSAGE_REMARK_MISMATCH",
+      "CONVERSATION_STATUS_NOT_LISTENABLE"
+    ],
+    "conversation_terminated_codes": [
+      "IMAGE_PERSISTENCE_FIELD_FORBIDDEN",
+      "IMAGE_PERSISTENCE_VALUE_FORBIDDEN",
+      "IMAGE_PERSISTENCE_VALUE_INVALID",
+      "MESSAGE_AUTHORIZATION_READ_REASON_MISSING",
+      "MESSAGE_BATCH_OBSERVATIONS_MISSING",
+      "MESSAGE_DEDUPE_KEY_MISSING",
+      "MESSAGE_FLOW_GATE_DETAIL_INVALID",
+      "MESSAGE_FLOW_GATE_DETAIL_MISMATCH",
+      "MESSAGE_FLOW_GATE_POSITION_INVALID",
+      "MESSAGE_FLOW_GATE_SUBJECT_ROLE_INVALID",
+      "MESSAGE_FLOW_STATE_INVALID",
+      "MESSAGE_FRAME_SOURCE_INVALID",
+      "MESSAGE_INGEST_PARTITION_GATE_MISSING",
+      "MESSAGE_INGEST_PARTITION_GATE_STALE",
+      "MESSAGE_INGEST_PARTITION_IDENTITY_MISMATCH",
+      "MESSAGE_INGEST_PARTITION_SOURCE_MISMATCH",
+      "MESSAGE_ITEM_STATE_INVALID",
+      "MESSAGE_OBSERVATION_ID_CONFLICT",
+      "MESSAGE_OBSERVATION_ID_MISSING",
+      "MESSAGE_OBSERVATION_MISSING",
+      "MESSAGE_OBSERVATION_REQUIRED_FIELD_MISSING",
+      "MESSAGE_POSITION_MISSING",
+      "MESSAGE_RAW_PAYLOAD_MISSING",
+      "MESSAGE_RAW_SOURCE_IDENTITY_MISMATCH",
+      "MESSAGE_ROW_CONTENT_MISMATCH",
+      "MESSAGE_ROW_KIND_INVALID",
+      "MESSAGE_ROW_KIND_NOT_INGESTIBLE",
+      "MESSAGE_ROW_ROLE_SOURCE_UNTRUSTED",
+      "MESSAGE_ROW_SENDER_ROLE_MISMATCH",
+      "MESSAGE_ROW_TYPE_MISMATCH",
+      "MESSAGE_ROW_VOICE_STATE_INVALID",
+      "MESSAGE_SCREEN_ORDER_DUPLICATED",
+      "MESSAGE_SENDER_ROLE_INVALID",
+      "MESSAGE_SENDER_ROLE_UNCLEAR",
+      "MESSAGE_SOURCE_IDENTITY_MISSING",
+      "MESSAGE_TYPE_INVALID",
+      "MESSAGE_TARGET_IDENTITY_MISSING",
+      "MESSAGE_TARGET_IDENTITY_MISMATCH",
+      "MESSAGE_OBSERVATION_CONTRACT_INVALID",
+      "MESSAGE_OBSERVATION_EVIDENCE_MISMATCH",
+      "MESSAGE_OBSERVATION_MAPPING_CONFLICT",
+      "MESSAGE_OBSERVATION_MAPPING_INCOMPLETE",
+      "MESSAGE_SOURCE_CONFLICT",
+      "MESSAGE_FLOW_GATE_POSITION_SOURCE_UNTRUSTED"
+    ],
+    "capability_paused_codes": [
+      "VALIDATION_ERROR",
+      "MESSAGE_CONTRACT_V3_REQUIRED",
+      "MESSAGE_CONTRACT_REVISION_MISMATCH",
+      "MESSAGE_CONTRACT_SHA256_MISMATCH",
+      "MESSAGE_OBSERVATION_SCHEMA_VERSION_MISMATCH",
+      "MESSAGE_EVIDENCE_CONTRACT_REVISION_MISMATCH",
+      "MESSAGE_EVIDENCE_CONTRACT_SHA256_MISMATCH",
+      "MESSAGE_EVIDENCE_OBSERVATION_SCHEMA_MISMATCH",
+      "MESSAGE_RAW_CONTRACT_VERSION_MISMATCH",
+      "MESSAGE_RAW_CONTRACT_REVISION_MISMATCH",
+      "MESSAGE_RAW_CONTRACT_SHA256_MISMATCH",
+      "MESSAGE_RAW_OBSERVATION_SCHEMA_MISMATCH"
+    ],
+    "state_machine": {
+      "states": [
+        "waiting",
+        "retry_waiting",
+        "refresh_pending",
+        "split_pending",
+        "capability_paused",
+        "identity_quarantined",
+        "split_completed",
+        "target_terminated",
+        "conversation_terminated",
+        "confirmed"
+      ],
+      "automatic_states": [
+        "waiting",
+        "retry_waiting",
+        "refresh_pending",
+        "split_pending",
+        "capability_paused"
+      ],
+      "state_properties": {
+        "waiting": {
+          "automatic_retry": true,
+          "blocks_new_ui_actions": true,
+          "manual_recovery": false
+        },
+        "retry_waiting": {
+          "automatic_retry": true,
+          "blocks_new_ui_actions": true,
+          "manual_recovery": false
+        },
+        "refresh_pending": {
+          "automatic_retry": true,
+          "blocks_new_ui_actions": true,
+          "manual_recovery": false
+        },
+        "split_pending": {
+          "automatic_retry": true,
+          "blocks_new_ui_actions": true,
+          "manual_recovery": false
+        },
+        "capability_paused": {
+          "automatic_retry": true,
+          "blocks_new_ui_actions": true,
+          "manual_recovery": false
+        },
+        "identity_quarantined": {
+          "automatic_retry": false,
+          "blocks_new_ui_actions": false,
+          "manual_recovery": true
+        },
+        "split_completed": {
+          "automatic_retry": false,
+          "blocks_new_ui_actions": false,
+          "manual_recovery": false
+        },
+        "target_terminated": {
+          "automatic_retry": false,
+          "blocks_new_ui_actions": false,
+          "manual_recovery": false
+        },
+        "conversation_terminated": {
+          "automatic_retry": false,
+          "blocks_new_ui_actions": false,
+          "manual_recovery": false
+        },
+        "confirmed": {
+          "automatic_retry": false,
+          "blocks_new_ui_actions": false,
+          "manual_recovery": false
+        }
+      },
+      "retry_backoff_seconds": [
+        1,
+        2,
+        5,
+        10,
+        30,
+        60
+      ],
+      "max_retry_interval_seconds": 60,
+      "transitions": {
+        "retry": "retry_waiting",
+        "refresh_and_rebuild": "refresh_pending",
+        "split_and_retry": "split_pending",
+        "capability_paused": "capability_paused",
+        "identity_quarantined": "identity_quarantined",
+        "split_completed": "split_completed",
+        "target_terminated": "target_terminated",
+        "conversation_terminated": "conversation_terminated",
+        "refresh_succeeded": "waiting",
+        "capability_recovered": "waiting",
+        "confirmed": "confirmed"
+      }
+    },
+    "retry_statuses": [
+      408,
+      425,
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "unknown_api_error_action": "capability_paused",
+    "transport_error_action": "retry",
+    "retryable_compatibility_rule": "data.retryable is display-only for legacy clients and must not drive new Worker recovery."
+  },
+  "message_identity_contract": {
+    "identity_decision_owner": "worker",
+    "sidecar_authority": "frame_observation_frame_local_target_local_ui_action_and_action_receipt_only",
+    "backend_authority": "validate_persist_dedupe_and_settle_worker_committed_identity_only",
+    "source_message_key_owner": "worker",
+    "dedupe_key_owner": "worker",
+    "ocr_cross_round_identity_field": "worker_stable_id",
+    "ocr_source_message_key_rule": "worker_sequence_only_after_unique_alignment_or_confirmed_action_commit",
+    "backend_behavior": "persist_and_compare_full_identity_invariants",
+    "identity_checkpoint": {
+      "version": 2,
+      "outputs": [
+        "read-targets.targets[].identity_checkpoint",
+        "read-authorization.identity_checkpoint"
+      ],
+      "required_fields": [
+        "version",
+        "next_sequence_floor",
+        "recent_messages"
+      ],
+      "recent_message_fields": [
+        "stable_id",
+        "source_message_key",
+        "origin_read_run_id",
+        "dedupe_key",
+        "sender_role",
+        "message_type",
+        "normalized_content_hash",
+        "media_identity_hash",
+        "alignment_signature",
+        "native_source_message_id",
+        "frame_visual_id"
+      ],
+      "worker_sequence_messages_must_be_included": true
+    },
+    "duplicate_identity_invariants": [
+      "sender_role",
+      "message_type",
+      "normalized_content_hash",
+      "media_identity_hash"
+    ],
+    "collision_error_code": "MESSAGE_IDENTITY_COLLISION",
+    "collision_recovery_action": "identity_quarantined",
+    "omniauto_inputs": [
+      "observation",
+      "recognition_evidence",
+      "sequence_evidence"
+    ],
+    "frame_local_action_inputs": [
+      "physical_anchor",
+      "selected_action_token",
+      "pre_frame_id",
+      "selected_pre_observation_id",
+      "selected_target_fingerprint",
+      "candidate_group_count"
+    ],
+    "sidecar_forbidden_durable_identity_outputs": [
+      "worker_stable_id",
+      "source_message_key",
+      "commit_basis",
+      "same_business_message"
+    ],
+    "backend_forbidden_identity_inference_inputs": [
+      "screenshot",
+      "ocr_body",
+      "absolute_coordinates",
+      "bubble_rect",
+      "duration_text",
+      "visual_similarity"
+    ],
+    "forbidden_identity_inputs": [
+      "scan_id",
+      "read_run_id",
+      "absolute_coordinates",
+      "authorization_revision",
+      "time_bucket",
+      "bubble_rect",
+      "frame_visual_id",
+      "canonical_visual_id",
+      "canonical_input_id",
+      "voice_anchor_alias",
+      "image_physical_anchor",
+      "normalized_content_hash_alone",
+      "message_body_alone",
+      "same_type_occurrence_index"
+    ],
+    "identity_ambiguity_gate": {
+      "worker_output": "messages/ingest.evidence.flow_gate_identity_key",
+      "key_owner": "worker",
+      "key_inputs": [
+        "conversation_id",
+        "error_code",
+        "normalized_identity_errors"
+      ],
+      "backend_behavior": "create_one_idempotent_handoff_per_stable_gate_key",
+      "worker_outbox_behavior": "reuse_one_stable_read_run_id_and_outbox_record_per_gate_key",
+      "messages": [],
+      "forbidden_identity_inputs": [
+        "scan_id",
+        "read_run_id",
+        "absolute_coordinates",
+        "authorization_revision",
+        "time_bucket"
+      ]
+    },
+    "media_action_technical_failure_gate": {
+      "error_codes": [
+        "C2_IMAGE_IDENTITY_CONTRACT_INVALID",
+        "C2_VOICE_IDENTITY_CONTRACT_INVALID",
+        "C2_VOICE_RESULT_AMBIGUOUS"
+      ],
+      "worker_terminal": "technical_failed_and_faulted",
+      "backend_behavior": "reject_the_ingest_atomically_without_recoverable_hold_handoff_or_message_batch",
+      "passive_reread_allowed": false,
+      "handoff_allowed": false,
+      "feishu_allowed": false,
+      "formal_message_allowed": false,
+      "brain_allowed": false
+    }
+  },
+  "message_identity_lifecycle_contract": {
+    "initial_history_suffix_rule": {
+      "owner": "worker",
+      "decider": "compare_business_viewport_continuity",
+      "opt_in": "allow_history_suffix=true_only_for_initial_authoritative_history_checkpoint_alignment",
+      "result": "unique_history_suffix_without_new_messages",
+      "requirements": "current_nonempty_complete_business_sequence_equals_a_committed_history_suffix_ending_at_the_known_tail_with_one_unique_strongly_bounded_overlap",
+      "new_suffix_indexes": [],
+      "effect": "reuse_only_proven_committed_identities_then_use_existing_ingest_dedupe_and_no_change_settlement; no_new_reply_or_repeat_media_action",
+      "unchanged_protection": "pre_send_and_physical_action_continuity_do_not_opt_in; weak_or_multiple_unproved_mappings_remain_blocked"
+    },
+    "owner": "worker",
+    "media_reservation_scope": "selected_current_action_only",
+    "unselected_media_state": "frame_local_unselected_without_action_id_reserved_id_or_action_journal",
+    "bulk_media_reservation_forbidden": true,
+    "media_ui_action_priority": "voice_then_image",
+    "new_voice_during_image_phase": "finish_current_image_terminal_then_return_to_voice_before_selecting_next_image",
+    "final_ingest_order": "authoritative_final_frame_screen_order_independent_of_media_ui_action_order",
+    "frame_action_binding_is_durable_identity": false,
+    "first_media_action_requires_native_source_message_id": false,
+    "first_media_action_requires_current_action_confirmed_mapping": false,
+    "first_media_action_rule": "worker_may_admit_one_unique_frame_local_target_without_native_id_when_authorization_sequence_and_frame_action_binding_are_valid_then_commit_only_after_a_valid_action_receipt",
+    "circular_identity_proof_forbidden": "the_current_actions_confirmed_mapping_or_committed_worker_stable_id_must_never_be_required_before_the_current_actions_first_physical_trigger",
+    "runtime_object_types": [
+      "frame_observation",
+      "pending_media_action",
+      "committed_message",
+      "quarantine_record"
+    ],
+    "durable_consumer_input": "committed_message",
+    "commit_gate": "commit_message_identity",
+    "commit_bases": [
+      "historical_checkpoint_alignment",
+      "new_suffix",
+      "confirmed_voice_action",
+      "confirmed_image_action",
+      "confirmed_sent_ack",
+      "native_source_message_id"
+    ],
+    "media_terminal_states": [
+      "cancelled_before_trigger",
+      "committed_completed",
+      "technical_failed"
+    ],
+    "durable_consumers": [
+      "source_message_key",
+      "ledger",
+      "outbox",
+      "v3_message",
+      "backend_ingest",
+      "brain"
+    ],
+    "default_behavior": "fail_closed_before_any_durable_consumer",
+    "forbidden_shortcuts": [
+      "stable_id_nonempty_alone",
+      "identity_scope_consumer_decision",
+      "frame_visual_id",
+      "canonical_visual_id",
+      "anchor",
+      "coordinates",
+      "same_duration",
+      "same_body",
+      "single_sided_context",
+      "vision_success"
+    ],
+    "quarantine_recovery": {
+      "ui_actions_allowed": false,
+      "repeat_media_action_allowed": false,
+      "exhausted_behavior": "preserve_evidence_set_current_flow_technical_failed_set_worker_faulted_and_forbid_handoff_brain_or_new_task_pull"
+    },
+    "action_journal_identity_rule": "journal_item_id_and_action_local_id_identify_only_the_local_action; source_message_key_is_null_and_forbidden_in_replayable_observation_until_commit_message_identity_succeeds_then_is_attached_without_rekeying_the_journal_item"
+  },
+  "sequence_alignment_contract": {
+    "owner": "worker",
+    "scope": "cross_round_historical_identity_post_action_receipt_commit_and_new_suffix_only",
+    "forbidden_scope": "must_not_be_used_as_a_first_media_action_gate_that_requires_durable_identity_before_the_action",
+    "pre_sequence_sources": [
+      "action_frame",
+      "checkpoint",
+      "empty_checkpoint"
+    ],
+    "identity_states": [
+      "committed",
+      "selected_action",
+      "frame_local_unselected"
+    ],
+    "alignment_statuses": [
+      "unique",
+      "ambiguous",
+      "unresolved",
+      "not_required"
+    ],
+    "strong_anchor_fields": [
+      "native_source_message_id",
+      "confirmed_action_mapping"
+    ],
+    "frame_visual_field": "frame_visual_id",
+    "frame_visual_rule": "diagnostic_and_same_frame_action_evidence_only_never_cross_round_identity_or_contradiction",
+    "required_evidence_fields": [
+      "pre_sequence_source",
+      "pre_frame_id",
+      "post_frame_id",
+      "alignment_status",
+      "candidate_alignment_count",
+      "matched_pairs",
+      "old_tail_fully_consumed",
+      "new_suffix_observation_ids"
+    ],
+    "required_pair_fields": [
+      "identity_state",
+      "pre_observation_id",
+      "post_observation_id",
+      "pre_index",
+      "post_index",
+      "match_basis"
+    ],
+    "transport_envelope_rule": "worker_serializes_the_single_authoritative_continuity_result_into_this_complete_shape_before_outbox_persistence;_sidecar_must_not_emit_it_and_backend_may_validate_shape_and_binding_but_must_not_recompute_identity_or_alignment",
+    "complete_authoritative_evidence_rule": "messages_contains_only_new_formal_facts_while_evidence_observations_and_slot_ledger_states_preserve_the_complete_authoritative_frame_used_for_checkpoint_and_cross_round_alignment",
+    "partition_transport_rule": "incomplete_partitions_may_carry_only_their_message_observations_and_are_shape_validated;_the_final_partition_is_the_atomic_commit_point_and_must_carry_and_bind_the_complete_authoritative_frame",
+    "persisted_outbox_preflight_rule": "every_non_partition_or_final_partition_must_pass_deep_frame_binding_before_http;_malformed_persisted_evidence_is_preserved_capability_paused_and_never_retried_to_backend",
+    "terminal_settlement_rule": "sidecar_pending_continuity_is_not_a_terminal_failure;_worker_first_applies_its_single_continuity_decision_and_commits_the_action_identity_then_records_one_completed_terminal_outcome",
+    "permanent_transport_failure_flow_rule": "preserve_the_immutable_outbox_and_waiting_ledger_without_rewrite_or_http_retry_mark_the_exact_c2_read_flow_technical_failed_release_the_backend_and_local_inflight_flow_and_keep_the_worker_explicitly_paused",
+    "new_suffix_rule": "only_after_unique_alignment_consumes_pre_tail",
+    "weak_media_identity_rule": "voice_or_image_without_native_id_or_confirmed_action_requires_two_uniquely_aligned_historical_boundaries",
+    "two_sided_media_context_rule": "a_weak_media_match_may_inherit_worker_stable_id_only_when_one_matched_historical_boundary_precedes_it_and_another_follows_it_inside_the_same_contiguous_complete_frame_alignment",
+    "one_sided_media_context_rule": "one_sided_text_or_system_context_never_proves_media_identity_and_must_return_ambiguous_or_unresolved_without_inheritance_or_new_suffix",
+    "media_tail_replacement_rule": "when_old_media_is_absent_and_new_same_role_type_media_occupies_the_old_tail_position_it_must_not_inherit_the_old_worker_stable_id",
+    "provisional_media_identity_rule": "a_current_read_media_id_is_frame_local_until_native_identity_or_a_confirmed_action_commits_it_and_must_not_query_historical_ledger_or_outbox",
+    "confirmed_action_continuity_rule": "only_the_actual_result_of_the_current_single_physical_action_may_bind_the_reserved_worker_stable_id; old_coordinates_observation_ids_bucket_digests_pixels_and_tracking_heuristics_are_diagnostic_only",
+    "confirmed_image_action_rule": "within_one_image_action_transaction_the_confirmed_receipt_requires_one_verified_menu_and_click_one_new_clipboard_generation_the_actual_image_bytes_sha256_and_one_complete_vision_result; bubble_crop_or_cross_frame_visual_fingerprints_are_forbidden",
+    "image_identity_commit_gate": "a_provisional_image_may_become_committed_only_after_one_persisted_complete_actual_action_receipt_proves_the_exact_action_id_reserved_worker_stable_id_menu_click_new_clipboard_generation_actual_image_bytes_sha256_and_vision_result",
+    "image_flow_action_slot_contract": {
+      "owner": "worker",
+      "scope": "same_read_flow_action_deduplication_only",
+      "required_fields": [
+        "read_run_id",
+        "action_plan_revision",
+        "selected_sequence_ordinal",
+        "pre_action_business_projection_digest"
+      ],
+      "durable_message_identity": false,
+      "selection_rule": "only_the_current_selected_max_screen_order_image_receives_one_action_id_reserved_worker_stable_id_and_action_journal;_unselected_images_receive_none",
+      "post_action_reread_rule": "after_one_complete_actual_image_receipt_obtain_one_new_full_authoritative_frame_before_identity_ledger_outbox_or_brain",
+      "continuity_rule": "the_new_five_field_business_sequence_must_be_accepted_only_by_compare_business_viewport_continuity_as_business_sequence_equal_unique_tail_append_or_unique_viewport_slide_with_tail_append; zero_or_multiple_overlap_explanations_require_one_bounded_context_expansion_and_then_fail_closed",
+      "forbidden_continuity_relations": [
+        "truncation",
+        "replacement",
+        "middle_insertion",
+        "reorder",
+        "unknown"
+      ],
+      "processed_rule": "set_slot_processed_and_commit_the_reserved_worker_stable_id_only_after_the_full_reread_continuity_rule_and_complete_actual_image_receipt_both_pass",
+      "failure_rule": "preserve_the_action_journal_create_zero_formal_message_ledger_outbox_brain_handoff_or_feishu_set_current_flow_technical_failed_and_worker_faulted",
+      "restart_rule": "a_formed_image_receipt_without_a_persisted_processed_slot_is_not_recoverable_as_a_message_and_must_fault_without_repeat_ui"
+    },
+    "image_identity_consumer_gate": "without_that_valid_persisted_receipt_no_consumer_may_query_historical_ledger_or_outbox_create_a_durable_source_message_key_write_ledger_or_outbox_build_a_formal_message_or_admit_brain",
+    "image_identity_failure_behavior": "preserve_the_action_journal_project_zero_formal_messages_zero_ledger_zero_outbox_zero_handoff_zero_feishu_zero_brain_calls_set_the_current_flow_technical_failed_and_set_the_worker_faulted",
+    "recent_ai_boundary_rule": "a_confirmed_recent_ai_sent_boundary_may_anchor_the_latest_unreplied_tail_without_restoring_unproven_weak_media_above_that_boundary",
+    "recent_ai_receipt_projection_rule": "the_exact_reply_text_hash_validates_only_the_immutable_local_send_receipt;_cross_frame_ocr_continuity_must_project_the_verified_receipt_text_and_current_observation_through_the_single_shared_business_content_signature_so_cjk_display_wrapping_cannot_create_a_second_stricter_comparator",
+    "ambiguous_behavior": "block_ingest_and_brain_for_current_conversation",
+    "unresolved_behavior": "block_ingest_and_brain_for_current_conversation",
+    "selected_action_commit_rule": "binding_confirmed_then_commit_reserved_worker_stable_id",
+    "frame_local_unselected_rule": "sequence_evidence_only_and_rearbitrate_from_latest_frame",
+    "forbidden_cross_action_identity_inputs": [
+      "absolute_coordinates",
+      "relative_same_type_index",
+      "duration_text",
+      "normalized_content_hash_alone",
+      "frame_visual_id",
+      "canonical_visual_id",
+      "voice_anchor_alias",
+      "image_physical_anchor"
+    ]
+  },
+  "frame_action_binding_contract": {
+    "release": "0.9.57",
+    "purpose": "carry_one_worker_approved_current_media_action_policy_and_current_frame_diagnostic_evidence_without_claiming_cross_frame_identity",
+    "durable_identity": false,
+    "observation_owner": "sidecar",
+    "admission_owner": "worker",
+    "required_prepare_evidence": [
+      "selected_action_token",
+      "pre_frame_id",
+      "selected_pre_observation_id",
+      "selected_target_fingerprint",
+      "candidate_group_count",
+      "ordered_frame_observations"
+    ],
+    "sidecar_execute_checks": [
+      "token_unconsumed",
+      "same_authorized_private_conversation",
+      "one_unique_target_under_the_worker_approved_current_frame_selection_policy",
+      "current_click_bounds_and_click_point_are_valid_inside_the_latest_frame_target"
+    ],
+    "sidecar_may_return": [
+      "raw_current_observations",
+      "target_not_found",
+      "target_ambiguous",
+      "cancelled_before_trigger",
+      "action_receipt"
+    ],
+    "sidecar_must_not_return": [
+      "same_business_message",
+      "worker_stable_id",
+      "source_message_key",
+      "commit_basis"
+    ],
+    "worker_rules": {
+      "normal_current_unique_target": "allow_exactly_one_physical_action_using_only_the_latest_frame_geometry",
+      "frame_change_before_trigger": "do_not_compare_old_and_new_geometry_or_observation_ids_for_identity; apply_the_worker_approved_current_frame_selection_policy_once",
+      "not_found_or_ambiguous": "zero_click_and_return_specific_error",
+      "confirmed_actual_result_receipt": "commit_reserved_identity_through_the_single_worker_commit_gate",
+      "triggered_result_unresolved": "preserve_action_journal_forbid_reclick_create_zero_handoff_and_brain_calls_set_flow_technical_failed_and_worker_faulted"
+    },
+    "absence_of_native_id_behavior": "supported_and_not_a_standalone_reason_to_block_first_action",
+    "forbidden_shortcuts": [
+      "sidecar_business_identity_decision",
+      "backend_identity_reconstruction",
+      "role_type_duration_position_as_durable_identity",
+      "current_confirmed_action_mapping_required_before_current_action",
+      "worker_stable_id_required_before_current_action"
+    ],
+    "forbidden_execute_comparisons": [
+      "old_vs_current_observation_id",
+      "old_vs_current_coordinates",
+      "old_vs_current_relative_quantized_bounds",
+      "old_vs_current_64_bucket_digest",
+      "old_vs_current_bubble_crop_fingerprint",
+      "old_vs_current_visual_similarity"
+    ]
+  },
+  "pre_send_message_viewport_contract": {
+    "release": "0.9.57",
+    "selected_target_fingerprint_scope": "prepare_frame_diagnostic_only_and_forbidden_as_an_execute_identity_or_equality_gate",
+    "selected_target_forbidden_inputs": [
+      "message_viewport_change_digest",
+      "raw_message_viewport_rgb",
+      "raw_full_wechat_rgb",
+      "input_caret_pixels",
+      "toolbar_pixels",
+      "sidebar_pixels",
+      "hover_or_selection_pixels",
+      "voice_playback_animation_pixels",
+      "gif_animation_frame_pixels"
+    ],
+    "message_viewport_change_digest_schema_version": 3,
+    "message_viewport_change_digest_fields": [
+      "screen_order",
+      "sender_role",
+      "message_type",
+      "normalized_content_signature",
+      "media_state"
+    ],
+    "message_viewport_change_digest_rule": "sha256_of_canonical_json_from_the_ordered_normalized_production_observation_sequence_only",
+    "message_viewport_change_digest_scope": "shared_geometry_free_business_change_projection_only; never_a_media_identity_or_click_target_binding",
+    "send_context_business_digest_schema_version": 3,
+    "send_context_business_digest_fields": [
+      "screen_order",
+      "sender_role",
+      "message_type",
+      "normalized_content_signature",
+      "media_state"
+    ],
+    "send_context_business_digest_forbidden_fields": [
+      "absolute_coordinates",
+      "relative_quantized_bounds",
+      "ocr_bounds",
+      "bubble_rect",
+      "screenshot_pixels",
+      "frame_id",
+      "observation_id",
+      "coordinate_derived_source_id",
+      "bubble_or_roi_visual_fingerprint"
+    ],
+    "send_context_business_digest_rule": "pre_send_refresh_S0_S1_S2_and_C4_share_one_pure_ordered_business_projection; geometry_only_changes_never_change_this_digest; sidecar_must_complete_its_single_same_frame_physical_row_voice_merge_before_projection_and_worker_must_reject_duplicate_or_conflicting_observations_instead_of_merging_again",
+    "ignored_dynamic_visuals": [
+      "input_caret",
+      "bottom_toolbar",
+      "sidebar",
+      "other_conversation_activity",
+      "gif_or_animated_emoji_frame",
+      "scrollbar",
+      "hover_effect",
+      "voice_playback_or_progress_animation",
+      "red_dot",
+      "selection_border"
+    ],
+    "raw_rgb_hash_forbidden": true,
+    "full_screen_hash_fallback_forbidden": true,
+    "layout_required_regions": [
+      "chat_header_bounds",
+      "message_viewport_bounds",
+      "input_bounds"
+    ],
+    "pre_send_context_guard_required_fields": [
+      "ok",
+      "schema_version",
+      "layout_snapshot_id",
+      "message_viewport_bounds",
+      "sequence",
+      "message_count",
+      "message_viewport_change_digest",
+      "sequence_sha256",
+      "bottom",
+      "raw_rgb_hash_used"
+    ],
+    "pre_send_context_guard_integrity_rule": "both_worker_pre_send_checks_require_ok_true_and_one_nonempty_layout_snapshot_id; schema_version_must_equal_send_context_business_digest_schema_version; message_count_must_equal_the_ordered_sequence_length; screen_order_must_be_contiguous; both_digests_must_equal_sha256_of_the_canonical_sequence; bottom_must_equal_the_last_sequence_item_or_null_for_an_empty_sequence; raw_rgb_hash_used_must_be_false; worker_must_recompute_the_same_shared_pure_projection_from_the_exact_response_observations_and_require_ordered_equality_for_count_role_type_normalized_content_signature_and_media_state; viewport_bounds_are_only_layout_evidence_and_must_not_enter_cross_frame_business_equality_or_message_identity",
+    "pre_send_passive_reread_layout_rule": "after_the_single_allowed_passive_reread_worker_must_repeat_the_full_context_guard_and_exact_observations_binding_check_before_any_sequence_result_is_used; an_invalid_or_cross_frame_guard_returns_C2_PRE_SEND_LAYOUT_INVALID_instead_of_a_sequence_error",
+    "pre_send_context_guard_invalid_rule": "return_C2_PRE_SEND_LAYOUT_INVALID_without_passive_reread_handoff_claim_send_text_input_or_any_media_action; settle_the_original_reply_task_and_flow_as_technical_failed_release_the_ui_lock_and_set_the_worker_faulted",
+    "layout_invalid_error": "C2_PRE_SEND_LAYOUT_INVALID",
+    "layout_invalid_terminal_rule": "cancel_old_reply_set_task_and_flow_technical_failed_release_ui_lock_set_worker_faulted_and_forbid_handoff_or_automatic_retry",
+    "maximum_full_reidentification_count": 1,
+    "changed_again_error": "C2_PRE_SEND_MESSAGE_VIEWPORT_CHANGED_AGAIN",
+    "pre_send_specific_errors": [
+      "C2_PRE_SEND_TEXT_CONTENT_UNREADABLE",
+      "C2_PRE_SEND_MESSAGE_SEQUENCE_ALIGNMENT_FAILED",
+      "C2_PRE_SEND_MESSAGE_ROLE_UNCONFIRMED",
+      "C2_PRE_SEND_VOICE_TARGET_NOT_FOUND",
+      "C2_PRE_SEND_VOICE_TARGET_AMBIGUOUS",
+      "C2_PRE_SEND_IMAGE_TARGET_NOT_FOUND",
+      "C2_PRE_SEND_IMAGE_TARGET_AMBIGUOUS",
+      "C2_PRE_SEND_SYSTEM_CONTENT_UNREADABLE",
+      "C2_PRE_SEND_SYSTEM_CLASSIFICATION_UNRESOLVED",
+      "C2_PRE_SEND_MESSAGE_VIEWPORT_CHANGED_AGAIN",
+      "C2_PRE_SEND_LAYOUT_INVALID",
+      "C2_PRE_SEND_FACT_CHECKPOINT_INVALID"
+    ],
+    "obsolete_production_error": "C2_VOICE_PREPARE_TARGET_UNSTABLE",
+    "physical_media_action_rule": "each_voice_or_image_action_may_trigger_at_most_once_and_post_trigger_waits_are_passive_evidence_reads_only"
+  },
+  "pre_send_fact_checkpoint_contract": {
+    "release": "0.9.57",
+    "checkpoint_revision": 5,
+    "checkpoint_owner": "backend",
+    "comparison_and_decision_owner": "worker",
+    "sidecar_access": "forbidden_except_for_the_worker_bound_final_send_guard_that_invokes_the_exact_shared_worker_comparator_without_reconstructing_checkpoint_identity",
+    "portable_pure_comparator_module": "apps.wechat_ai_customer_service.adapters.business_viewport_continuity",
+    "portable_dependency_rule": "the_shared_pure_comparator_must_import_no_chejin_worker_client_UI_network_storage_or_durable_identity_owner; worker_and_independent_omniauto_sidecar_must_import_the_same_implementation",
+    "sidecar_verification_rule": "sidecar_may_only_verify_the_worker_bound_credential_against_the_latest_frame_through_the_shared_pure_comparator_and_must_never_define_a_second_algorithm_bind_durable_identity_or_fabricate_a_worker_comparison_result",
+    "purpose": "compare_the_facts_used_by_one_brain_reply_with_one_fresh_complete_ordered_wechat_tail_without_reidentifying_committed_messages",
+    "storage": "MessageBatch.ai_request_snapshot.pre_send_fact_checkpoint",
+    "worker_comparison_result_path": "pre_send_fact_checkpoint_comparison",
+    "worker_comparison_result_nested_duplicate_forbidden": true,
+    "final_send_guard_binding_rule": "worker_must_bind_the_exact_top_level_pre_send_fact_checkpoint_comparison_and_its_matched_checkpoint_boundary_tokens_before_S0_S1_S2; a_missing_or_invalid_binding_is_C3_SEND_CONTEXT_GUARD_INVALID",
+    "technical_guard_failure_rule": "C3_SEND_CONTEXT_GUARD_REQUIRED_or_C3_SEND_CONTEXT_GUARD_INVALID_is_zero_input_zero_click_zero_send_zero_handoff_zero_feishu_and_worker_faulted",
+    "required_checkpoint_fields": [
+      "checkpoint_revision",
+      "conversation_id",
+      "batch_id",
+      "baseline_kind",
+      "authoritative_frame_source",
+      "committed_tail",
+      "tail_complete"
+    ],
+    "committed_tail_item_fields": [
+      "worker_stable_id",
+      "sender_role",
+      "message_type",
+      "item_state",
+      "stable_fact_signature",
+      "continuity_basis",
+      "continuity_signature",
+      "commit_basis",
+      "action_receipt_digest",
+      "reply_fact_evidence",
+      "physical_identity_confirmed"
+    ],
+    "baseline_kinds": {
+      "message_tail": "requires_a_nonempty_tail_from_one_complete_initial_read_or_final_read_frame",
+      "friend_welcome_empty": "requires_an_empty_tail_and_control_empty_source; send_is_allowed_only_while_the_fresh_current_frame_still_has_zero_business_messages"
+    },
+    "authoritative_frame_sources": [
+      "initial_read",
+      "final_read",
+      "control_empty"
+    ],
+    "media_continuity_rule": "pre_send_compares_only_the_complete_committed_business_fact_sequence; coordinates_pixels_observation_ids_bubble_crop_fingerprints_and_action_local_geometry_must_not_participate",
+    "terminal_committed_fact_equivalence_rule": "voice_only; returns_physical_identity_confirmed_false_and_match_basis_terminal_committed_fact_equivalence; proves_only_that_the_old_reply_depends_on_the_same_observable_voice_facts_and_never_that_the_fresh_observation_is_the_same_physical_message",
+    "terminal_committed_fact_evidence": {
+      "required_checkpoint_position": "last_item_of_the_frozen_committed_tail",
+      "required_commit_bases": [
+        "confirmed_voice_action"
+      ],
+      "required_common_fields": [
+        "action_receipt_digest",
+        "sender_role",
+        "message_type",
+        "item_state"
+      ],
+      "voice_exact_facts": [
+        "normalized_transcript_sha256",
+        "normalized_voice_duration_when_available"
+      ],
+      "perceptual_hash_alone_forbidden": true,
+      "current_tail_complete_required": true,
+      "all_preceding_facts_unique_and_equal_required": true
+    },
+    "terminal_fact_equivalence_forbidden_outputs": [
+      "inherit_old_worker_stable_id",
+      "source_message_key",
+      "ledger_entry",
+      "outbox_entry",
+      "messages_ingest",
+      "media_ui_action"
+    ],
+    "image_pre_send_safety_rule": {
+      "committed_existing_image": "compare_only_its_formal_committed_business_fact_and_media_terminal_state_inside_the_complete_ordered_checkpoint",
+      "unique_new_image_suffix": "supersede_the_old_reply_process_the_new_image_through_the_single_current_frame_action_pipeline_then_generate_a_new_brain_reply",
+      "bubble_or_roi_fingerprint_scope": "diagnostics_only_and_forbidden_as_cross_frame_image_identity_checkpoint_equality_or_send_authorization",
+      "technical_action_failure": "after_an_image_action_is_or_may_be_triggered_an_incomplete_or_nonunique_result_is_a_client_bug_that_faults_the_worker_and_never_creates_a_handoff"
+    },
+    "binding_fields": [
+      "conversation_id",
+      "batch_id",
+      "reply_action_id",
+      "checkpoint_digest"
+    ],
+    "binding_digest_rule": "sha256_of_canonical_checkpoint_json_without_reply_action_id",
+    "backend_freeze_rule": "build_once_from_the_latest_complete_initial_read_or_final_read_tail_resolved_only_to_formal_message_events_actually_used_by_the_brain_request; never_fall_back_to_entire_database_history_and_never_rebuild_from_current_state",
+    "worker_persistence_rule": "validate_and_persist_the_first_bound_copy_in_local_sqlite_then_require_every_retry_and_claim_send_response_to_match_exactly",
+    "comparison_results": [
+      "checkpoint_equal",
+      "checkpoint_unique_prefix_with_suffix",
+      "checkpoint_not_continuous"
+    ],
+    "equal_rule": "allow_unchanged_sendable_without_reidentifying_reingesting_or_reprocessing_any_committed_prefix_item",
+    "unique_suffix_rule": "supersede_the_old_reply_and_route_only_the_nonempty_new_suffix_through_the_existing_text_voice_image_pipeline",
+    "not_continuous_rule": "allow_exactly_one_passive_full_reread_then_return_the_specific_sequence_error_without_using_pixels_coordinates_or_image_crop_fingerprints_as_an_identity_tiebreaker",
+    "invalid_error": "C2_PRE_SEND_FACT_CHECKPOINT_INVALID",
+    "invalid_terminal_rule": "zero_wechat_operation_zero_handoff_cancel_task_flow_as_technical_failure_release_ui_lock_and_set_worker_faulted",
+    "forbidden_requests": [
+      "messages_ingest.pre_send_fact_checkpoint",
+      "sidecar_request.pre_send_fact_checkpoint",
+      "sidecar_response.pre_send_fact_checkpoint"
+    ],
+    "forbidden_shortcuts": [
+      "rejudge_committed_worker_stable_id_during_pre_send_refresh",
+      "rebuild_checkpoint_from_current_screenshot",
+      "rebuild_checkpoint_from_latest_identity_checkpoint",
+      "tail_voice_or_image_identity_exception",
+      "global_compatible_relaxation",
+      "treat_terminal_fact_equivalence_as_physical_identity",
+      "copy_frozen_worker_stable_id_to_fresh_observation"
+    ]
+  },
+  "voice_action_binding_contract": {
+    "owner": "omniauto",
+    "stages": [
+      "prepare",
+      "execute"
+    ],
+    "prepare_ui_action_performed": false,
+    "required_prepare_response_fields": [
+      "pre_frame_id",
+      "selected_pre_observation_id",
+      "selected_action_token",
+      "selected_target_fingerprint",
+      "message_viewport_change_digest",
+      "candidate_group_count",
+      "ui_action_performed"
+    ],
+    "required_request_fields": [
+      "canonical_voice_action_id",
+      "reserved_worker_stable_id",
+      "pre_frame_id",
+      "selected_pre_observation_id",
+      "selected_action_token",
+      "selected_target_fingerprint",
+      "message_viewport_change_digest"
+    ],
+    "required_response_fields": [
+      "voice_action_stage",
+      "canonical_voice_action_id",
+      "reserved_worker_stable_id",
+      "pre_frame_id",
+      "post_frame_id",
+      "selected_pre_observation_id",
+      "selected_action_token",
+      "selected_target_fingerprint",
+      "message_viewport_change_digest",
+      "transcript_binding_status",
+      "transcript_binding_method",
+      "binding_candidate_count",
+      "tracking_frame_ids",
+      "tracking_edges",
+      "action_result_receipt",
+      "confirmed_action_mapping"
+    ],
+    "frame_binding_container": "frame_action_binding",
+    "frame_binding_fields": [
+      "canonical_voice_action_id",
+      "reserved_worker_stable_id",
+      "selected_action_token",
+      "pre_observation_id",
+      "post_observation_id",
+      "binding_confirmed"
+    ],
+    "frame_binding_lifetime": "execute_memory_only_until_confirmed_action_mapping_is_built",
+    "frame_binding_projection_rule": "build_message_observations_v3_may_project_the_in_memory_binding_beside_source_message_for_the_exact_execute_call_only_then_must_strip_it_before_returning_formal_observations",
+    "formal_source_message_forbidden_fields": [
+      "canonical_voice_action_id",
+      "reserved_worker_stable_id",
+      "selected_action_token",
+      "pre_observation_id",
+      "post_observation_id",
+      "binding_confirmed"
+    ],
+    "confirmed_mapping_rule": "action_id_reserved_id_action_token_pre_observation_id_and_exactly_one_post_observation_id_must_match_the_execute_request_before_binding_confirmed",
+    "binding_statuses": [
+      "confirmed",
+      "ambiguous",
+      "failed"
+    ],
+    "identity_bound_terminal_statuses": [
+      "confirmed",
+      "failed"
+    ],
+    "identity_unbound_statuses": [
+      "not_attempted",
+      "ambiguous"
+    ],
+    "confirmed_methods": [
+      "actual_action_result"
+    ],
+    "confirmed_candidate_count": 1,
+    "actual_action_result_rule": "one_physical_action_count_one_unique_result_candidate_one_actual_post_transcript_business_signature_and_one_complete_receipt_must_match_the_worker_reservation_before_commit",
+    "popup_state_query_rule": "a_win32_popup_hwnd_query_exception_is_popup_window_state_unknown_and_must_never_be_reported_as_closed",
+    "post_click_wait_rule": "both_successful_and_failed_click_verification_enter_the_same_passive_transcript_evidence_wait_for_at_most_24_frames_or_120_seconds_without_a_second_transcribe_click",
+    "forbidden_compatibility_fields": [
+      "tracking_candidate_counts"
+    ],
+    "cancel_before_trigger_rule": "token_or_target_revalidation_failure_must_return_cancelled_before_trigger_with_zero_ui_actions_and_burn_the_reservation",
+    "ambiguous_terminal_rule": "persist_the_journal_without_body_binding_or_repeat_click_then_set_flow_technical_failed_and_worker_faulted_with_zero_handoff_and_brain_calls",
+    "worker_behavior": "validate_one_actual_action_result_receipt_without_anchor_coordinate_tracking_or_alternate_identity_reconstruction",
+    "invalid_behavior": "C2_VOICE_IDENTITY_CONTRACT_INVALID"
+  },
+  "image_ui_frame_contract": {
+    "ui_frame_invalidating_actions": [
+      "context_menu_opened",
+      "context_menu_dismissed",
+      "copy_item_clicked"
+    ],
+    "invalidated_field": "ui_frame_invalidated",
+    "refresh_rule": "any_invalidating_action_requires_a_fresh_current_private_chat_read_and_unified_sequence_alignment_before_next_media_ingest_or_brain",
+    "popup_cleanup_rule": "copy_injection_does_not_prove_menu_closure; every_no_progress_error_or_retry_exit_must_safely_dismiss_the_open_popup_before_continuing",
+    "clipboard_success_rule": "only_confirmed_clipboard_progress_and_a_valid_current_image_may_set_menu_opened_false_and_complete_the_image_action",
+    "reuse_rule": "old_frame_may_be_reused_only_when_no_wechat_ui_action_was_performed",
+    "forbidden_shortcuts": [
+      "settled_without_refresh",
+      "infer_reuse_from_terminal_state",
+      "infer_reuse_from_action_count"
+    ]
+  },
+  "session_scan_identity_contract": {
+    "owner": "omniauto",
+    "required_field": "rpa_session_key",
+    "worker_behavior": "forward_only_when_present",
+    "missing_behavior": "exclude_from_scan_result_and_record_missing_session_key_excluded_count",
+    "forbidden_behavior": "worker_must_not_synthesize_session_identity_from_title_index_or_preview"
+  }
+}

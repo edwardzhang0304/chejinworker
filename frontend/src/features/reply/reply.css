@@ -1,0 +1,95 @@
+.reply-page { min-width:0; height:100%; display:flex; flex-direction:column; }
+.reply-page .reply-tabs { display:flex; flex:none; width:fit-content; max-width:100%; margin:0 0 var(--section-gap); }
+.reply-tabs button { white-space:nowrap; }
+.reply-page h2,.reply-drawer h2,.reply-modal h2 { margin:0; font-size:17px; }
+.reply-page h3 { font-size:14px; margin:0; }
+.reply-page small,.reply-modal small,.reply-drawer small { color:var(--muted); font-size:12px; }
+.reply-page .reply-work { flex:1; padding:0; min-height:390px; display:grid; grid-template-columns:minmax(150px,.65fr) minmax(325px,1.65fr) minmax(250px,1fr); overflow:hidden; }
+.reply-cats,.reply-questions,.reply-compare { min-width:0; overflow:auto; padding:18px; }
+.reply-cats,.reply-questions { border-right:1px solid var(--soft-line); }
+.reply-work header,.reply-line,.reply-question-title,.reply-folder,.reply-option,.reply-option label,.reply-feedback { display:flex; align-items:center; gap:8px; }
+.reply-work header,.reply-line { justify-content:space-between; }
+.reply-work header { margin-bottom:14px; min-height:30px; }
+.reply-work button { font:inherit; }
+.reply-work .reply-icon { display:inline-grid; place-content:center; width:30px; height:30px; flex:none; padding:0; border:0; background:transparent; color:var(--muted); }
+.reply-icon:hover { background:var(--primary-soft); }
+.reply-work .reply-folder { width:100%; background:transparent; border:0; text-align:left; padding:10px 8px; border-radius:6px; color:var(--muted); }
+.reply-folder small { margin-left:auto; }
+.reply-work .reply-folder.chosen { color:var(--primary-deep); background:var(--primary-soft); font-weight:600; }
+.reply-category-list { display:grid; gap:2px; }
+.reply-category-item { position:relative; min-width:0; }
+.reply-category-item .reply-folder { width:100%; min-height:38px; padding-right:32px; }
+.reply-category-item .reply-folder svg { flex:none; }
+.reply-category-item .reply-folder span { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.reply-category-item .reply-folder small { position:absolute; right:10px; }
+.reply-work .reply-rename { position:absolute; top:4px; right:2px; opacity:0; pointer-events:none; }
+.reply-category-item:is(:hover,:focus-within) .reply-rename { opacity:1; pointer-events:auto; }
+.reply-category-item:is(:hover,:focus-within):has(.reply-rename) small:not([role]) { visibility:hidden; }
+.reply-name-edit { display:grid; grid-template-columns:minmax(0,1fr) 24px 24px; align-items:center; gap:2px; min-height:38px; }
+.reply-name-edit input { width:100%; min-width:0; height:32px; padding:0 5px; font:inherit; border:1px solid var(--primary); border-radius:5px; }
+.reply-name-edit .reply-icon { width:24px; }
+.reply-category-item #category-error { display:block; color:var(--danger); margin:2px 0 5px; }
+@media(any-pointer:coarse),(hover:none){
+  .reply-work .reply-rename { opacity:1; pointer-events:auto; }
+  .reply-category-item:has(.reply-rename) .reply-folder { padding-right:48px; }
+  .reply-category-item:has(.reply-rename) .reply-folder small { right:33px; visibility:visible; }
+}
+@media(max-width:800px){.reply-category-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); }}
+.reply-question { border-top:1px solid var(--line); }
+.reply-question-title { width:100%; min-height:46px; padding:8px 0; text-align:left; font-weight:600!important; background:transparent; border:0; }
+.reply-details { padding-bottom:18px; }
+.reply-links { display:flex; gap:16px; }
+.reply-links button,.reply-suggestions td button { border:0; background:none; padding:0; font:inherit; color:var(--primary-deep); text-align:left; }
+.reply-live { color:var(--muted); border-bottom:1px solid var(--soft-line); padding-bottom:14px; }
+.reply-details header { margin-bottom:4px; }
+.reply-option { justify-content:space-between; padding:8px 0; }
+.reply-option label { align-items:baseline; color:var(--ink); cursor:pointer; font-weight:400; }
+.reply-option input { flex:none; accent-color:var(--primary); width:15px; height:15px; margin:0; }
+.reply-option small { display:inline-block; color:var(--primary-deep); margin-left:8px; }
+.reply-work .reply-option label>span { font-size:14px; color:var(--ink); }
+.reply-line { margin-top:16px; padding-top:12px; border-top:1px solid var(--soft-line); }
+.reply-line svg { vertical-align:middle; }
+.reply-compare { background:#f8fafd; }
+.reply-dialogue { padding:14px 0; }
+.reply-dialogue h3 { color:var(--muted); font-weight:500; font-size:13px; }
+.reply-dialogue p { margin:7px 0 0; padding:10px 12px; background:white; border:1px solid var(--line); border-radius:6px; line-height:1.65; }
+.reply-dialogue.proposed p { background:var(--primary-soft); border-color:#d7e4fc; }
+.reply-empty { color:var(--muted); padding:36px 4px; text-align:center; }
+.reply-empty button { display:block; margin:8px auto; }
+.reply-feedback { padding:8px 12px; color:var(--primary-deep); background:var(--primary-soft); margin-bottom:12px; }
+.reply-suggestions { flex:1; }
+.reply-suggestions table { width:100%; border-collapse:collapse; }
+.reply-suggestions td,.reply-suggestions th { padding:12px; text-align:left; }
+.reply-suggestions tr { border-bottom:1px solid var(--soft-line); }
+.reply-suggestions tbody tr { cursor:pointer; }
+.reply-suggestions tbody tr:hover { background:var(--primary-soft); }
+.reply-suggestions th:first-child,.reply-suggestions td:first-child { width:42%; }
+.reply-suggestions td button { max-width:100%; white-space:normal; line-height:1.5; }
+@media(min-width:1250px){.reply-page:has(.reply-drawer) .reply-suggestions { margin-right:calc(var(--drawer-width) - var(--page-padding) + 8px); }}
+.reply-suggestions th { background:#f5f7fa; color:var(--muted); }
+.reply-drawer { display:flex; flex-direction:column; }
+.reply-drawer .ui-drawer-content { flex:1; overflow:auto; }
+.reply-field { display:grid; gap:6px; margin:0 0 14px; color:var(--ink); font-weight:500; }
+.reply-field i { color:var(--danger); }
+.reply-field input,.reply-field select,.reply-field textarea { width:100%; min-width:0; min-height:var(--control-height); border:1px solid var(--line); border-radius:6px; padding:8px 10px; color:var(--ink); background:white; font:inherit; }
+.reply-field textarea { min-height:82px; resize:vertical; }
+.reply-modal { width:min(470px,calc(100vw - 32px)); max-height:85vh; overflow:auto; }
+.reply-stack { display:grid; gap:12px; margin:10px 0; }
+.reply-stack article { padding:12px 0; border-bottom:1px solid var(--soft-line); }
+.reply-stack p { margin:5px 0 10px; line-height:1.6; overflow-wrap:anywhere; }
+.reply-stack article button { display:block; }
+@media(max-width:1050px){.reply-page .reply-work{grid-template-columns:132px minmax(250px,1.4fr) minmax(200px,1fr)}.reply-cats,.reply-questions,.reply-compare{padding:12px}}
+@media(max-width:800px){.reply-page{height:auto;min-height:100%}.reply-page .reply-work{display:flex;flex-direction:column;overflow:visible}.reply-cats,.reply-questions{border:0;border-bottom:1px solid var(--line)}.reply-work .reply-folder{width:auto;display:inline-flex}.reply-folder small{margin-left:6px}.reply-suggestions{overflow-x:auto}.reply-tabs button{font-size:13px}}
+
+.reply-controls,.reply-modal fieldset { margin:0; padding:0; min-width:0; border:0; }
+.reply-controls { display:flex; flex:1; min-height:0; flex-direction:column; }
+.reply-question-group + .reply-question-group { margin-top:12px; }
+.reply-question-group > h3 { color:var(--muted); margin:8px 0; }
+.reply-work .reply-category-item .reply-folder { width:100%; }
+.reply-work .reply-name-edit .reply-icon { width:24px; }
+.reply-work .reply-icon:not(:disabled):hover { background:var(--primary-soft); }
+.reply-option label { min-width:0; overflow-wrap:anywhere; }
+.reply-question-title svg { flex:none; }
+.reply-page button:focus-visible,.reply-modal button:focus-visible { outline:2px solid var(--primary-deep); outline-offset:2px; }
+.reply-dialogue .reply-customer-text { display:block; width:100%; text-align:left; color:inherit; font:inherit; background:transparent; border:0; padding:0; }
+.reply-modal .modal-actions .text-button { margin:0 auto 0 0; }

@@ -1,0 +1,14 @@
+{
+  "source_commit": "a161d6a0beaa2e2c0d460be3bd0b1997aa1c7e48",
+  "source_branch": "gray-release-0.11.x",
+  "exported_files": 1880,
+  "excluded_files": 387,
+  "changed_files": 284,
+  "bytes": 31867633,
+  "replacements": {
+    "literal_replacement": 614,
+    "phone": 612,
+    "contact_code": 1242,
+    "email": 24
+  }
+}

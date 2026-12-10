@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>车金 AI 运营后台</title>
+    <link rel="stylesheet" href="./ops-admin.css?v=knowledge-design-20260903a" />
+  </head>
+  <body>
+    <main class="login-view" data-login-view>
+      <section class="login-panel" aria-labelledby="login-title">
+        <header class="login-brand">
+          <span class="brand-mark">车</span>
+          <span>
+            <strong>车金 AI</strong>
+            <small>运营后台</small>
+          </span>
+        </header>
+
+        <div class="login-heading">
+          <h1 id="login-title">登录运营后台</h1>
+          <p>使用已开通的运营账号登录</p>
+        </div>
+
+        <div class="login-alert" role="alert" data-login-alert hidden></div>
+
+        <form class="login-form" data-login-form novalidate>
+          <label>
+            <span>账号</span>
+            <input type="text" name="username" autocomplete="username" placeholder="请输入账号" data-login-username />
+          </label>
+          <label>
+            <span>密码</span>
+            <span class="password-field">
+              <input type="password" name="password" autocomplete="current-password" placeholder="请输入密码" data-login-password />
+              <button type="button" class="password-toggle" aria-label="显示密码" aria-pressed="false" data-password-toggle>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.1 12s3.6-6 9.9-6 9.9 6 9.9 6-3.6 6-9.9 6-9.9-6-9.9-6Z" />
+                  <circle cx="12" cy="12" r="2.7" />
+                </svg>
+              </button>
+            </span>
+          </label>
+          <button class="primary-button login-submit" type="submit" disabled data-login-submit>
+            <span data-login-submit-label>登录</span>
+            <span class="login-spinner" aria-hidden="true" data-login-spinner hidden></span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <div class="app-shell" data-app-shell hidden>
+      <aside class="sidebar" aria-label="运营后台导航">
+        <a class="brand" href="./ops-admin.html" aria-label="车金 AI 运营后台">
+          <span class="brand-mark">车</span>
+          <span>
+            <strong>车金 AI</strong>
+            <small>运营后台</small>
+          </span>
+        </a>
+
+        <nav class="side-nav">
+          <button type="button" data-module="leads">
+            <span>线索管理</span>
+          </button>
+          <button type="button" data-module="vehicles">
+            <span>车辆管理</span>
+          </button>
+          <button type="button" data-module="knowledge">
+            <span>知识管理</span>
+          </button>
+          <button type="button" data-module="sales">
+            <span>销售管理</span>
+          </button>
+          <button type="button" data-module="workers">
+            <span>Worker 管理</span>
+          </button>
+          <button type="button" data-module="tasks">
+            <span>任务中心</span>
+          </button>
+          <button type="button" data-module="logs">
+            <span>操作日志</span>
+          </button>
+        </nav>
+
+        <div class="account-area">
+          <div class="account-menu" data-account-menu hidden>
+            <button type="button" data-action="logout">退出登录</button>
+          </div>
+          <button class="account-button" type="button" aria-expanded="false" data-account-button>
+            <span class="account-avatar">运</span>
+            <span class="account-copy">
+              <strong>运营账号</strong>
+              <small>全部功能权限</small>
+            </span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace is-empty" data-workspace>
+        <section class="empty-workspace" data-empty-workspace>
+          <div>
+            <span class="empty-icon">车</span>
+            <h1>请选择左侧模块</h1>
+            <p>从左侧选择需要处理的业务模块。</p>
+          </div>
+        </section>
+
+        <section class="screen screen-leads" data-module-content="leads" hidden>
+          <header class="screen-header">
+            <div>
+              <p>线索运营</p>
+              <h1>线索管理</h1>
+            </div>
+            <button class="primary-button" type="button" data-open-modal="lead" data-action="reset-lead-form">新增客户</button>
+          </header>
+
+              <section class="metric-grid" aria-label="线索运营指标">
+            <article data-stat="today_new_count">
+              <span>今日新增</span>
+              <strong>28</strong>
+              <p>今日创建 28 条</p>
+            </article>
+            <article data-stat="assigned_count">
+              <span>已分配</span>
+              <strong>24</strong>
+              <p>轮询成功率 85.7%</p>
+            </article>
+            <article data-stat="unassigned_count">
+              <span>未分配</span>
+              <strong class="warning-text">4</strong>
+              <p>无可用销售 3 条</p>
+            </article>
+            <article data-stat="duplicate_event_count">
+              <span>重复录入</span>
+              <strong>7</strong>
+              <p>备注已追加到原线索</p>
+            </article>
+          </section>
+
+          <div class="work-grid">
+            <section class="panel lead-list-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>线索列表</h2>
+                  <p>手机号默认脱敏，无效线索可按状态筛选。</p>
+                </div>
+              </div>
+
+              <div class="filter-card">
+                <label>
+                  <span>搜索</span>
+                  <input type="search" placeholder="客户名称、手机号后四位、微信、备注" aria-label="搜索客户名称、手机号后四位、微信、备注" data-filter="keyword" />
+                </label>
+                <label>
+                  <span>状态</span>
+                  <select aria-label="筛选线索状态" data-filter="status">
+                    <option value="">全部状态</option>
+                    <option value="assigned">已分配</option>
+                    <option value="unassigned">未分配</option>
+                    <option value="invalid">无效</option>
+                  </select>
+                </label>
+                <label>
+                  <span>销售</span>
+                  <select aria-label="筛选销售" data-filter="sales_id">
+                    <option value="">全部销售</option>
+                    <option>张伟</option>
+                    <option>王敏</option>
+                    <option>李强</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="bulk-row">
+                <span data-selected-count>已选 2 条</span>
+                <div>
+                  <button type="button" data-open-modal="invalid" data-invalid-mode="batch">标记无效</button>
+                  <button type="button" data-action="export-selected">导出</button>
+                </div>
+              </div>
+
+              <div class="table-card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th><input type="checkbox" aria-label="全选线索" data-select-all-leads /></th>
+                      <th>客户</th>
+                      <th>联系方式</th>
+                      <th>状态</th>
+                      <th>销售</th>
+                      <th>重复</th>
+                      <th>备注摘要</th>
+                      <th>更新时间</th>
+                    </tr>
+                  </thead>
+                  <tbody data-leads-table>
+                    <tr class="selected" data-lead-id="static-lead-1">
+                      <td><input type="checkbox" checked aria-label="选择王先生" /></td>
+                      <td class="lead-cell"><strong>王先生</strong></td>
+                      <td class="contact-cell"><strong>138****6678</strong><small>wx_car_2026</small></td>
+                      <td><span class="status assigned">已分配</span></td>
+                      <td>张伟</td>
+                      <td><button class="link-button" type="button" data-action="open-detail" data-lead-id="static-lead-1">3 次</button></td>
+                      <td>预算 10 万，想看 SUV...</td>
+                      <td>06-02 14:30</td>
+                    </tr>
+                    <tr data-lead-id="static-lead-2">
+                      <td><input type="checkbox" aria-label="选择李女士" /></td>
+                      <td class="lead-cell"><strong>李女士</strong></td>
+                      <td class="contact-cell"><strong>139****9081</strong><small>wx_li_auto</small></td>
+                      <td><span class="status unassigned">未分配</span></td>
+                      <td>暂无</td>
+                      <td>0 次</td>
+                      <td>想周末到店看车</td>
+                      <td>06-02 13:12</td>
+                    </tr>
+                    <tr data-lead-id="static-lead-3">
+                      <td><input type="checkbox" checked aria-label="选择刘先生" /></td>
+                      <td class="lead-cell"><strong>刘先生</strong></td>
+                      <td class="contact-cell"><strong>136****4210</strong><small>未填写微信</small></td>
+                      <td><span class="status assigned">已分配</span></td>
+                      <td>王敏</td>
+                      <td>1 次</td>
+                      <td>关注贷款月供</td>
+                      <td>06-02 11:08</td>
+                    </tr>
+                    <tr data-lead-id="static-lead-4">
+                      <td><input type="checkbox" aria-label="选择赵女士" /></td>
+                      <td class="lead-cell"><strong>赵女士</strong></td>
+                      <td class="contact-cell"><strong>137****2331</strong><small>wx_zhao_car</small></td>
+                      <td><span class="status invalid">无效</span></td>
+                      <td>李强</td>
+                      <td>0 次</td>
+                      <td>无效原因：空号</td>
+                      <td>06-01 18:42</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pagination-row">
+                <div class="pagination-total">
+                  <span>共 <strong data-total-count>128</strong> 条</span>
+                  <select aria-label="每页条数" data-page-size>
+                    <option value="20">20条/页</option>
+                    <option value="50">50条/页</option>
+                    <option value="100">100条/页</option>
+                  </select>
+                </div>
+                <nav aria-label="线索分页" data-pagination>
+                  <button type="button">上一页</button>
+                  <strong>1</strong>
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <span>...</span>
+                  <button type="button">7</button>
+                  <button type="button">下一页</button>
+                </nav>
+              </div>
+            </section>
+
+            <aside class="panel detail-drawer closed" data-drawer>
+              <div class="drawer-head">
+                <div>
+                  <p>线索详情</p>
+                  <h2 data-detail-name>王先生</h2>
+                </div>
+                <button class="icon-button" type="button" data-close-drawer aria-label="关闭详情">×</button>
+              </div>
+
+              <section class="identity-card">
+                <span class="status assigned" data-detail-status>已分配</span>
+                <dl>
+                  <div>
+                    <dt>主手机号</dt>
+                    <dd data-detail-phone>138****6678</dd>
+                  </div>
+                  <div>
+                    <dt>当前销售</dt>
+                    <dd data-detail-sales>张伟</dd>
+                  </div>
+                  <div>
+                    <dt>分配方式</dt>
+                    <dd>轮询自动分配</dd>
+                  </div>
+                  <div>
+                    <dt>创建时间</dt>
+                    <dd data-detail-created>2026-06-02 14:30</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <div class="tabs" role="tablist" aria-label="线索详情标签">
+                <button class="active" type="button">概览</button>
+                <button type="button">备注</button>
+                <button type="button">重复记录</button>
+                <button type="button">分配记录</button>
+              </div>
+
+              <div class="detail-drawer-scroll">
+                <section class="detail-block" data-detail-contacts>
+                  <h3>联系方式</h3>
+                  <div class="contact-row">
+                    <span>手机</span>
+                    <strong>138****6678</strong>
+                    <button type="button">查看完整</button>
+                  </div>
+                  <div class="contact-row">
+                    <span>微信</span>
+                    <strong>wx_car_2026</strong>
+                    <button type="button">复制</button>
+                  </div>
+                  <div class="contact-row">
+                    <span>邮箱</span>
+                    <strong>未填写</strong>
+                  </div>
+                </section>
+
+              <section class="detail-block" data-detail-flow>
+                <h3>任务链路</h3>
+                <ol class="flow-list">
+                  <li>
+                    <strong>手机号去重完成</strong>
+                    <span>未新建重复线索，记录可追溯。</span>
+                  </li>
+                  <li>
+                    <strong>轮询分配完成</strong>
+                    <span>指针 A -> B，分配给张伟。</span>
+                  </li>
+                  <li>
+                    <strong>重复备注已追加</strong>
+                    <span>2026-06-02 14:30 运营小陈追加。</span>
+                  </li>
+                </ol>
+              </section>
+
+                <section class="detail-block detail-compact-block">
+                  <h3>会话信息</h3>
+                  <dl class="drawer-dl detail-conversation-dl">
+                    <div><dt>会话绑定</dt><dd><span class="status assigned">已绑定</span></dd></div>
+                    <div><dt>最近消息</dt><dd>想了解周末到店试驾安排</dd></div>
+                    <div><dt>消息时间</dt><dd>06-02 14:42</dd></div>
+                  </dl>
+                </section>
+              </div>
+
+              <section class="detail-actions" data-detail-actions>
+                <h3>操作</h3>
+                <button type="button" data-open-modal="invalid" data-invalid-mode="single">标记无效</button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen screen-vehicles" data-module-content="vehicles" hidden>
+          <header class="screen-header vehicle-screen-header">
+            <div>
+              <p>车辆资料运营</p>
+              <h1>车辆管理</h1>
+            </div>
+            <div class="screen-actions" data-vehicle-edit-actions>
+              <button type="button" data-open-modal="vehicle-import">导入车辆</button>
+              <button class="primary-button" type="button" data-open-modal="vehicle-create">新增车辆</button>
+            </div>
+          </header>
+
+          <section class="metric-grid management-metrics vehicle-metrics" aria-label="车辆管理指标">
+            <article>
+              <span>车辆总数</span>
+              <strong>126</strong>
+              <p>近 30 天新增 18 辆</p>
+            </article>
+            <article>
+              <span>已上架</span>
+              <strong>86</strong>
+              <p>可用于客服查询与推荐</p>
+            </article>
+            <article>
+              <span>已下架</span>
+              <strong>40</strong>
+              <p>仍可在后台维护</p>
+            </article>
+            <article>
+              <span>待补充资料</span>
+              <strong class="warning-text">7</strong>
+              <p>缺价格或有效图片</p>
+            </article>
+          </section>
+
+          <div class="management-grid vehicle-management-grid">
+            <section class="panel management-list-panel vehicle-list-panel">
+              <div class="panel-header">
+                <div><h2>车辆列表</h2></div>
+              </div>
+
+              <div class="management-filter-card vehicle-filter-card">
+                <label>
+                  <span>搜索</span>
+                  <input type="search" placeholder="车辆名称、编号、品牌、车系" aria-label="搜索车辆" data-vehicle-search />
+                </label>
+                <label>
+                  <span>状态</span>
+                  <select aria-label="筛选车辆状态" data-vehicle-status-filter>
+                    <option value="all">全部状态</option>
+                    <option value="listed">已上架</option>
+                    <option value="unlisted">已下架</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="management-table-card vehicle-table-card" data-vehicle-table-card>
+                <table class="management-table vehicle-table">
+                  <thead>
+                    <tr>
+                      <th>主图</th>
+                      <th>车辆展示名称</th>
+                      <th>车辆编号</th>
+                      <th>品牌 / 车系</th>
+                      <th>首次上牌</th>
+                      <th>表显里程</th>
+                      <th>公开售价</th>
+                      <th>状态</th>
+                      <th>更新时间</th>
+                    </tr>
+                  </thead>
+                  <tbody data-vehicle-rows>
+                    <tr data-vehicle-id="VEH-202608-0126" data-vehicle-status="listed">
+                      <td><img class="vehicle-thumb" src="./assets/vehicles/vehicle-01.jpg" alt="2022 款白色跑车" /></td>
+                      <td class="lead-cell"><strong>2022 款 2.0T 运动版</strong></td>
+                      <td><span class="table-ellipsis" title="VEH-202608-0126">VEH-202608-0126</span></td>
+                      <td>雪佛兰 / 科迈罗</td>
+                      <td>2022-06</td>
+                      <td>2.8 万公里</td>
+                      <td><strong>22.80 万</strong></td>
+                      <td><span class="status assigned">已上架</span></td>
+                      <td>08-05 10:18</td>
+                    </tr>
+                    <tr data-vehicle-id="VEH-202608-0125" data-vehicle-status="listed">
+                      <td><img class="vehicle-thumb" src="./assets/vehicles/vehicle-02.jpg" alt="2021 款黑色轿车" /></td>
+                      <td class="lead-cell"><strong>2021 款 3.0T 豪华版</strong></td>
+                      <td><span class="table-ellipsis" title="VEH-202608-0125">VEH-202608-0125</span></td>
+                      <td>保时捷 / Panamera</td>
+                      <td>2021-09</td>
+                      <td>4.1 万公里</td>
+                      <td><strong>68.60 万</strong></td>
+                      <td><span class="status assigned">已上架</span></td>
+                      <td>08-05 09:42</td>
+                    </tr>
+                    <tr data-vehicle-id="VEH-202608-0124" data-vehicle-status="unlisted">
+                      <td><img class="vehicle-thumb" src="./assets/vehicles/vehicle-03.jpg" alt="2020 款蓝色小型车" /></td>
+                      <td class="lead-cell"><strong>2020 款 1.4L 城市版</strong></td>
+                      <td><span class="table-ellipsis" title="VEH-202608-0124">VEH-202608-0124</span></td>
+                      <td>菲亚特 / 500</td>
+                      <td>2020-03</td>
+                      <td>5.6 万公里</td>
+                      <td><strong>8.90 万</strong></td>
+                      <td><span class="status unassigned">已下架</span></td>
+                      <td>08-04 18:26</td>
+                    </tr>
+                    <tr data-vehicle-id="VEH-202608-0123" data-vehicle-status="unlisted">
+                      <td><img class="vehicle-thumb" src="./assets/vehicles/vehicle-04.jpg" alt="2019 款红色跑车" /></td>
+                      <td class="lead-cell"><strong>2019 款 4.0T 性能版</strong></td>
+                      <td><span class="table-ellipsis" title="VEH-202608-0123">VEH-202608-0123</span></td>
+                      <td>梅赛德斯-AMG / GT</td>
+                      <td>2019-11</td>
+                      <td>3.2 万公里</td>
+                      <td><strong>98.80 万</strong></td>
+                      <td><span class="status unassigned">已下架</span></td>
+                      <td>08-04 16:12</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="vehicle-state-panel" data-vehicle-state="loading" hidden>
+                  <span class="loading-spinner" aria-hidden="true"></span>
+                  <strong>正在加载车辆</strong>
+                  <p>请稍候。</p>
+                </div>
+                <div class="vehicle-state-panel" data-vehicle-state="empty" hidden>
+                  <strong>暂无车辆</strong>
+                  <p>新增车辆或使用 Excel 导入现有车源。</p>
+                  <div><button class="primary-button" type="button" data-open-modal="vehicle-create">新增车辆</button><button type="button" data-open-modal="vehicle-import">导入车辆</button></div>
+                </div>
+                <div class="vehicle-state-panel" data-vehicle-state="no-results" hidden>
+                  <strong>未找到匹配车辆</strong>
+                  <p>请调整搜索关键词或筛选条件。</p>
+                  <button type="button" data-action="clear-vehicle-filter">清空筛选</button>
+                </div>
+                <div class="vehicle-state-panel vehicle-state-error" data-vehicle-state="error" hidden>
+                  <strong>车辆列表加载失败</strong>
+                  <p>网络异常或服务暂时不可用。</p>
+                  <button type="button" data-action="retry-vehicle-list">重新加载</button>
+                </div>
+              </div>
+
+              <div class="pagination-row vehicle-pagination">
+                <div class="pagination-total">
+                  <span>共 <strong>126</strong> 辆</span>
+                  <select aria-label="车辆每页条数"><option>20 条/页</option><option>50 条/页</option></select>
+                </div>
+                <nav aria-label="车辆分页"><button disabled>上一页</button><strong>1</strong><button>2</button><button>3</button><span>…</span><button>7</button><button>下一页</button></nav>
+              </div>
+            </section>
+
+            <aside class="panel management-drawer vehicle-detail-drawer closed" data-vehicle-drawer>
+              <div class="drawer-head">
+                <div>
+                  <p><span class="read-value">车辆详情</span><span class="edit-value">车辆详情 · 编辑中</span></p>
+                  <h2 data-vehicle-drawer-title>2022 款 2.0T 运动版</h2>
+                </div>
+                <button class="icon-button" type="button" data-action="close-vehicle-drawer" aria-label="关闭车辆详情">×</button>
+              </div>
+
+              <section class="vehicle-gallery drawer-section">
+                <div class="vehicle-main-image-wrap">
+                  <img class="vehicle-main-image" src="./assets/vehicles/vehicle-01.jpg" alt="车辆主图" data-vehicle-main-image />
+                  <span class="vehicle-main-badge">主图</span>
+                  <div class="vehicle-gallery-state" data-gallery-state="empty" hidden><strong>暂无车辆图片</strong><p>保存车辆后可上传图片。</p></div>
+                  <div class="vehicle-gallery-state" data-gallery-state="uploading" hidden><span class="loading-spinner"></span><strong>正在上传 2 / 4</strong><p>已上传成功的图片将保留。</p></div>
+                </div>
+                <div class="vehicle-image-strip">
+                  <button class="is-current" type="button" data-image-src="./assets/vehicles/vehicle-01.jpg"><img src="./assets/vehicles/vehicle-01.jpg" alt="车辆图片 1" /></button>
+                  <button type="button" data-image-src="./assets/vehicles/vehicle-02.jpg"><img src="./assets/vehicles/vehicle-02.jpg" alt="车辆图片 2" /></button>
+                  <button type="button" data-image-src="./assets/vehicles/vehicle-04.jpg"><img src="./assets/vehicles/vehicle-04.jpg" alt="车辆图片 3" /></button>
+                </div>
+                <div class="vehicle-image-actions edit-value" data-vehicle-edit-actions>
+                  <div><button type="button" data-action="simulate-image-upload">上传图片</button><button type="button" data-open-modal="vehicle-image-delete">删除当前图片</button></div>
+                  <span>可拖动缩略图排序；JPEG / PNG / WebP，单张最大 10MB</span>
+                </div>
+                <div class="vehicle-upload-alert edit-value" data-image-upload-alert hidden>
+                  <strong>3 张上传成功，1 张失败</strong>
+                  <p>door-detail.tiff：不支持该文件格式，请上传 JPEG、PNG 或 WebP。</p>
+                </div>
+              </section>
+
+              <section class="drawer-section">
+                <h3>客户可用资料</h3>
+                <dl class="drawer-dl vehicle-dl">
+                  <div><dt>展示名称</dt><dd><span class="read-value">2022 款 2.0T 运动版</span><input class="edit-value" value="2022 款 2.0T 运动版" /></dd></div>
+                  <div><dt>品牌</dt><dd><span class="read-value">雪佛兰</span><input class="edit-value" value="雪佛兰" /></dd></div>
+                  <div><dt>车系</dt><dd><span class="read-value">科迈罗</span><input class="edit-value" value="科迈罗" /></dd></div>
+                  <div><dt>车型</dt><dd><span class="read-value">2.0T 运动版</span><input class="edit-value" value="2.0T 运动版" /></dd></div>
+                  <div><dt>公开售价</dt><dd><span class="read-value">22.80 万元</span><input class="edit-value" value="22.80" /></dd></div>
+                  <div><dt>首次上牌</dt><dd><span class="read-value">2022-06</span><input class="edit-value" type="month" value="2022-06" /></dd></div>
+                  <div><dt>表显里程</dt><dd><span class="read-value">2.8 万公里</span><input class="edit-value" value="2.8" /></dd></div>
+                  <div><dt>车身颜色</dt><dd><span class="read-value">珍珠白</span><input class="edit-value" value="珍珠白" /></dd></div>
+                  <div><dt>内饰颜色</dt><dd><span class="read-value">黑色</span><input class="edit-value" value="黑色" /></dd></div>
+                  <div><dt>车辆所在地</dt><dd><span class="read-value">深圳·南山</span><input class="edit-value" value="深圳·南山" /></dd></div>
+                  <div class="drawer-dl-wide"><dt>车辆描述</dt><dd><span class="read-value">原厂车漆，全程 4S 店保养，支持第三方检测。</span><textarea class="edit-value" rows="3">原厂车漆，全程 4S 店保养，支持第三方检测。</textarea></dd></div>
+                </dl>
+              </section>
+
+              <section class="drawer-section internal-section">
+                <div class="drawer-section-title"><h3>内部资料</h3><span>仅内部可见</span></div>
+                <dl class="drawer-dl vehicle-dl">
+                  <div><dt>VIN 码</dt><dd><span class="read-value">LSGPC52U9NF******</span><input class="edit-value" value="LSGPC52U9NF123456" /></dd></div>
+                  <div><dt>车牌号</dt><dd><span class="read-value">粤B·***62</span><input class="edit-value" value="粤B·A1262" /></dd></div>
+                  <div><dt>采购价格</dt><dd><span class="read-value">18.60 万元</span><input class="edit-value" value="18.60" /></dd></div>
+                  <div class="drawer-dl-wide"><dt>内部备注</dt><dd><span class="read-value">优先推荐给关注性能车的客户。</span><textarea class="edit-value" rows="3">优先推荐给关注性能车的客户。</textarea></dd></div>
+                </dl>
+              </section>
+
+              <section class="drawer-section">
+                <h3>状态与系统信息</h3>
+                <dl class="drawer-dl vehicle-dl">
+                  <div><dt>车辆编号</dt><dd data-vehicle-system-id>VEH-202608-0126</dd></div>
+                  <div><dt>上下架状态</dt><dd><span class="status assigned" data-vehicle-system-status>已上架</span></dd></div>
+                  <div><dt>创建时间</dt><dd>2026-08-02 15:20</dd></div>
+                  <div><dt>更新时间</dt><dd>2026-08-05 10:18</dd></div>
+                </dl>
+              </section>
+
+              <section class="vehicle-list-validation" data-vehicle-list-validation hidden>
+                <strong>当前车辆暂不能上架</strong>
+                <p>请先补充：公开售价、车辆图片。</p>
+              </section>
+
+              <section class="drawer-action-section" data-vehicle-edit-actions>
+                <h3>操作</h3>
+                <div class="drawer-actions">
+                  <button class="read-value" type="button" data-action="show-vehicle-edit">编辑车辆</button>
+                  <button class="read-value" type="button" data-action="toggle-vehicle-shelf" data-vehicle-shelf-button data-current-status="listed">下架</button>
+                  <button class="edit-value" type="button" data-action="cancel-vehicle-edit">取消</button>
+                  <button class="primary-button edit-value" type="button" data-action="save-vehicle-edit">保存</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen screen-knowledge" data-module-content="knowledge" hidden>
+          <header class="screen-header">
+            <div>
+              <p>业务知识运营</p>
+              <h1>知识管理</h1>
+            </div>
+            <button class="primary-button" type="button" data-open-modal="knowledge-create">新增知识</button>
+          </header>
+
+          <section class="metric-grid management-metrics knowledge-metrics" aria-label="知识管理概览">
+            <article class="knowledge-release-metric">
+              <button type="button" data-action="open-knowledge-releases" aria-label="查看知识发布记录">
+                <span>当前线上版本</span>
+                <strong>KR-20260903-12</strong>
+                <p>今天 14:30 发布</p>
+              </button>
+            </article>
+            <article>
+              <span>今日发布</span>
+              <strong>2 次</strong>
+              <p>1 新增 · 1 修改</p>
+            </article>
+            <article>
+              <span>已发布知识</span>
+              <strong>8 条</strong>
+              <p>累计已归档 2 条</p>
+            </article>
+          </section>
+
+          <div class="management-grid knowledge-management-grid">
+            <section class="panel management-list-panel knowledge-list-panel">
+              <div class="panel-header">
+                <div><h2>知识列表</h2></div>
+              </div>
+
+              <div class="management-filter-card knowledge-filter-card">
+                <label>
+                  <span>搜索</span>
+                  <input type="search" placeholder="标题或正文关键词" aria-label="搜索知识标题或正文关键词" data-knowledge-search />
+                </label>
+                <label>
+                  <span>状态</span>
+                  <select aria-label="筛选知识状态" data-knowledge-status-filter>
+                    <option value="all">全部状态</option>
+                    <option value="published">已发布</option>
+                    <option value="archived">已归档</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="management-table-card knowledge-table-card" data-knowledge-table-card>
+                <table class="management-table knowledge-table">
+                  <thead>
+                    <tr>
+                      <th>标题</th>
+                      <th>状态</th>
+                      <th>最后编辑人</th>
+                      <th>更新时间</th>
+                    </tr>
+                  </thead>
+                  <tbody data-knowledge-rows>
+                    <tr data-knowledge-id="pricing-rule" data-knowledge-status="published">
+                      <td class="lead-cell"><strong>车辆报价规则</strong></td>
+                      <td><span class="status assigned">已发布</span></td>
+                      <td>张三</td>
+                      <td>今天 13:40</td>
+                    </tr>
+                    <tr data-knowledge-id="finance-plan" data-knowledge-status="published">
+                      <td class="lead-cell"><strong>金融方案说明</strong></td>
+                      <td><span class="status assigned">已发布</span></td>
+                      <td>李四</td>
+                      <td>昨天 18:20</td>
+                    </tr>
+                    <tr data-knowledge-id="test-drive" data-knowledge-status="published">
+                      <td class="lead-cell"><strong>预约试驾说明</strong></td>
+                      <td><span class="status assigned">已发布</span></td>
+                      <td>张三</td>
+                      <td>09-01 11:16</td>
+                    </tr>
+                    <tr data-knowledge-id="old-campaign" data-knowledge-status="archived">
+                      <td class="lead-cell"><strong>旧活动政策</strong></td>
+                      <td><span class="status unassigned">已归档</span></td>
+                      <td>王五</td>
+                      <td>08-21 16:08</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="knowledge-state-panel" data-knowledge-state="no-results" hidden>
+                  <strong>未找到匹配知识</strong>
+                  <p>请调整搜索关键词或状态筛选。</p>
+                  <button type="button" data-action="clear-knowledge-filter">清空筛选</button>
+                </div>
+              </div>
+
+              <div class="pagination-row knowledge-pagination">
+                <div class="pagination-total"><span>共 <strong>10</strong> 条</span></div>
+                <nav aria-label="知识分页"><button disabled>上一页</button><strong>1</strong><button>2</button><button>3</button><button>下一页</button></nav>
+              </div>
+            </section>
+
+            <aside class="panel management-drawer knowledge-detail-drawer closed" data-knowledge-drawer>
+              <div class="knowledge-drawer-mode is-active" data-knowledge-mode="detail">
+                <div class="drawer-head">
+                  <div>
+                    <p><span class="knowledge-read-value">知识详情</span><span class="knowledge-edit-value">编辑知识</span></p>
+                    <h2 class="knowledge-read-value" data-knowledge-drawer-title>车辆报价规则</h2>
+                  </div>
+                  <button class="icon-button" type="button" data-action="close-knowledge-drawer" aria-label="关闭知识详情">×</button>
+                </div>
+
+                <div class="knowledge-read-value">
+                  <div class="knowledge-status-row"><span class="status assigned" data-knowledge-drawer-status>已发布</span></div>
+                  <section class="drawer-section knowledge-content-section">
+                    <h3>规则正文</h3>
+                    <p data-knowledge-drawer-content>客户询问车辆价格时，应以车辆管理中已上架车辆的公开售价为准，不得使用采购价格或其他内部价格回答客户。</p>
+                  </section>
+                  <section class="drawer-section">
+                    <h3>发布信息</h3>
+                    <dl class="drawer-dl">
+                      <div><dt>当前版本</dt><dd data-knowledge-drawer-version>KR-20260903-12</dd></div>
+                      <div><dt>最后编辑</dt><dd data-knowledge-drawer-editor>张三</dd></div>
+                      <div><dt>发布时间</dt><dd data-knowledge-drawer-time>今天 13:40</dd></div>
+                    </dl>
+                  </section>
+                  <section class="drawer-action-section knowledge-action-section">
+                    <h3>操作</h3>
+                    <div class="drawer-actions">
+                      <button class="danger-outline-button" type="button" data-action="archive-knowledge">归档</button>
+                      <button class="primary-button" type="button" data-action="edit-knowledge">编辑</button>
+                    </div>
+                  </section>
+                </div>
+
+                <form class="knowledge-edit-value knowledge-edit-form" data-knowledge-edit-form>
+                  <label>
+                    <span>标题 <b>*</b></span>
+                    <input type="text" value="车辆报价规则" data-knowledge-edit-title />
+                  </label>
+                  <label>
+                    <span>规则正文 <b>*</b></span>
+                    <textarea rows="9" data-knowledge-edit-content>客户询问车辆价格时，应以车辆管理中已上架车辆的公开售价为准，不得使用采购价格或其他内部价格回答客户。</textarea>
+                  </label>
+                  <div class="drawer-actions knowledge-edit-actions">
+                    <button type="button" data-action="cancel-knowledge-edit">取消</button>
+                    <button class="primary-button" type="button" data-action="preview-knowledge-publish">发布</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="knowledge-drawer-mode" data-knowledge-mode="releases">
+                <div class="drawer-head">
+                  <div><p>知识管理</p><h2>发布记录</h2></div>
+                  <button class="icon-button" type="button" data-action="close-knowledge-drawer" aria-label="关闭发布记录">×</button>
+                </div>
+                <section class="knowledge-current-release">
+                  <span>当前生效</span>
+                  <strong>KR-20260903-12</strong>
+                  <p>今天 14:30 · 张三发布</p>
+                </section>
+                <div class="knowledge-release-list">
+                  <button type="button" data-action="show-release-detail" data-release="KR-20260903-12">
+                    <span><strong>KR-20260903-12</strong><em>当前生效</em></span>
+                    <small>新增 1 条 · 修改 1 条</small>
+                    <time>今天 14:30</time>
+                  </button>
+                  <button type="button" data-action="show-release-detail" data-release="KR-20260902-11">
+                    <span><strong>KR-20260902-11</strong></span>
+                    <small>修改 2 条</small>
+                    <time>昨天 18:20</time>
+                  </button>
+                  <button type="button" data-action="show-release-detail" data-release="KR-20260821-10">
+                    <span><strong>KR-20260821-10</strong></span>
+                    <small>归档 1 条</small>
+                    <time>08-21 16:08</time>
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen screen-sales" data-module-content="sales" hidden>
+          <header class="screen-header">
+            <div>
+              <p>销售运营</p>
+              <h1>销售管理</h1>
+            </div>
+            <button class="primary-button" type="button" data-open-modal="sales">新增销售</button>
+          </header>
+
+          <section class="metric-grid management-metrics" aria-label="销售管理指标">
+            <article>
+              <span>销售总数</span>
+              <strong>4</strong>
+              <p>启用 3 人</p>
+            </article>
+            <article>
+              <span>已绑定 Worker</span>
+              <strong>2</strong>
+              <p>未绑定 2 人</p>
+            </article>
+            <article>
+              <span>今日分配</span>
+              <strong>36</strong>
+              <p>轮询自动分配</p>
+            </article>
+            <article>
+              <span>阻塞任务</span>
+              <strong class="warning-text">1</strong>
+              <p>需运营处理</p>
+            </article>
+          </section>
+
+          <div class="management-grid">
+            <section class="panel management-list-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>销售列表</h2>
+                </div>
+              </div>
+
+              <div class="management-filter-card">
+                <label>
+                  <span>搜索</span>
+                  <input type="search" value="张伟" aria-label="搜索销售姓名、手机号、微信号" />
+                </label>
+                <label>
+                  <span>状态</span>
+                  <select aria-label="筛选销售状态">
+                    <option>全部状态</option>
+                    <option>启用</option>
+                    <option>停用</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Worker</span>
+                  <select aria-label="筛选绑定 Worker">
+                    <option>全部 Worker</option>
+                    <option>已绑定</option>
+                    <option>未绑定</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="management-table-card">
+                <table class="management-table sales-table">
+                  <thead>
+                    <tr>
+                      <th>销售姓名</th>
+                      <th>状态</th>
+                      <th>当前 Worker</th>
+                      <th>Worker 状态</th>
+                      <th>轮询排序</th>
+                      <th>今日分配</th>
+                      <th>阻塞任务</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-action="show-sales-detail">
+                      <td class="lead-cell"><strong>张伟</strong></td>
+                      <td><span class="status assigned">启用</span></td>
+                      <td>Mac-01 展厅机</td>
+                      <td><span class="status assigned">在线 · 空闲</span></td>
+                      <td>1</td>
+                      <td>8</td>
+                      <td>0</td>
+                    </tr>
+                    <tr data-action="show-sales-detail">
+                      <td class="lead-cell"><strong>王敏</strong></td>
+                      <td><span class="status assigned">启用</span></td>
+                      <td>Mac-02 客服机</td>
+                      <td><span class="status unassigned">离线</span></td>
+                      <td>2</td>
+                      <td>6</td>
+                      <td>1</td>
+                    </tr>
+                    <tr data-action="show-sales-detail">
+                      <td class="lead-cell"><strong>李强</strong></td>
+                      <td><span class="status invalid">停用</span></td>
+                      <td>未绑定</td>
+                      <td><span class="status unassigned">未绑定</span></td>
+                      <td>3</td>
+                      <td>0</td>
+                      <td>0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="panel management-drawer sales-detail-drawer closed" data-sales-drawer>
+              <div class="drawer-mode is-active" data-sales-mode="detail">
+                <div class="drawer-head">
+                  <div>
+                    <p><span class="read-value">销售详情</span><span class="edit-value">销售详情 · 编辑中</span></p>
+                    <h2>张伟</h2>
+                  </div>
+                  <button class="icon-button" type="button" data-close-drawer data-action="close-sales-drawer" aria-label="关闭销售详情">×</button>
+                </div>
+                <section class="drawer-section">
+                  <h3>基础信息</h3>
+                  <dl class="drawer-dl">
+                    <div><dt>销售姓名</dt><dd><span class="read-value">张伟</span><input class="edit-value" value="张伟" /></dd></div>
+                    <div><dt>手机号</dt><dd><span class="read-value">138****1234</span><input class="edit-value" value="138****1234" /></dd></div>
+                    <div><dt>微信号</dt><dd><span class="read-value">wx_zhang</span><input class="edit-value" value="wx_zhang" /></dd></div>
+                    <div>
+                      <dt>
+                        <span class="field-label">状态 <span class="tip-icon" tabindex="0" data-tooltip="启用后参与线索轮询，停用后不再分配新线索" aria-label="状态说明">!</span></span>
+                      </dt>
+                      <dd><span class="read-value status assigned">启用</span><select class="edit-value"><option>启用</option><option>停用</option></select></dd>
+                    </div>
+                    <div><dt>轮询排序</dt><dd><span class="read-value">1</span><input class="edit-value" value="1" /></dd></div>
+                  </dl>
+                </section>
+                <section class="drawer-section">
+                  <h3>Worker 信息</h3>
+                  <dl class="drawer-dl">
+                    <div><dt>当前 Worker</dt><dd><span class="read-value">Mac-01 展厅机</span><select class="edit-value" data-sales-worker-select><option>Mac-01 展厅机</option><option>Mac-02 客服机（离线 · 启用）</option><option>清空 Worker</option></select></dd></div>
+                    <div><dt>Worker 状态</dt><dd>在线 · 空闲</dd></div>
+                    <div><dt>最近心跳</dt><dd>刚刚</dd></div>
+                  </dl>
+                </section>
+                <section class="drawer-section">
+                  <h3>分配统计</h3>
+                  <dl class="drawer-dl">
+                    <div><dt>今日分配</dt><dd>8</dd></div>
+                    <div><dt>阻塞任务</dt><dd>0</dd></div>
+                  </dl>
+                </section>
+                <section class="drawer-action-section">
+                  <h3>操作</h3>
+                  <div class="drawer-actions">
+                    <button class="read-value" type="button" data-action="show-sales-edit">编辑销售</button>
+                    <button class="edit-value" type="button" data-action="show-sales-detail">取消</button>
+                    <button class="primary-button edit-value" type="button" data-action="show-sales-detail">保存</button>
+                  </div>
+                </section>
+              </div>
+
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen screen-workers" data-module-content="workers" hidden>
+          <header class="screen-header">
+            <div>
+              <p>Worker 运营</p>
+              <h1>Worker 管理</h1>
+            </div>
+            <button class="primary-button" type="button" data-open-modal="worker">新增 Worker</button>
+          </header>
+
+          <section class="metric-grid management-metrics" aria-label="Worker 管理指标">
+            <article>
+              <span>Worker 总数</span>
+              <strong>3</strong>
+              <p>启用 2 台</p>
+            </article>
+            <article>
+              <span>客户端已绑定</span>
+              <strong>2</strong>
+              <p>未绑定 1 台</p>
+            </article>
+            <article>
+              <span>在线</span>
+              <strong>1</strong>
+              <p>离线 1 台</p>
+            </article>
+            <article>
+              <span>忙碌</span>
+              <strong class="warning-text">1</strong>
+              <p>当前任务 1 个</p>
+            </article>
+          </section>
+
+          <div class="management-grid">
+            <section class="panel management-list-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Worker 列表</h2>
+                </div>
+              </div>
+
+              <div class="management-filter-card">
+                <label>
+                  <span>搜索</span>
+                  <input type="search" value="Mac" aria-label="搜索 Worker 名称或 ID" />
+                </label>
+                <label>
+                  <span>状态</span>
+                  <select aria-label="筛选 Worker 状态"><option>全部状态</option><option>启用</option><option>停用</option></select>
+                </label>
+                <label>
+                  <span>绑定状态</span>
+                  <select aria-label="筛选客户端绑定状态"><option>全部</option><option>已绑定</option><option>未绑定</option></select>
+                </label>
+              </div>
+
+              <div class="management-table-card">
+                <table class="management-table worker-table">
+                  <thead>
+                    <tr>
+                      <th>Worker 名称</th>
+                      <th>Worker ID</th>
+                      <th>启用状态</th>
+                      <th>客户端绑定</th>
+                      <th>当前状态</th>
+                      <th>当前销售</th>
+                      <th>最近心跳</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-action="show-worker-detail">
+                      <td class="lead-cell"><strong>Mac-01 展厅机</strong></td>
+                      <td><span class="table-copy"><span title="wk_20260605_8f3a2c9b">wk_20260605_8f3a2c9b</span><button type="button" data-action="copy-value" data-copy-value="wk_20260605_8f3a2c9b">复制</button></span></td>
+                      <td><span class="status assigned">启用</span></td>
+                      <td><span class="status assigned">已绑定</span></td>
+                      <td><span class="status assigned">在线 · 空闲</span></td>
+                      <td>张伟</td>
+                      <td>刚刚</td>
+                    </tr>
+                    <tr data-action="show-worker-detail">
+                      <td class="lead-cell"><strong>Mac-02 客服机</strong></td>
+                      <td><span class="table-copy"><span title="wk_20260605_2a91bd45">wk_20260605_2a91bd45</span><button type="button" data-action="copy-value" data-copy-value="wk_20260605_2a91bd45">复制</button></span></td>
+                      <td><span class="status assigned">启用</span></td>
+                      <td><span class="status assigned">已绑定</span></td>
+                      <td><span class="status unassigned">离线</span></td>
+                      <td>王敏</td>
+                      <td>12 分钟前</td>
+                    </tr>
+                    <tr data-action="show-worker-detail">
+                      <td class="lead-cell"><strong>Mac-03 备用机</strong></td>
+                      <td><span class="table-copy"><span title="wk_20260605_b7349c10">wk_20260605_b7349c10</span><button type="button" data-action="copy-value" data-copy-value="wk_20260605_b7349c10">复制</button></span></td>
+                      <td><span class="status invalid">停用</span></td>
+                      <td><span class="status unassigned">未绑定</span></td>
+                      <td><span class="status unassigned">离线</span></td>
+                      <td>未绑定</td>
+                      <td>暂无</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="panel management-drawer worker-detail-drawer closed" data-worker-drawer>
+              <div class="drawer-mode is-active" data-worker-mode="detail">
+                <div class="drawer-head">
+                  <div>
+                    <p><span class="read-value">Worker 详情</span><span class="edit-value">Worker 详情 · 编辑中</span></p>
+                    <h2>Mac-01 展厅机</h2>
+                  </div>
+                  <button class="icon-button" type="button" data-close-drawer data-action="close-worker-drawer" aria-label="关闭 Worker 详情">×</button>
+                </div>
+                <section class="drawer-section">
+                  <h3>基础信息</h3>
+                  <dl class="drawer-dl">
+                    <div><dt>Worker 名称</dt><dd><span class="read-value">Mac-01 展厅机</span><input class="edit-value" value="Mac-01 展厅机" /></dd></div>
+                    <div><dt>Worker ID</dt><dd class="copyable-value"><span>wk_20260605_8f3a2c9b</span><button type="button" data-action="copy-value" data-copy-value="wk_20260605_8f3a2c9b">复制</button></dd></div>
+                    <div><dt>Worker Token</dt><dd class="copyable-value token-text"><span>wkt_6f0a9d...c21b</span><button type="button" data-action="copy-value" data-copy-value="wkt_6f0a9d7e51c21b">复制</button></dd></div>
+                    <div><dt>状态</dt><dd><span class="read-value status assigned">启用</span><select class="edit-value"><option>启用</option><option>停用</option></select></dd></div>
+                  </dl>
+                </section>
+                <section class="drawer-section">
+                  <h3>客户端绑定</h3>
+                  <dl class="drawer-dl">
+                    <div><dt>绑定状态</dt><dd>已绑定</dd></div>
+                    <div><dt>客户端实例</dt><dd>cli_9d2c...18a7</dd></div>
+                    <div><dt>最近心跳</dt><dd>刚刚</dd></div>
+                    <div><dt>当前状态</dt><dd>在线 · 空闲</dd></div>
+                  </dl>
+                </section>
+                <section class="drawer-section">
+                  <h3>绑定销售</h3>
+                  <dl class="drawer-dl">
+                    <div><dt>当前销售</dt><dd>张伟</dd></div>
+                  </dl>
+                  <p class="drawer-hint">如需绑定或更换销售，请前往销售管理 > 销售详情 > 编辑销售处理。</p>
+                </section>
+                <section class="drawer-action-section">
+                  <h3>操作</h3>
+                  <div class="drawer-actions">
+                    <button class="read-value" type="button" data-action="show-worker-edit">编辑 Worker</button>
+                    <button class="read-value" type="button" data-open-modal="reset-worker">重置绑定</button>
+                    <button class="edit-value" type="button" data-action="show-worker-detail">取消</button>
+                    <button class="primary-button edit-value" type="button" data-action="show-worker-detail">保存</button>
+                  </div>
+                </section>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen screen-tasks" data-module-content="tasks" hidden>
+          <header class="screen-header">
+            <div>
+              <p>任务运营</p>
+              <h1>任务中心</h1>
+            </div>
+          </header>
+
+          <section class="metric-grid task-metrics" aria-label="任务中心指标">
+            <article>
+              <span>阻塞任务</span>
+              <strong class="warning-text">3</strong>
+              <p>需运营处理</p>
+            </article>
+            <article>
+              <span>待处理任务</span>
+              <strong>12</strong>
+              <p>等待执行方领取</p>
+            </article>
+            <article>
+              <span>处理中任务</span>
+              <strong>2</strong>
+              <p>执行方正在处理</p>
+            </article>
+            <article>
+              <span>今日已完成</span>
+              <strong>28</strong>
+              <p>邀请 / 回复 / 召回</p>
+            </article>
+            <article>
+              <span>今日失败</span>
+              <strong class="warning-text">4</strong>
+              <p>需复盘处理</p>
+            </article>
+          </section>
+
+          <div class="management-grid task-management-grid">
+            <section class="panel management-list-panel task-list-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>任务列表</h2>
+                  <p>任务状态由服务端维护，Worker / RPA / 人工只上报执行事实。</p>
+                </div>
+              </div>
+
+              <div class="task-filter-card">
+                <label class="task-search">
+                  <span>搜索</span>
+                  <input type="search" placeholder="搜索任务ID、客户姓名、手机号后四位" aria-label="搜索任务ID、客户姓名、手机号后四位" />
+                </label>
+                <label>
+                  <span>任务类型</span>
+                  <select aria-label="筛选任务类型">
+                    <option>全部类型</option>
+                    <option>添加通讯录邀请</option>
+                    <option>AI 回复</option>
+                  </select>
+                </label>
+                <label>
+                  <span>执行状态</span>
+                  <select aria-label="筛选执行状态">
+                    <option>全部状态</option>
+                    <option>阻塞</option>
+                    <option>待处理</option>
+                    <option>处理中</option>
+                    <option>已完成</option>
+                    <option>失败</option>
+                    <option>已取消</option>
+                  </select>
+                </label>
+                <label>
+                  <span>业务结果</span>
+                  <select aria-label="筛选业务结果">
+                    <option>全部结果</option>
+                    <option>已发送添加通讯录邀请</option>
+                    <option>已是好友</option>
+                    <option>回复已发送</option>
+                  </select>
+                </label>
+                <label>
+                  <span>异常原因</span>
+                  <select aria-label="筛选异常原因">
+                    <option>全部原因</option>
+                    <option>销售未绑定 Worker</option>
+                    <option>手机号未找到客户</option>
+                    <option>未能恢复客户会话上下文</option>
+                  </select>
+                </label>
+                <label>
+                  <span>销售</span>
+                  <select aria-label="筛选任务销售">
+                    <option>全部销售</option>
+                    <option>张伟</option>
+                    <option>王敏</option>
+                    <option>李强</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Worker</span>
+                  <select aria-label="筛选任务 Worker">
+                    <option>全部 Worker</option>
+                    <option>Mac-01 展厅机</option>
+                    <option>Mac-02 客服机</option>
+                    <option>未绑定</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="management-table-card task-table-card">
+                <table class="task-table">
+                  <thead>
+                    <tr>
+                      <th>任务ID</th>
+                      <th>任务类型</th>
+                      <th>客户</th>
+                      <th>销售</th>
+                      <th>执行方</th>
+                      <th>执行状态</th>
+                      <th>业务结果 / 异常原因</th>
+                      <th>当前步骤</th>
+                      <th>更新时间</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-task-id="TASK-1831">
+                      <td><span class="table-copy"><span>TASK-1831</span><button type="button" data-action="copy-value" data-copy-value="TASK-1831">复制</button></span></td>
+                      <td>添加通讯录邀请</td>
+                      <td class="lead-cell"><strong>王先生</strong><small>138****6678</small></td>
+                      <td>张伟</td>
+                      <td>Mac-01</td>
+                      <td><span class="status running">处理中</span></td>
+                      <td>-</td>
+                      <td>正在执行微信加好友</td>
+                      <td>10:18</td>
+                    </tr>
+                    <tr data-task-id="TASK-1842">
+                      <td><span class="table-copy"><span>TASK-1842</span><button type="button" data-action="copy-value" data-copy-value="TASK-1842">复制</button></span></td>
+                      <td>AI 回复</td>
+                      <td class="lead-cell"><strong>林女士</strong><small>135****1086</small></td>
+                      <td>张伟</td>
+                      <td>Mac-01</td>
+                      <td><span class="status running">处理中</span></td>
+                      <td>-</td>
+                      <td>等待服务端生成回复</td>
+                      <td>10:20</td>
+                    </tr>
+                    <tr data-task-id="TASK-1841">
+                      <td><span class="table-copy"><span>TASK-1841</span><button type="button" data-action="copy-value" data-copy-value="TASK-1841">复制</button></span></td>
+                      <td>AI 回复</td>
+                      <td class="lead-cell"><strong>陈先生</strong><small>137****6028</small></td>
+                      <td>王敏</td>
+                      <td>Mac-02</td>
+                      <td><span class="status failed">失败</span></td>
+                      <td><span class="table-copy table-copy-wide"><span class="table-ellipsis" title="未能恢复客户会话上下文">未能恢复客户会话上下文</span><button type="button" data-action="copy-value" data-copy-value="未能恢复客户会话上下文">复制</button></span></td>
+                      <td>读取客户最新消息</td>
+                      <td>10:08</td>
+                    </tr>
+                    <tr data-task-id="TASK-1840">
+                      <td><span class="table-copy"><span>TASK-1840</span><button type="button" data-action="copy-value" data-copy-value="TASK-1840">复制</button></span></td>
+                      <td>AI 回复</td>
+                      <td class="lead-cell"><strong>吴先生</strong><small>138****4196</small></td>
+                      <td>张伟</td>
+                      <td>Mac-01</td>
+                      <td><span class="status completed">已完成</span></td>
+                      <td>回复已发送</td>
+                      <td>发送回执已记录</td>
+                      <td>09:53</td>
+                    </tr>
+                    <tr data-task-id="TASK-1830">
+                      <td>TASK-1830</td>
+                      <td>添加通讯录邀请</td>
+                      <td class="lead-cell"><strong>李女士</strong><small>139****9081</small></td>
+                      <td>王敏</td>
+                      <td>Mac-02</td>
+                      <td><span class="status completed">已完成</span></td>
+                      <td>已发送添加通讯录邀请</td>
+                      <td>-</td>
+                      <td>09:42</td>
+                    </tr>
+                    <tr data-task-id="TASK-1829">
+                      <td>TASK-1829</td>
+                      <td>添加通讯录邀请</td>
+                      <td class="lead-cell"><strong>赵先生</strong><small>137****2331</small></td>
+                      <td>张伟</td>
+                      <td>Mac-01</td>
+                      <td><span class="status failed">失败</span></td>
+                      <td>手机号未找到客户</td>
+                      <td>搜索手机号</td>
+                      <td>09:18</td>
+                    </tr>
+                    <tr data-task-id="TASK-1828">
+                      <td>TASK-1828</td>
+                      <td>添加通讯录邀请</td>
+                      <td class="lead-cell"><strong>周先生</strong><small>136****4210</small></td>
+                      <td>李强</td>
+                      <td>未绑定</td>
+                      <td><span class="status blocked">阻塞</span></td>
+                      <td>销售未绑定 Worker</td>
+                      <td>-</td>
+                      <td>08:55</td>
+                    </tr>
+                    <tr data-task-id="TASK-1827">
+                      <td>TASK-1827</td>
+                      <td>添加通讯录邀请</td>
+                      <td class="lead-cell"><strong>刘先生</strong><small>136****4604</small></td>
+                      <td>王敏</td>
+                      <td>Mac-02</td>
+                      <td><span class="status completed">已完成</span></td>
+                      <td>已是好友</td>
+                      <td>-</td>
+                      <td>昨天</td>
+                    </tr>
+                    <tr data-task-id="TASK-1826">
+                      <td>TASK-1826</td>
+                      <td>添加通讯录邀请</td>
+                      <td class="lead-cell"><strong>陈女士</strong><small>138****9518</small></td>
+                      <td>张伟</td>
+                      <td>待领取</td>
+                      <td><span class="status pending">待处理</span></td>
+                      <td>-</td>
+                      <td>-</td>
+                      <td>昨天</td>
+                    </tr>
+                    <tr data-task-id="TASK-1825">
+                      <td>TASK-1825</td>
+                      <td>添加通讯录邀请</td>
+                      <td class="lead-cell"><strong>孙先生</strong><small>139****6217</small></td>
+                      <td>李强</td>
+                      <td>未领取</td>
+                      <td><span class="status cancelled">已取消</span></td>
+                      <td>运营取消任务</td>
+                      <td>-</td>
+                      <td>昨天</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pagination-row task-pagination">
+                <div class="pagination-total">
+                  <span>共</span>
+                  <strong>128</strong>
+                  <span>条</span>
+                  <select aria-label="每页条数">
+                    <option>20条/页</option>
+                    <option>50条/页</option>
+                  </select>
+                </div>
+                <nav aria-label="任务分页">
+                  <button type="button" disabled>上一页</button>
+                  <strong>1</strong>
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <span>...</span>
+                  <button type="button">7</button>
+                  <button type="button">下一页</button>
+                </nav>
+              </div>
+            </section>
+
+            <aside class="panel management-drawer task-detail-drawer closed" data-task-drawer>
+              <div class="drawer-head">
+                <div>
+                  <p>任务详情</p>
+                  <div class="drawer-title-copy"><h2 data-task-title>TASK-1831</h2><button type="button" data-action="copy-task-id">复制</button></div>
+                </div>
+                <button class="icon-button" type="button" data-close-drawer data-action="close-task-drawer" aria-label="关闭任务详情">×</button>
+              </div>
+
+              <div class="task-status-row">
+                <span class="status running" data-task-status>处理中</span>
+              </div>
+
+              <section class="drawer-section">
+                <h3>基础信息</h3>
+                <dl class="drawer-dl" data-task-basic>
+                  <div><dt>任务类型</dt><dd>添加通讯录邀请</dd></div>
+                  <div><dt>执行状态</dt><dd>处理中</dd></div>
+                  <div><dt>业务结果</dt><dd>-</dd></div>
+                  <div><dt>异常原因</dt><dd>-</dd></div>
+                  <div><dt>当前步骤</dt><dd>正在执行微信加好友</dd></div>
+                  <div><dt>创建时间</dt><dd>2026-06-05 10:12</dd></div>
+                  <div><dt>更新时间</dt><dd>2026-06-05 10:18</dd></div>
+                </dl>
+              </section>
+
+              <section class="drawer-section">
+                <h3>业务对象</h3>
+                <dl class="drawer-dl" data-task-object>
+                  <div><dt>客户</dt><dd>王先生</dd></div>
+                  <div><dt>手机号</dt><dd>138****6678</dd></div>
+                  <div><dt>微信号</dt><dd>wx_car_2026</dd></div>
+                  <div><dt>线索状态</dt><dd>已分配</dd></div>
+                  <div><dt>当前销售</dt><dd>张伟</dd></div>
+                </dl>
+              </section>
+
+              <section class="drawer-section">
+                <h3>执行信息</h3>
+                <dl class="drawer-dl" data-task-executor>
+                  <div><dt>执行方类型</dt><dd>Worker</dd></div>
+                  <div><dt>执行方</dt><dd>Mac-01 展厅机</dd></div>
+                  <div><dt>执行方状态</dt><dd>在线 · 忙碌</dd></div>
+                  <div><dt>最近心跳</dt><dd>刚刚</dd></div>
+                  <div><dt>领取时间</dt><dd>2026-06-05 10:18</dd></div>
+                </dl>
+              </section>
+
+              <section class="drawer-section" data-task-advice-wrap hidden>
+                <h3 data-task-advice-title>处理建议</h3>
+                <p class="drawer-hint" data-task-advice>该任务当前不可领取。</p>
+              </section>
+
+              <section class="drawer-section">
+                <h3>任务链路</h3>
+                <ol class="flow-list task-flow-list" data-task-flow>
+                  <li><strong>任务已创建</strong><span>10:12 · 服务端</span></li>
+                  <li><strong>任务已领取</strong><span>10:18 · Mac-01</span></li>
+                  <li><strong>正在执行微信加好友</strong><span>10:18 · Mac-01</span></li>
+                </ol>
+              </section>
+
+              <section class="drawer-section">
+                <h3>备注</h3>
+                <p class="task-note" data-task-note>暂无备注</p>
+              </section>
+
+              <section class="drawer-action-section">
+                <h3>操作</h3>
+                <div class="drawer-actions" data-task-actions>
+                  <button type="button" data-action="task-jump-worker">查看执行方</button>
+                  <button type="button" data-action="task-cancel">取消任务</button>
+                  <button type="button" data-action="task-add-note">补充备注</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen screen-logs" data-module-content="logs" hidden>
+          <header class="screen-header">
+            <div>
+              <p>审计追溯</p>
+              <h1>操作日志</h1>
+            </div>
+          </header>
+          <div class="management-grid log-management-grid">
+            <section class="panel log-panel">
+              <div class="panel-header"><div><h2>操作记录</h2></div></div>
+              <div class="log-filter-card">
+                <label><span>搜索</span><input type="search" placeholder="搜索操作人、对象名称" /></label>
+                <label><span>模块</span><select><option>全部模块</option><option>线索管理</option><option>车辆管理</option><option>知识管理</option><option>销售管理</option><option>Worker 管理</option><option>任务中心</option></select></label>
+                <label><span>结果</span><select><option>全部结果</option><option>成功</option><option>失败</option></select></label>
+              </div>
+              <div class="management-table-card log-table-card">
+                <table class="log-management-table">
+                  <thead><tr><th>操作时间</th><th>操作人</th><th>操作类型</th><th>操作对象</th><th>对象名称</th><th>结果</th><th>说明</th></tr></thead>
+                  <tbody>
+                    <tr data-action="show-log-detail"><td>14:30</td><td>张三</td><td>发布知识</td><td>知识</td><td>车辆报价规则</td><td><span class="status completed">成功</span></td><td>已发布知识版本 KR-20260903-12</td></tr>
+                    <tr data-action="show-log-detail"><td>10:22</td><td>运营小陈</td><td>更换 Worker</td><td>销售</td><td>张伟</td><td><span class="status completed">成功</span></td><td>绑定至 Mac-01 展厅机</td></tr>
+                    <tr data-action="show-log-detail"><td>10:18</td><td>系统</td><td>创建任务</td><td>任务</td><td>TASK-1831</td><td><span class="status completed">成功</span></td><td>已创建添加通讯录邀请任务</td></tr>
+                    <tr data-action="show-log-detail"><td>09:58</td><td>运营小陈</td><td>重置绑定</td><td>Worker</td><td>Mac-02 客服机</td><td><span class="status completed">成功</span></td><td>新 Token 已生成，旧客户端失效</td></tr>
+                    <tr data-action="show-log-detail"><td>09:42</td><td>运营小陈</td><td>补充备注</td><td>任务</td><td>TASK-1830</td><td><span class="status completed">成功</span></td><td>补充邀请发送结果说明</td></tr>
+                    <tr data-action="show-log-detail"><td>09:15</td><td>运营小陈</td><td>解除阻塞</td><td>任务</td><td>TASK-1828</td><td><span class="status completed">成功</span></td><td>销售已绑定可用 Worker</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="panel management-drawer log-detail-drawer closed" data-log-drawer>
+              <div class="drawer-head">
+                <div><p>日志详情</p><h2>更换 Worker</h2></div>
+                <button class="icon-button" type="button" data-close-drawer aria-label="关闭日志详情">×</button>
+              </div>
+              <section class="drawer-section">
+                <h3>操作信息</h3>
+                <dl class="drawer-dl">
+                  <div><dt>操作人</dt><dd>运营小陈</dd></div>
+                  <div><dt>操作时间</dt><dd>2026-06-05 10:22</dd></div>
+                  <div><dt>操作对象</dt><dd>销售 · 张伟</dd></div>
+                  <div><dt>操作结果</dt><dd><span class="status completed">成功</span></dd></div>
+                </dl>
+              </section>
+              <section class="drawer-section">
+                <h3>变更内容</h3>
+                <dl class="drawer-dl">
+                  <div><dt>变更前</dt><dd>未绑定 Worker</dd></div>
+                  <div><dt>变更后</dt><dd>绑定 Mac-01 展厅机</dd></div>
+                  <div><dt>说明</dt><dd>销售后续可参与自动任务执行</dd></div>
+                </dl>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" data-modal="lead" hidden>
+      <section class="modal create-lead-modal" aria-label="新增客户">
+        <header class="modal-head">
+          <div>
+            <h2>新增客户</h2>
+          </div>
+        </header>
+        <div class="modal-body">
+          <div class="duplicate-alert" data-duplicate-note hidden>
+            <strong>该手机号已存在，不能重复新建</strong>
+            <p data-duplicate-summary>已重复录入 3 次 · 最近重复日期 2026-06-02 14:30</p>
+            <p>本次备注已追加到原线索，原分配关系保持不变。</p>
+          </div>
+
+          <section class="form-section">
+            <h3>基础信息</h3>
+            <label>
+              <span>客户名称 <b>*</b></span>
+              <input type="text" value="王先生" aria-required="true" data-lead-field="customer_name" />
+            </label>
+          </section>
+
+          <section class="form-section">
+            <h3>联系方式</h3>
+            <div class="contact-grid">
+              <label>
+                <span>手机号 <b>*</b></span>
+                <input type="tel" value="13800000111" aria-required="true" data-lead-field="phone" />
+              </label>
+              <label>
+                <span>微信号</span>
+                <input type="text" value="wx_car_2026" data-lead-field="wechat" />
+              </label>
+              <label>
+                <span>邮箱</span>
+                <input type="email" placeholder="请输入邮箱" data-lead-field="email" />
+              </label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-title-row">
+              <h3>自定义信息</h3>
+              <button class="link-button" type="button" data-action="add-custom-field">添加字段</button>
+            </div>
+            <div class="custom-field-list">
+              <div class="custom-field-row">
+                <label>
+                  <span>字段名称</span>
+                  <input type="text" value="意向车型" aria-label="自定义字段名称 1" data-custom-key />
+                </label>
+                <label>
+                  <span>字段内容</span>
+                  <input type="text" value="SUV" aria-label="自定义字段内容 1" data-custom-value />
+                </label>
+                <button class="ghost-button" type="button" data-action="remove-custom-field">删除</button>
+              </div>
+              <div class="custom-field-row">
+                <label>
+                  <span>字段名称</span>
+                  <input type="text" value="预算" aria-label="自定义字段名称 2" data-custom-key />
+                </label>
+                <label>
+                  <span>字段内容</span>
+                  <input type="text" value="10 万左右" aria-label="自定义字段内容 2" data-custom-value />
+                </label>
+                <button class="ghost-button" type="button" data-action="remove-custom-field">删除</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3>备注</h3>
+            <label>
+              <span>备注内容</span>
+              <textarea rows="4" data-lead-field="remark">客户说预算 10 万左右，想看 SUV，周末方便到店。</textarea>
+            </label>
+          </section>
+        </div>
+        <footer class="modal-actions">
+          <button type="button" data-close-modal>取消</button>
+          <div class="footer-right">
+            <button class="primary-button save-button" type="button" data-action="save-lead">保存</button>
+            <button class="primary-button continue-button" type="button" data-action="save-lead-continue">保存并继续新增</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="invalid" hidden>
+      <section class="modal small-modal">
+        <header>
+          <h2>标记为无效线索</h2>
+        </header>
+        <label>
+          <span>无效原因</span>
+          <select data-invalid-reason>
+            <option value="empty_number">空号</option>
+            <option value="wrong_info">信息错误</option>
+            <option value="not_target_customer">非目标客户</option>
+            <option value="test_data">测试数据</option>
+            <option value="duplicate_or_mistaken">重复误录</option>
+            <option value="other">其他</option>
+          </select>
+        </label>
+        <label>
+          <span>补充说明</span>
+          <textarea rows="3" placeholder="请输入补充说明" data-invalid-remark></textarea>
+        </label>
+        <footer>
+          <button type="button" data-close-modal>取消</button>
+          <button class="danger-button" type="button" data-action="confirm-invalid">确认标记无效</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="sales" hidden>
+      <section class="modal sales-modal">
+        <header>
+          <h2>新增销售</h2>
+        </header>
+        <div class="form-stack">
+          <section class="form-section">
+            <div class="drawer-form">
+              <label><span>销售姓名 <b>*</b></span><input placeholder="请输入销售姓名" /></label>
+              <label><span>手机号</span><input placeholder="请输入手机号" /></label>
+              <label><span>微信号</span><input placeholder="请输入微信号" /></label>
+              <label>
+                <span class="field-label">状态 <span class="tip-icon" tabindex="0" data-tooltip="启用后参与线索轮询，停用后不再分配新线索" aria-label="状态说明">!</span></span>
+                <select><option>启用</option><option>停用</option></select>
+              </label>
+              <label><span>选择 Worker</span><select><option>请选择 Worker，可暂不绑定</option><option>Mac-02 客服机（离线 · 启用）</option></select></label>
+            </div>
+            <p class="drawer-hint">如需后续绑定或更换 Worker，请进入销售详情抽屉，点击“编辑销售”处理。</p>
+          </section>
+        </div>
+        <footer>
+          <button type="button" data-close-modal>取消</button>
+          <button class="primary-button" type="button" data-close-modal>保存</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="worker" hidden>
+      <section class="modal worker-modal">
+        <header>
+          <h2>新增 Worker</h2>
+        </header>
+        <div class="form-stack">
+          <section class="form-section">
+            <div class="drawer-form">
+              <label><span>Worker 名称 <b>*</b></span><input placeholder="请输入 Worker 名称" /></label>
+              <label><span>状态</span><select><option>启用</option><option>停用</option></select></label>
+            </div>
+            <div class="generated-note">
+              <strong>保存后系统生成</strong>
+              <span>Worker ID</span>
+              <span>Worker Token</span>
+            </div>
+          </section>
+        </div>
+        <footer>
+          <button type="button" data-close-modal>取消</button>
+          <button class="primary-button" type="button" data-action="save-worker-design">保存</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="restore" hidden>
+      <section class="modal small-modal">
+        <header>
+          <h2>恢复为有效线索</h2>
+        </header>
+        <p class="modal-copy">恢复后，如果线索存在当前销售，状态回到已分配；否则回到未分配并可触发重新分配。</p>
+        <footer>
+          <button type="button" data-close-modal>取消</button>
+          <button class="primary-button" type="button" data-action="confirm-restore">确认恢复有效</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="reset-worker" hidden>
+      <section class="modal small-modal">
+        <header>
+          <h2>重置客户端绑定</h2>
+        </header>
+        <p class="modal-copy">
+          重置后将生成新的 Worker Token，旧 Token 立即失效。若该 Worker 有进行中任务，客户端需要重新绑定后才能继续上报。
+        </p>
+        <footer>
+          <button type="button" data-close-modal>取消</button>
+          <button class="danger-button" type="button" data-close-modal>确认重置绑定</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="vehicle-create" hidden>
+      <section class="modal vehicle-create-modal" aria-label="新增车辆">
+        <header><h2>新增车辆</h2></header>
+        <div class="form-stack">
+          <label><span>车辆展示名称 <b>*</b></span><input type="text" placeholder="例如：2022 款 2.0T 运动版" data-new-vehicle-name /></label>
+          <div class="generated-note vehicle-generated-note">
+            <strong>保存后由系统自动处理</strong>
+            <span>生成车辆编号</span>
+            <span>车辆默认为已下架</span>
+            <span>保存后在详情中上传图片和补充资料</span>
+          </div>
+        </div>
+        <footer>
+          <button type="button" data-close-modal>取消</button>
+          <button class="primary-button" type="button" data-action="save-new-vehicle">保存</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="vehicle-unsaved" hidden>
+      <section class="modal small-modal">
+        <header><h2>放弃未保存的修改？</h2></header>
+        <p class="modal-copy">当前修改尚未保存，是否放弃修改？</p>
+        <footer><button type="button" data-close-modal>继续编辑</button><button class="danger-button" type="button" data-action="discard-vehicle-edit">放弃修改</button></footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="vehicle-list-confirm" hidden>
+      <section class="modal small-modal">
+        <header><h2>确认上架车辆</h2></header>
+        <p class="modal-copy">上架后，该车辆将进入客服查询和回复范围，是否确认上架？</p>
+        <footer><button type="button" data-close-modal>取消</button><button class="primary-button" type="button" data-action="confirm-vehicle-list">确认上架</button></footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="vehicle-unlist" hidden>
+      <section class="modal small-modal">
+        <header><h2>确认下架车辆</h2></header>
+        <p class="modal-copy">下架后，该车辆将不再进入新的客服查询、推荐和回复，历史消息不受影响。是否确认下架？</p>
+        <footer><button type="button" data-close-modal>取消</button><button class="danger-button" type="button" data-action="confirm-vehicle-unlist">确认下架</button></footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="vehicle-image-delete" hidden>
+      <section class="modal small-modal">
+        <header><h2>删除车辆图片</h2></header>
+        <p class="modal-copy" data-vehicle-image-delete-copy>删除后无法恢复，是否确认删除当前图片？</p>
+        <footer><button type="button" data-close-modal>取消</button><button class="danger-button" type="button" data-close-modal data-vehicle-image-delete-confirm>确认删除</button></footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="vehicle-image-preview" hidden>
+      <section class="modal vehicle-image-preview-modal">
+        <header><h2>车辆图片预览</h2></header>
+        <img src="./assets/vehicles/vehicle-01.jpg" alt="车辆大图预览" data-vehicle-preview-image />
+        <footer><button type="button" data-close-modal>关闭</button></footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="vehicle-import" hidden>
+      <section class="modal vehicle-import-modal" aria-label="Excel 导入车辆">
+        <header><div><h2>Excel 导入车辆</h2><p>仅接受系统最新模板</p></div></header>
+        <ol class="import-stepper" aria-label="导入步骤">
+          <li class="is-active" data-import-step-indicator="1"><span>1</span>上传文件</li>
+          <li data-import-step-indicator="2"><span>2</span>预览校验</li>
+          <li data-import-step-indicator="3"><span>3</span>确认结果</li>
+        </ol>
+
+        <div class="vehicle-import-body">
+          <section class="import-stage is-active" data-import-stage="1">
+            <div class="import-upload-zone">
+              <strong>上传车辆 Excel</strong>
+              <p>仅支持 .xlsx，最大 8MB，单次最多 2000 行</p>
+              <button class="primary-button" type="button" data-action="select-vehicle-import">选择文件</button>
+            </div>
+            <button class="text-button" type="button" data-action="download-vehicle-template">下载最新模板</button>
+            <p class="import-footnote">上传和解析阶段不会写入正式车辆数据，Excel 不导入车辆图片。</p>
+          </section>
+
+          <section class="import-stage" data-import-stage="2">
+            <div class="import-summary-grid">
+              <article><span>车辆总数</span><strong>126</strong></article>
+              <article><span>新增</span><strong>82</strong></article>
+              <article><span>更新</span><strong>44</strong></article>
+              <article><span>错误</span><strong data-import-error-count>0</strong></article>
+            </div>
+            <div class="import-preview-panel" data-import-preview="valid">
+              <div class="import-preview-head"><strong>校验通过</strong><span>更新车辆的 Excel 空白字段不会清空系统原值</span></div>
+              <table><thead><tr><th>类型</th><th>位置</th><th>车辆展示名称</th><th>车辆编号</th><th>公开售价</th></tr></thead><tbody><tr><td><span class="status assigned">新增</span></td><td>第 2 行</td><td>2023 款 精英版</td><td>导入后生成</td><td>18.60 万</td></tr><tr><td><span class="status running">更新</span></td><td>第 3 行</td><td>2022 款 运动版</td><td>VEH-202608-0126</td><td>22.80 万</td></tr></tbody></table>
+            </div>
+            <div class="import-preview-panel import-error-panel" data-import-preview="invalid" hidden>
+              <div class="import-preview-head"><strong>发现 3 个数据错误</strong><span>请修正文件后重新上传，不支持跳过错误继续导入</span></div>
+              <ul class="import-error-list"><li><b>第 12 行“公开售价”</b><span>格式错误，请填写数字。</span></li><li><b>第 18 行“车辆展示名称”</b><span>内容为空，请填写车辆展示名称。</span></li><li><b>第 18 行“首次上牌”</b><span>日期格式错误，请按 YYYY-MM 填写。</span></li></ul>
+            </div>
+          </section>
+
+          <section class="import-stage" data-import-stage="3">
+            <div class="import-result" data-import-result="success">
+              <span class="import-result-icon">✓</span><h3>导入成功</h3><p>新增 82 辆，更新 44 辆。</p>
+            </div>
+            <div class="import-result import-result-error" data-import-result="failed" hidden>
+              <span class="import-result-icon">!</span><h3>导入失败</h3><p>本次未写入任何数据，请稍后重试。</p><code>错误编号：IMPORT-20260805-4F8A</code>
+            </div>
+          </section>
+        </div>
+
+        <footer>
+          <button type="button" data-close-modal data-import-cancel>取消</button>
+          <button type="button" data-action="back-import-step" data-import-back hidden>上一步</button>
+          <button class="primary-button" type="button" data-action="confirm-vehicle-import" data-import-confirm hidden>确认导入</button>
+          <button class="primary-button" type="button" data-action="finish-vehicle-import" data-import-finish hidden>返回车辆列表</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="knowledge-create" hidden>
+      <section class="modal knowledge-form-modal" aria-label="新增知识">
+        <header><h2>新增知识</h2></header>
+        <div class="form-stack knowledge-modal-form">
+          <label>
+            <span>标题 <b>*</b></span>
+            <input type="text" placeholder="请输入知识标题" data-new-knowledge-title />
+          </label>
+          <label>
+            <span>规则正文 <b>*</b></span>
+            <textarea rows="8" placeholder="请输入 Brain 可检索和引用的正式知识内容" data-new-knowledge-content></textarea>
+          </label>
+        </div>
+        <footer>
+          <button type="button" data-close-modal>取消</button>
+          <button class="primary-button" type="button" data-action="preview-new-knowledge">发布</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="knowledge-publish-preview" hidden>
+      <section class="modal knowledge-publish-modal" aria-label="知识发布确认">
+        <header>
+          <div>
+            <h2 data-knowledge-preview-title>确认发布知识</h2>
+            <p>校验通过后将生成新的不可变知识版本</p>
+          </div>
+        </header>
+        <div class="knowledge-release-summary">
+          <div><span>当前线上版本</span><strong>KR-20260903-12</strong></div>
+          <div><span>目标新版本</span><strong>KR-20260903-13</strong></div>
+          <div><span>本次变更</span><strong data-knowledge-change-type>修改 1 条</strong></div>
+        </div>
+        <section class="knowledge-validation-pass">
+          <strong>自动校验已通过</strong>
+          <p>必填、重复内容、敏感信息和硬规则冲突检查均通过。</p>
+        </section>
+        <section class="knowledge-diff-section">
+          <h3 data-knowledge-diff-heading>车辆报价规则 · 修改前后差异</h3>
+          <div class="knowledge-diff-grid">
+            <div>
+              <span>当前线上内容</span>
+              <p data-knowledge-before-content>客户询问车辆价格时，应以车辆管理中已上架车辆的公开售价为准，不得使用采购价格或其他内部价格回答客户。</p>
+            </div>
+            <div>
+              <span>发布后内容</span>
+              <p data-knowledge-after-content>客户询问车辆价格时，应以车辆管理中已上架车辆的公开售价为准，不得使用内部价格回答客户。</p>
+            </div>
+          </div>
+        </section>
+        <footer>
+          <button type="button" data-close-modal>取消</button>
+          <button class="primary-button" type="button" data-action="confirm-knowledge-publish" data-knowledge-publish-confirm>确认发布</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="knowledge-unsaved" hidden>
+      <section class="modal small-modal">
+        <header><h2>放弃未发布的修改？</h2></header>
+        <p class="modal-copy">当前修改尚未发布，关闭后不会保存。是否放弃本次修改？</p>
+        <footer>
+          <button type="button" data-close-modal>继续编辑</button>
+          <button class="danger-button" type="button" data-action="discard-knowledge-edit">放弃修改</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" data-modal="knowledge-release-detail" hidden>
+      <section class="modal knowledge-release-detail-modal">
+        <header><div><h2 data-release-detail-title>KR-20260902-11</h2><p>知识发布记录</p></div></header>
+        <dl class="knowledge-release-detail-list">
+          <div><dt>构建结果</dt><dd><span class="status completed">成功</span></dd></div>
+          <div><dt>操作人</dt><dd>李四</dd></div>
+          <div><dt>发布时间</dt><dd>2026-09-02 18:20</dd></div>
+          <div><dt>变更摘要</dt><dd>修改 2 条知识</dd></div>
+        </dl>
+        <section class="knowledge-diff-section compact">
+          <h3>版本差异</h3>
+          <ul><li>修改“金融方案说明”</li><li>修改“预约试驾说明”</li></ul>
+        </section>
+        <footer>
+          <button type="button" data-close-modal>关闭</button>
+          <button class="primary-button" type="button" data-action="preview-knowledge-rollback">回滚到此版本</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="app-toast" data-toast hidden></div>
+    <script src="./ops-admin.js?v=knowledge-design-20260903a"></script>
+  </body>
+</html>

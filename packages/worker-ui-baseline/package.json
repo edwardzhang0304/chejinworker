@@ -1,0 +1,20 @@
+{
+  "name": "@chejin/worker-ui-baseline",
+  "version": "14.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:worker-assets": "node ./scripts/build-worker-assets.mjs",
+    "build:preview": "node ./scripts/build-preview.mjs",
+    "test:runtime": "node --test ./tests/runtime-*.test.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "typescript": "^5.7.2"
+  }
+}

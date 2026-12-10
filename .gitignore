@@ -1,0 +1,88 @@
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+*.db
+*.sqlite
+*.sqlite3
+
+# JS/build artifacts
+node_modules/
+dist/
+.fast-uat-runtime/
+build/
+*.tsbuildinfo
+
+# Local browser/test state
+.playwright-cli/
+
+# Raw exported chat data and derived sales datasets
+# These files may contain customer/sales private information and should not be committed.
+yxk_chat_export_2026/
+yxk_chat_by_sales/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# OS/editor noise
+.DS_Store
+*.swp
+
+# Generated render temp files
+contracts/rendered_contract/
+
+# Local delivery/build artifacts
+deliverables/*.zip
+deliverables/*.sha256
+deliverables/*.manifest.json
+deliverables/test_runs/
+deliverables/ui_audit_20260804*/
+deliverables/AI智能客服售前跟进系统_会话状态机图_v0.6.png
+
+# Local cloned upstream repositories used for review/sync only
+omniauto/
+
+# Worker local runtimes and packaged app caches
+worker-client/.visual-venv312/
+worker-client/.visual-venv/
+worker-client/omniauto-rpa/runtime/
+worker-client/omniauto-rpa/apps/wechat_ai_customer_service/runtime/
+worker-client/omniauto-rpa/apps/wechat_ai_customer_service/deploy/recorder_seed/**/*.zip
+
+# Private incident screenshots and original chat-history fixtures stay local.
+worker-client/tests/fixtures/avatar_text_20260909/
+
+# Private deployment settings, credentials and backups
+.local/
+
+# Real Hook OCR screenshots, local evidence and UAT outputs never enter Git.
+output/
+worker-client/omniauto-rpa/apps/wechat_ai_customer_service/tests/fixtures/hook_c1_39/
+
+# Private original chat frames remain local for explicit OCR incident replay.
+worker-client/tests/fixtures/avatars_20260904/send_*.png
+
+# Private environment exports and commercial documents stay outside public Git.
+*.local.env
+*.local.json
+contracts/*.docx
+contracts/*.pdf
+contracts/*.xlsx
+contracts/build_contract_pdf.py
+contracts/docx_to_pdf.py
+
+# Private local data must not enter this sanitized repository
+.env
+.env.local
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.pem
+*.key
+private-pseudonym-map.json
+output/

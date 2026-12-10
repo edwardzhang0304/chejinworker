@@ -1,0 +1,26 @@
+.phase-mode,.drawer-form .phase-mode { display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; min-height:var(--control-height); }
+.phase-mode label,.drawer-form .phase-mode label { display:inline-flex; align-items:center; gap:6px; font-weight:400; white-space:nowrap; margin:0; color:var(--ink); }
+.phase-mode input[type=radio] { width:15px; height:15px; min-height:0; margin:0; padding:0; accent-color:var(--primary); }
+.phase-modal { width:min(500px,calc(100vw - 32px)); max-height:85vh; overflow:auto; }
+.phase-modal h2 { margin:0; font-size:18px; }
+.phase-modal .modal-body { display:grid; gap:14px; min-height:0; overflow:auto; }
+.phase-modal details,.detail-block details { padding:10px 0; border-top:1px solid var(--soft-line); }
+.phase-modal summary,.detail-block summary { cursor:pointer; color:var(--primary-deep); }
+.phase-field { display:grid; gap:6px; }
+.phase-field select { min-height:var(--control-height); padding:0 10px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+.phase-counts { display:flex; flex-wrap:wrap; gap:8px 20px; }
+.phase-result { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; border-top:1px solid var(--soft-line); padding:8px 0; }
+.phase-result small { grid-column:1/-1; color:var(--muted); }
+.glass-admin .phase-chats .phase-chat-drawer { display:flex; flex-direction:column; }
+.phase-chats .ui-list-surface table { width:100%; }
+.phase-chats .ui-page-header button { display:inline-flex; align-items:center; gap:6px; justify-content:center; }
+.phase-chat-drawer .ui-drawer-content.phase-conversation { display:grid; flex:1; min-height:0; grid-template-columns:minmax(0,2fr) minmax(120px,1fr); overflow:hidden; }
+.phase-messages { min-height:0; overflow:auto; background:#f4f6f9; padding:14px; }
+.phase-profile { padding:12px; border-left:1px solid var(--line); overflow-wrap:anywhere; }
+.phase-profile h3 { font-size:14px; }
+.phase-bubble { display:flex; flex-direction:column; align-items:flex-start; margin:12px 0; }
+.phase-bubble.out { align-items:flex-end; }
+.phase-bubble small,.phase-messages>small { font-size:12px; color:var(--muted); }
+.phase-bubble p { background:white; margin:4px 0 0; padding:9px 12px; border-radius:6px; border:1px solid var(--line); max-width:90%; }
+.phase-bubble.out p { background:var(--primary-soft); }
+@media(max-width:620px){.phase-chat-drawer .ui-drawer-content.phase-conversation{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.phase-profile p{display:inline-block;margin:3px 8px 3px 0}}

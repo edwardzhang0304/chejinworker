@@ -1,0 +1,2272 @@
+{
+  "generated_file": true,
+  "source": "contracts/c2_contract_v3.json",
+  "contract_revision": "0.11.6",
+  "contract_sha256": "afc58d5037bb583c7eb31b4f10c8ff1c6bc7a798a0c3801a97189dd660c90f36",
+  "observation_schema_version": 3,
+  "action_phases": [
+    "not_attempted",
+    "cancelled_before_trigger",
+    "trigger_attempted",
+    "failed",
+    "confirmed",
+    "quarantined"
+  ],
+  "sender_roles": [
+    "customer",
+    "self",
+    "system",
+    "unknown"
+  ],
+  "row_rules": {
+    "text_bubble": {
+      "ingestible": true,
+      "message_type": "text",
+      "allowed_sender_roles": [
+        "customer",
+        "self"
+      ],
+      "allowed_sender_role_sources": [
+        "same_row_avatar"
+      ],
+      "discovery_allowed_sender_roles": [
+        "customer",
+        "self",
+        "system",
+        "unknown"
+      ],
+      "discovery_allowed_sender_role_sources": [
+        "same_row_avatar",
+        "system",
+        "unknown"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "content_clean",
+        "source_message"
+      ]
+    },
+    "voice_bubble": {
+      "ingestible": false,
+      "failed_ingestible": true,
+      "message_type": "voice",
+      "allowed_sender_roles": [
+        "customer",
+        "self"
+      ],
+      "allowed_sender_role_sources": [
+        "same_row_avatar"
+      ],
+      "allowed_voice_states": [
+        "untranscribed",
+        "transcribed"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state"
+      ],
+      "failed_required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "item_state",
+        "voice_anchor_key",
+        "error_code",
+        "reason_detail",
+        "source_message"
+      ]
+    },
+    "voice_transcript": {
+      "ingestible": true,
+      "failed_ingestible": true,
+      "message_type": "voice",
+      "allowed_sender_roles": [
+        "customer",
+        "self"
+      ],
+      "allowed_sender_role_sources": [
+        "parent_voice"
+      ],
+      "allowed_voice_states": [
+        "transcribed"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "content_clean",
+        "parent_voice_anchor_key",
+        "source_message"
+      ],
+      "failed_required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "item_state",
+        "parent_voice_anchor_key",
+        "error_code",
+        "reason_detail",
+        "source_message"
+      ]
+    },
+    "image_bubble": {
+      "ingestible": true,
+      "failed_ingestible": true,
+      "message_type": "image",
+      "allowed_sender_roles": [
+        "customer",
+        "self"
+      ],
+      "allowed_sender_role_sources": [
+        "same_row_avatar"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "discovery_required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "bubble_rect",
+        "image_physical_anchor",
+        "source_message"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "content_clean",
+        "image_physical_anchor",
+        "customer_image_understanding",
+        "visual_bridge_input",
+        "source_message"
+      ],
+      "failed_required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "item_state",
+        "image_physical_anchor",
+        "error_code",
+        "reason_detail",
+        "source_message"
+      ],
+      "terminal_non_ingestible_item_states": []
+    },
+    "system_message": {
+      "ingestible": true,
+      "message_type": "system",
+      "allowed_sender_roles": [
+        "system"
+      ],
+      "allowed_sender_role_sources": [
+        "system"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state",
+        "content_clean",
+        "source_message"
+      ]
+    },
+    "call_event": {
+      "ingestible": false,
+      "message_type": "system",
+      "allowed_sender_roles": [
+        "system"
+      ],
+      "allowed_sender_role_sources": [
+        "system"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state"
+      ]
+    },
+    "system_banner": {
+      "ingestible": false,
+      "message_type": "system",
+      "allowed_sender_roles": [
+        "system"
+      ],
+      "allowed_sender_role_sources": [
+        "system"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state"
+      ]
+    },
+    "unknown": {
+      "ingestible": false,
+      "message_type": "unknown",
+      "allowed_sender_roles": [
+        "unknown"
+      ],
+      "allowed_sender_role_sources": [
+        "unknown"
+      ],
+      "allowed_voice_states": [
+        "not_voice"
+      ],
+      "required_fields": [
+        "observation_id",
+        "row_kind",
+        "sender_role",
+        "sender_role_source",
+        "message_type",
+        "voice_state"
+      ]
+    }
+  },
+  "private_multiline_text_grouping_contract": {
+    "release": "0.9.57",
+    "owner": "omniauto_sidecar",
+    "scope": "same_current_screenshot_private_chat_ordinary_text_only",
+    "processing_order": [
+      "filter_non_message_ui_and_non_text_structures",
+      "collect_same_row_explicit_avatar_evidence_and_weak_geometry_diagnostics",
+      "group_ocr_lines_into_one_physical_text_bubble",
+      "lock_the_group_role_from_one_unique_explicit_avatar_component",
+      "emit_one_complete_text_observation"
+    ],
+    "required_anchor_roles": [
+      "customer",
+      "self"
+    ],
+    "explicit_avatar_required": true,
+    "conflicting_or_multiple_avatar_components_behavior": "do_not_merge",
+    "continuation_rule_owner": "reuse_the_single_v0_9_56_sidecar_text_continuation_rule_without_a_second_threshold_set",
+    "continuation_function": "message_line_continues_anchored_text_bubble",
+    "continuation_vertical_gap_rule": "-4px<=current.top-previous.bottom<=max(8px,min(14px,max(previous_text_height,current_text_height)*0.65))",
+    "continuation_edge_rule": "customer_and_self_ocr_text_left_edge_absolute_difference<=32px",
+    "same_viewport_and_role_column_required": true,
+    "weak_geometry_role_behavior": "diagnostic_only_never_overrides_the_unique_explicit_avatar_anchor",
+    "content_raw_ocr_rule": "preserve_every_grouped_ocr_line_without_truncation_summary_or_rewrite",
+    "excluded_row_kinds": [
+      "voice_bubble",
+      "voice_transcript",
+      "image_bubble",
+      "system_message",
+      "call_event",
+      "file_card",
+      "quote_card",
+      "timestamp",
+      "input_text",
+      "ui_text"
+    ],
+    "group_chat_behavior": "forbidden",
+    "worker_behavior": "validate_contract_duplicates_conflicts_and_cross_frame_order_without_second_line_grouping_or_sender_inference",
+    "backend_behavior": "persist_dedupe_and_settle_without_second_line_grouping_or_sender_inference",
+    "coordinate_lifetime": "current_screenshot_grouping_diagnostics_only_never_durable_identity_or_cross_frame_continuity",
+    "frame_avatar_evidence_contract": {
+      "release": "0.9.64",
+      "owner": "omniauto_sidecar_single_raw_frame_avatar_table",
+      "consumers": [
+        "text",
+        "voice",
+        "image"
+      ],
+      "search_columns": "derived_from_valid_current_chat_layout_and_dpi_not_each_ocr_row",
+      "candidate_rule": "independent_outer_boundary_background_isolation_and_plausible_scale_never_union_of_search_region_pixels_or_square_shape_alone",
+      "interior_rule": "white_space_and_disconnected_internal_colours_do_not_invalidate_a_confirmed_outer_boundary",
+      "original_frame_rule": "enhanced_cropped_and_same_image_full_ocr_reuse_one_raw_image_table_after_mapping_coordinates_back",
+      "lifetime": "new_frame_new_table_no_cross_frame_component_identity",
+      "absence_rule": "valid_completed_detection_without_relevant_unresolved_candidate_only",
+      "unresolved_rule": "invalid_frame_or_layout_clipped_candidate_detector_exception_or_conflicting_association_is_technical_failure_not_absence",
+      "error_code": "C2_AVATAR_EVIDENCE_INVALID",
+      "noise_rule": "positively_excluded_bubble_or_window_edge_noise_does_not_block_ordinary_continuation",
+      "unchanged": [
+        "text_continuation_tolerances",
+        "cross_frame_identity",
+        "media_orchestration",
+        "six_read_only_send_confirmations",
+        "send_match_threshold",
+        "unknown_ack_no_resend"
+      ]
+    },
+    "forbidden_shortcuts": [
+      "duplicated_or_modified_text_continuation_thresholds",
+      "avatar_free_private_role_generation",
+      "worker_compensating_line_merge",
+      "backend_compensating_line_merge"
+    ]
+  },
+  "image_contract": {
+    "source_limits": {
+      "max_encoded_source_bytes": 12582912,
+      "max_decoded_pixels": 20000000,
+      "max_decoded_rgba_bytes": 80000000,
+      "max_provider_payload_bytes": 3145728,
+      "max_provider_edge_px": 2048,
+      "max_visible_image_candidates": 64,
+      "clipboard_no_progress_timeout_seconds": 15
+    },
+    "provider_contract": {
+      "api_key_env": "CUSTOMER_IMAGE_UNDERSTANDING_API_KEY",
+      "max_provider_attempts": 2,
+      "process_overhead_seconds": 15,
+      "production_requires_https": true,
+      "development_modes": [
+        "dev",
+        "test",
+        "development",
+        "mock"
+      ],
+      "development_http_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "allowed_combinations": [
+        {
+          "provider": "anthropic_compatible",
+          "host": "model.example.invalid",
+          "request_style": "anthropic_messages_vision",
+          "models": [
+            "doubao-seed-2-0-lite-260428"
+          ]
+        }
+      ]
+    },
+    "error_codes": [
+      "C2_IMAGE_OBSERVATION_FAILED",
+      "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "C2_IMAGE_MENU_OPERATION_FAILED",
+      "C2_IMAGE_SOURCE_INVALID",
+      "C2_IMAGE_PROVIDER_PAYLOAD_TOO_LARGE",
+      "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "C2_IMAGE_VISION_CONFIG_INVALID",
+      "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "C2_IMAGE_UNDERSTANDING_FAILED",
+      "C2_PRE_SEND_IMAGE_TARGET_NOT_FOUND",
+      "C2_PRE_SEND_LAYOUT_INVALID"
+    ],
+    "default_failure_error_code": "C2_IMAGE_UNDERSTANDING_FAILED",
+    "failure_reason_to_error_code": {
+      "C2_IMAGE_OBSERVATION_FAILED": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_host_ports_incomplete": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_context_capture_missing": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_capture_failed": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_frame_finalize_failed": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_ocr_failed": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_context_missing": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_frame_unavailable": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_frame_invalid": "C2_IMAGE_OBSERVATION_FAILED",
+      "vision_window_message_parse_failed": "C2_IMAGE_OBSERVATION_FAILED",
+      "C2_PRE_SEND_LAYOUT_INVALID": "C2_PRE_SEND_LAYOUT_INVALID",
+      "C2_PRE_SEND_IMAGE_TARGET_NOT_FOUND": "C2_PRE_SEND_IMAGE_TARGET_NOT_FOUND",
+      "C2_IMAGE_SLOT_RECONFIRM_FAILED": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "MESSAGE_IDENTITY_UNCONFIRMED": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_sender_role_untrusted": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_action_policy_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_slot_identity_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_bubble_rect_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_clipboard_side_filter_invalid": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "vision_target_confirmation_failed": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_bubble_not_visible_after_refresh": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_bubble_current_bounds_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "image_bubble_clipboard_fingerprint_missing": "C2_IMAGE_SLOT_RECONFIRM_FAILED",
+      "C2_IMAGE_MENU_OPERATION_FAILED": "C2_IMAGE_MENU_OPERATION_FAILED",
+      "image_context_menu_screen_click_unavailable": "C2_IMAGE_MENU_OPERATION_FAILED",
+      "C2_IMAGE_SOURCE_INVALID": "C2_IMAGE_SOURCE_INVALID",
+      "clipboard_current_content_not_bitmap": "C2_IMAGE_SOURCE_INVALID",
+      "clipboard_current_image_invalid": "C2_IMAGE_SOURCE_INVALID",
+      "image_decode_failed": "C2_IMAGE_SOURCE_INVALID",
+      "image_pixel_limit_exceeded": "C2_IMAGE_SOURCE_INVALID",
+      "C2_IMAGE_PROVIDER_PAYLOAD_TOO_LARGE": "C2_IMAGE_PROVIDER_PAYLOAD_TOO_LARGE",
+      "image_provider_payload_too_large": "C2_IMAGE_PROVIDER_PAYLOAD_TOO_LARGE",
+      "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_sequence_missing_before_copy": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_sequence_unchanged_after_copy": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_sequence_changed_during_read": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_replaced_by_external": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "clipboard_image_fingerprint_mismatch": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "image_clipboard_transaction_lock_timeout": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "vision_cancelled": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "vision_cancelled_before_start": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "vision_cancelled_after_provider": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "vision_port_transaction_exception": "C2_IMAGE_CLIPBOARD_TRANSACTION_FAILED",
+      "C2_IMAGE_CLIPBOARD_CLEAR_FAILED": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "clipboard_clear_port_missing": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "clipboard_clear_exception": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "clipboard_clear_invalid_result": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "clipboard_clear_failed": "C2_IMAGE_CLIPBOARD_CLEAR_FAILED",
+      "C2_IMAGE_VISION_CONFIG_INVALID": "C2_IMAGE_VISION_CONFIG_INVALID",
+      "vision_configuration_incomplete": "C2_IMAGE_VISION_CONFIG_INVALID",
+      "vision_configuration_invalid": "C2_IMAGE_VISION_CONFIG_INVALID",
+      "customer_image_understanding_provider_not_configured": "C2_IMAGE_VISION_CONFIG_INVALID",
+      "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID": "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "image_understanding_contract_invalid": "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "image_understanding_text_missing": "C2_IMAGE_UNDERSTANDING_SCHEMA_INVALID",
+      "C2_IMAGE_UNDERSTANDING_FAILED": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "customer_image_understanding_provider_failed": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "vision_plugin_exception": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "vision_provider_exception": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "vision_result_invalid": "C2_IMAGE_UNDERSTANDING_FAILED",
+      "vision_understanding_missing": "C2_IMAGE_UNDERSTANDING_FAILED"
+    },
+    "schemas": {
+      "customer_image_understanding_v1": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "enabled",
+          "applied",
+          "adoptable",
+          "reason",
+          "provider",
+          "request_style",
+          "model",
+          "vision_summary",
+          "image_ocr_text",
+          "classification",
+          "entities",
+          "intent_hints",
+          "bridge",
+          "catalog_alignment",
+          "audit"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "applied": {
+                  "const": true
+                }
+              },
+              "required": [
+                "applied"
+              ]
+            },
+            "then": {
+              "properties": {
+                "vision_summary": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "applied": {
+            "type": "boolean"
+          },
+          "adoptable": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "request_style": {
+            "type": "string",
+            "enum": [
+              "anthropic_messages_vision",
+              "openai_chat_vision"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "vision_summary": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "image_ocr_text": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "classification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "is_vehicle",
+              "vehicle_confidence",
+              "unknown",
+              "non_vehicle_reason"
+            ],
+            "properties": {
+              "is_vehicle": {
+                "type": "boolean"
+              },
+              "vehicle_confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "unknown": {
+                "type": "boolean"
+              },
+              "non_vehicle_reason": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          },
+          "entities": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "brand_candidates",
+              "series_candidates",
+              "model_clues",
+              "body_type",
+              "color",
+              "year_clues"
+            ],
+            "properties": {
+              "brand_candidates": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "series_candidates": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "model_clues": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "body_type": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "color": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "year_clues": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              }
+            }
+          },
+          "intent_hints": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wants_catalog_match",
+              "wants_similar_recommendation",
+              "wants_general_chat",
+              "needs_clarification"
+            ],
+            "properties": {
+              "wants_catalog_match": {
+                "type": "boolean"
+              },
+              "wants_similar_recommendation": {
+                "type": "boolean"
+              },
+              "wants_general_chat": {
+                "type": "boolean"
+              },
+              "needs_clarification": {
+                "type": "boolean"
+              }
+            }
+          },
+          "bridge": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "normalized_vehicle_query",
+              "brain_mode",
+              "catalog_lookup_mode"
+            ],
+            "properties": {
+              "normalized_vehicle_query": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "brain_mode": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "catalog_lookup_mode": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          },
+          "catalog_alignment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "selected_product_id",
+              "selected_product_name",
+              "alignment_confidence",
+              "alignment_reason",
+              "uncertain_reason"
+            ],
+            "properties": {
+              "selected_product_id": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "selected_product_name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "alignment_confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "alignment_reason": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "uncertain_reason": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          },
+          "audit": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "latency_ms",
+              "used_fallback",
+              "provider_error",
+              "retry_error",
+              "retry_after_non_json",
+              "catalog_identity_candidate_count"
+            ],
+            "properties": {
+              "latency_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3600000
+              },
+              "used_fallback": {
+                "type": "boolean"
+              },
+              "provider_error": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "retry_error": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "retry_after_non_json": {
+                "type": "boolean"
+              },
+              "catalog_identity_candidate_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "image_sha256": {
+                "type": "string",
+                "pattern": "^(|[0-9a-f]{64})$"
+              }
+            }
+          }
+        }
+      },
+      "visual_bridge_input_v1": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "present",
+          "vision_summary",
+          "classification",
+          "catalog_assist",
+          "intent_hints",
+          "vehicle_image_retrieval",
+          "source_message_ids"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "present": {
+            "type": "boolean"
+          },
+          "vision_summary": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "classification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "is_vehicle",
+              "vehicle_confidence",
+              "unknown"
+            ],
+            "properties": {
+              "is_vehicle": {
+                "type": "boolean"
+              },
+              "vehicle_confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "unknown": {
+                "type": "boolean"
+              }
+            }
+          },
+          "catalog_assist": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "normalized_vehicle_query",
+              "candidate_names",
+              "exact_candidate_name"
+            ],
+            "properties": {
+              "normalized_vehicle_query": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "candidate_names": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "exact_candidate_name": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          },
+          "intent_hints": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wants_catalog_match",
+              "wants_similar_recommendation",
+              "needs_clarification"
+            ],
+            "properties": {
+              "wants_catalog_match": {
+                "type": "boolean"
+              },
+              "wants_similar_recommendation": {
+                "type": "boolean"
+              },
+              "needs_clarification": {
+                "type": "boolean"
+              }
+            }
+          },
+          "vehicle_image_retrieval": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "matched",
+              "candidate_names"
+            ],
+            "properties": {
+              "matched": {
+                "type": "boolean"
+              },
+              "candidate_names": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            }
+          },
+          "source_message_ids": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        }
+      }
+    }
+  },
+  "message_limits": {
+    "content_max_chars": 20000,
+    "raw_payload_max_bytes": 262144,
+    "batch_max_items": 200,
+    "ingest_max_bytes": 2097152,
+    "split_target_bytes": 1572864,
+    "raw_payload_transport_fields": [
+      "contract_version",
+      "contract_revision",
+      "contract_sha256",
+      "observation_schema_version",
+      "source_message_key",
+      "dedupe_confidence",
+      "dedupe_basis",
+      "message_position",
+      "business_projection",
+      "strong_boundary_tokens",
+      "strong_boundary_anchor",
+      "message_identity_commit_record",
+      "message_identity_runtime_evidence",
+      "message_commit_evidence",
+      "image_sha256",
+      "observation",
+      "voice_transcription",
+      "voice_transcription_meta",
+      "error_code",
+      "reason_detail",
+      "ai_reply_receipt",
+      "customer_image_understanding",
+      "visual_bridge_input"
+    ],
+    "observation_transport_fields": [
+      "schema_version",
+      "observation_id",
+      "row_kind",
+      "sender_role",
+      "sender_role_source",
+      "message_type",
+      "voice_state",
+      "content_clean",
+      "source_message",
+      "item_state",
+      "action_phase",
+      "voice_anchor_key",
+      "anchor_aliases",
+      "parent_voice_anchor_key",
+      "error_code",
+      "reason_detail",
+      "image_physical_anchor",
+      "customer_image_understanding",
+      "visual_bridge_input",
+      "bubble_rect",
+      "contract_errors"
+    ],
+    "source_message_transport_fields": [
+      "id",
+      "source_adapter",
+      "type",
+      "frame_visual_id",
+      "native_source_message_id",
+      "message_type",
+      "sender_role",
+      "sender_role_source",
+      "content",
+      "content_clean",
+      "occurred_at",
+      "ocr_confidence",
+      "bubble_rect",
+      "rect",
+      "voice_duration",
+      "voice_duration_text",
+      "quality_flags",
+      "avatar_alignment",
+      "sender_role_algorithm",
+      "voice_anchor_stable_key",
+      "voice_anchor_key",
+      "parent_voice_anchor_key",
+      "image_physical_anchor",
+      "item_state",
+      "voice_state"
+    ],
+    "preflight_rule": "persist the original complete outbox before compaction, size validation, or partitioning; transport compaction may remove only fields outside these allowlists",
+    "incremental_delivery_rule": "messages contains only facts not already settled while evidence.observations and slot_ledger_states retain the complete authoritative frame",
+    "partition_commit_rule": "nonfinal transport partitions may carry only their owned observations but the final partition must carry every authoritative frame observation; if that complete final evidence cannot fit the transport limit the worker must fail before sending any partition"
+  },
+  "voice_action_binding_contract": {
+    "owner": "omniauto",
+    "stages": [
+      "prepare",
+      "execute"
+    ],
+    "prepare_ui_action_performed": false,
+    "required_prepare_response_fields": [
+      "pre_frame_id",
+      "selected_pre_observation_id",
+      "selected_action_token",
+      "selected_target_fingerprint",
+      "message_viewport_change_digest",
+      "candidate_group_count",
+      "ui_action_performed"
+    ],
+    "required_request_fields": [
+      "canonical_voice_action_id",
+      "reserved_worker_stable_id",
+      "pre_frame_id",
+      "selected_pre_observation_id",
+      "selected_action_token",
+      "selected_target_fingerprint",
+      "message_viewport_change_digest"
+    ],
+    "required_response_fields": [
+      "voice_action_stage",
+      "canonical_voice_action_id",
+      "reserved_worker_stable_id",
+      "pre_frame_id",
+      "post_frame_id",
+      "selected_pre_observation_id",
+      "selected_action_token",
+      "selected_target_fingerprint",
+      "message_viewport_change_digest",
+      "transcript_binding_status",
+      "transcript_binding_method",
+      "binding_candidate_count",
+      "tracking_frame_ids",
+      "tracking_edges",
+      "action_result_receipt",
+      "confirmed_action_mapping"
+    ],
+    "frame_binding_container": "frame_action_binding",
+    "frame_binding_fields": [
+      "canonical_voice_action_id",
+      "reserved_worker_stable_id",
+      "selected_action_token",
+      "pre_observation_id",
+      "post_observation_id",
+      "binding_confirmed"
+    ],
+    "frame_binding_lifetime": "execute_memory_only_until_confirmed_action_mapping_is_built",
+    "frame_binding_projection_rule": "build_message_observations_v3_may_project_the_in_memory_binding_beside_source_message_for_the_exact_execute_call_only_then_must_strip_it_before_returning_formal_observations",
+    "formal_source_message_forbidden_fields": [
+      "canonical_voice_action_id",
+      "reserved_worker_stable_id",
+      "selected_action_token",
+      "pre_observation_id",
+      "post_observation_id",
+      "binding_confirmed"
+    ],
+    "confirmed_mapping_rule": "action_id_reserved_id_action_token_pre_observation_id_and_exactly_one_post_observation_id_must_match_the_execute_request_before_binding_confirmed",
+    "binding_statuses": [
+      "confirmed",
+      "ambiguous",
+      "failed"
+    ],
+    "identity_bound_terminal_statuses": [
+      "confirmed",
+      "failed"
+    ],
+    "identity_unbound_statuses": [
+      "not_attempted",
+      "ambiguous"
+    ],
+    "confirmed_methods": [
+      "actual_action_result"
+    ],
+    "confirmed_candidate_count": 1,
+    "actual_action_result_rule": "one_physical_action_count_one_unique_result_candidate_one_actual_post_transcript_business_signature_and_one_complete_receipt_must_match_the_worker_reservation_before_commit",
+    "popup_state_query_rule": "a_win32_popup_hwnd_query_exception_is_popup_window_state_unknown_and_must_never_be_reported_as_closed",
+    "post_click_wait_rule": "both_successful_and_failed_click_verification_enter_the_same_passive_transcript_evidence_wait_for_at_most_24_frames_or_120_seconds_without_a_second_transcribe_click",
+    "forbidden_compatibility_fields": [
+      "tracking_candidate_counts"
+    ],
+    "cancel_before_trigger_rule": "token_or_target_revalidation_failure_must_return_cancelled_before_trigger_with_zero_ui_actions_and_burn_the_reservation",
+    "ambiguous_terminal_rule": "persist_the_journal_without_body_binding_or_repeat_click_then_set_flow_technical_failed_and_worker_faulted_with_zero_handoff_and_brain_calls",
+    "worker_behavior": "validate_one_actual_action_result_receipt_without_anchor_coordinate_tracking_or_alternate_identity_reconstruction",
+    "invalid_behavior": "C2_VOICE_IDENTITY_CONTRACT_INVALID"
+  },
+  "frame_action_binding_contract": {
+    "release": "0.9.57",
+    "purpose": "carry_one_worker_approved_current_media_action_policy_and_current_frame_diagnostic_evidence_without_claiming_cross_frame_identity",
+    "durable_identity": false,
+    "observation_owner": "sidecar",
+    "admission_owner": "worker",
+    "required_prepare_evidence": [
+      "selected_action_token",
+      "pre_frame_id",
+      "selected_pre_observation_id",
+      "selected_target_fingerprint",
+      "candidate_group_count",
+      "ordered_frame_observations"
+    ],
+    "sidecar_execute_checks": [
+      "token_unconsumed",
+      "same_authorized_private_conversation",
+      "one_unique_target_under_the_worker_approved_current_frame_selection_policy",
+      "current_click_bounds_and_click_point_are_valid_inside_the_latest_frame_target"
+    ],
+    "sidecar_may_return": [
+      "raw_current_observations",
+      "target_not_found",
+      "target_ambiguous",
+      "cancelled_before_trigger",
+      "action_receipt"
+    ],
+    "sidecar_must_not_return": [
+      "same_business_message",
+      "worker_stable_id",
+      "source_message_key",
+      "commit_basis"
+    ],
+    "worker_rules": {
+      "normal_current_unique_target": "allow_exactly_one_physical_action_using_only_the_latest_frame_geometry",
+      "frame_change_before_trigger": "do_not_compare_old_and_new_geometry_or_observation_ids_for_identity; apply_the_worker_approved_current_frame_selection_policy_once",
+      "not_found_or_ambiguous": "zero_click_and_return_specific_error",
+      "confirmed_actual_result_receipt": "commit_reserved_identity_through_the_single_worker_commit_gate",
+      "triggered_result_unresolved": "preserve_action_journal_forbid_reclick_create_zero_handoff_and_brain_calls_set_flow_technical_failed_and_worker_faulted"
+    },
+    "absence_of_native_id_behavior": "supported_and_not_a_standalone_reason_to_block_first_action",
+    "forbidden_shortcuts": [
+      "sidecar_business_identity_decision",
+      "backend_identity_reconstruction",
+      "role_type_duration_position_as_durable_identity",
+      "current_confirmed_action_mapping_required_before_current_action",
+      "worker_stable_id_required_before_current_action"
+    ],
+    "forbidden_execute_comparisons": [
+      "old_vs_current_observation_id",
+      "old_vs_current_coordinates",
+      "old_vs_current_relative_quantized_bounds",
+      "old_vs_current_64_bucket_digest",
+      "old_vs_current_bubble_crop_fingerprint",
+      "old_vs_current_visual_similarity"
+    ]
+  },
+  "pre_send_message_viewport_contract": {
+    "release": "0.9.57",
+    "selected_target_fingerprint_scope": "prepare_frame_diagnostic_only_and_forbidden_as_an_execute_identity_or_equality_gate",
+    "selected_target_forbidden_inputs": [
+      "message_viewport_change_digest",
+      "raw_message_viewport_rgb",
+      "raw_full_wechat_rgb",
+      "input_caret_pixels",
+      "toolbar_pixels",
+      "sidebar_pixels",
+      "hover_or_selection_pixels",
+      "voice_playback_animation_pixels",
+      "gif_animation_frame_pixels"
+    ],
+    "message_viewport_change_digest_schema_version": 3,
+    "message_viewport_change_digest_fields": [
+      "screen_order",
+      "sender_role",
+      "message_type",
+      "normalized_content_signature",
+      "media_state"
+    ],
+    "message_viewport_change_digest_rule": "sha256_of_canonical_json_from_the_ordered_normalized_production_observation_sequence_only",
+    "message_viewport_change_digest_scope": "shared_geometry_free_business_change_projection_only; never_a_media_identity_or_click_target_binding",
+    "send_context_business_digest_schema_version": 3,
+    "send_context_business_digest_fields": [
+      "screen_order",
+      "sender_role",
+      "message_type",
+      "normalized_content_signature",
+      "media_state"
+    ],
+    "send_context_business_digest_forbidden_fields": [
+      "absolute_coordinates",
+      "relative_quantized_bounds",
+      "ocr_bounds",
+      "bubble_rect",
+      "screenshot_pixels",
+      "frame_id",
+      "observation_id",
+      "coordinate_derived_source_id",
+      "bubble_or_roi_visual_fingerprint"
+    ],
+    "send_context_business_digest_rule": "pre_send_refresh_S0_S1_S2_and_C4_share_one_pure_ordered_business_projection; geometry_only_changes_never_change_this_digest; sidecar_must_complete_its_single_same_frame_physical_row_voice_merge_before_projection_and_worker_must_reject_duplicate_or_conflicting_observations_instead_of_merging_again",
+    "ignored_dynamic_visuals": [
+      "input_caret",
+      "bottom_toolbar",
+      "sidebar",
+      "other_conversation_activity",
+      "gif_or_animated_emoji_frame",
+      "scrollbar",
+      "hover_effect",
+      "voice_playback_or_progress_animation",
+      "red_dot",
+      "selection_border"
+    ],
+    "raw_rgb_hash_forbidden": true,
+    "full_screen_hash_fallback_forbidden": true,
+    "layout_required_regions": [
+      "chat_header_bounds",
+      "message_viewport_bounds",
+      "input_bounds"
+    ],
+    "pre_send_context_guard_required_fields": [
+      "ok",
+      "schema_version",
+      "layout_snapshot_id",
+      "message_viewport_bounds",
+      "sequence",
+      "message_count",
+      "message_viewport_change_digest",
+      "sequence_sha256",
+      "bottom",
+      "raw_rgb_hash_used"
+    ],
+    "pre_send_context_guard_integrity_rule": "both_worker_pre_send_checks_require_ok_true_and_one_nonempty_layout_snapshot_id; schema_version_must_equal_send_context_business_digest_schema_version; message_count_must_equal_the_ordered_sequence_length; screen_order_must_be_contiguous; both_digests_must_equal_sha256_of_the_canonical_sequence; bottom_must_equal_the_last_sequence_item_or_null_for_an_empty_sequence; raw_rgb_hash_used_must_be_false; worker_must_recompute_the_same_shared_pure_projection_from_the_exact_response_observations_and_require_ordered_equality_for_count_role_type_normalized_content_signature_and_media_state; viewport_bounds_are_only_layout_evidence_and_must_not_enter_cross_frame_business_equality_or_message_identity",
+    "pre_send_passive_reread_layout_rule": "after_the_single_allowed_passive_reread_worker_must_repeat_the_full_context_guard_and_exact_observations_binding_check_before_any_sequence_result_is_used; an_invalid_or_cross_frame_guard_returns_C2_PRE_SEND_LAYOUT_INVALID_instead_of_a_sequence_error",
+    "pre_send_context_guard_invalid_rule": "return_C2_PRE_SEND_LAYOUT_INVALID_without_passive_reread_handoff_claim_send_text_input_or_any_media_action; settle_the_original_reply_task_and_flow_as_technical_failed_release_the_ui_lock_and_set_the_worker_faulted",
+    "layout_invalid_error": "C2_PRE_SEND_LAYOUT_INVALID",
+    "layout_invalid_terminal_rule": "cancel_old_reply_set_task_and_flow_technical_failed_release_ui_lock_set_worker_faulted_and_forbid_handoff_or_automatic_retry",
+    "maximum_full_reidentification_count": 1,
+    "changed_again_error": "C2_PRE_SEND_MESSAGE_VIEWPORT_CHANGED_AGAIN",
+    "pre_send_specific_errors": [
+      "C2_PRE_SEND_TEXT_CONTENT_UNREADABLE",
+      "C2_PRE_SEND_MESSAGE_SEQUENCE_ALIGNMENT_FAILED",
+      "C2_PRE_SEND_MESSAGE_ROLE_UNCONFIRMED",
+      "C2_PRE_SEND_VOICE_TARGET_NOT_FOUND",
+      "C2_PRE_SEND_VOICE_TARGET_AMBIGUOUS",
+      "C2_PRE_SEND_IMAGE_TARGET_NOT_FOUND",
+      "C2_PRE_SEND_IMAGE_TARGET_AMBIGUOUS",
+      "C2_PRE_SEND_SYSTEM_CONTENT_UNREADABLE",
+      "C2_PRE_SEND_SYSTEM_CLASSIFICATION_UNRESOLVED",
+      "C2_PRE_SEND_MESSAGE_VIEWPORT_CHANGED_AGAIN",
+      "C2_PRE_SEND_LAYOUT_INVALID",
+      "C2_PRE_SEND_FACT_CHECKPOINT_INVALID"
+    ],
+    "obsolete_production_error": "C2_VOICE_PREPARE_TARGET_UNSTABLE",
+    "physical_media_action_rule": "each_voice_or_image_action_may_trigger_at_most_once_and_post_trigger_waits_are_passive_evidence_reads_only"
+  },
+  "target_location_recovery_contract": {
+    "owner": "omniauto_observation_worker_execution",
+    "error_code": "C2_VISIBLE_TARGET_STALE_AFTER_CLICK",
+    "source_target_mode": "visible",
+    "required_evidence_fields": [
+      "ui_click_performed",
+      "active_title_nonempty",
+      "target_remark_code_confirmed",
+      "message_read_attempted",
+      "media_action_attempted",
+      "input_or_send_attempted",
+      "safe_relocation_allowed"
+    ],
+    "required_evidence_values": {
+      "ui_click_performed": true,
+      "active_title_nonempty": true,
+      "target_remark_code_confirmed": false,
+      "message_read_attempted": false,
+      "media_action_attempted": false,
+      "input_or_send_attempted": false,
+      "safe_relocation_allowed": true
+    },
+    "classification_rule": "only a performed visible-row click followed by a non-empty active title that explicitly does not confirm the authorized remark code may enter safe relocation",
+    "terminal_rule": "group, unknown with the target remark code already confirmed, empty title evidence, revoked authorization, or any message/media/input/send side effect must fail closed",
+    "worker_rule": "preserve the same UI lock and read_run_id, revalidate authorization_revision, discard stale coordinates, and execute search_by_remark_code at most once",
+    "max_relocations_per_read_run": 1,
+    "example": {
+      "error_code": "C2_VISIBLE_TARGET_STALE_AFTER_CLICK",
+      "targeting": {
+        "stale_after_click": {
+          "ui_click_performed": true,
+          "active_title_nonempty": true,
+          "target_remark_code_confirmed": false,
+          "message_read_attempted": false,
+          "media_action_attempted": false,
+          "input_or_send_attempted": false,
+          "safe_relocation_allowed": true
+        }
+      }
+    }
+  },
+  "startup_layout_calibration_contract": {
+    "schema_version": "0.9.57",
+    "owner": "omniauto",
+    "worker_role": "persist_path_transport_contract_validation_and_execution_only",
+    "single_runtime_path": true,
+    "capture_mode": "client_area",
+    "forbidden_capture_modes": [
+      "print_window",
+      "desktop_fullscreen",
+      "offscreen"
+    ],
+    "required_fields": [
+      "calibration_id",
+      "schema_version",
+      "hwnd",
+      "process_id",
+      "window_rect",
+      "client_rect",
+      "client_screen_origin",
+      "dpi_scale",
+      "image_width",
+      "image_height",
+      "capture_mode",
+      "left_nav_bounds",
+      "sidebar_bounds",
+      "sidebar_header_bounds",
+      "session_list_bounds",
+      "chat_header_bounds",
+      "message_viewport_bounds",
+      "toolbar_bounds",
+      "input_bounds",
+      "anchors",
+      "confidence",
+      "conflicts",
+      "calibrated_at",
+      "executable"
+    ],
+    "normalization_profiles": {
+      "100%": [
+        800,
+        852
+      ],
+      "125%": [
+        1000,
+        1065
+      ],
+      "150%": [
+        1200,
+        1278
+      ],
+      "other": "round([800,852] * dpi_scale)"
+    },
+    "position_rule": "current_monitor.work_area.origin + round([12,12] * dpi_scale)",
+    "minimum_actual_client_size": [
+      700,
+      720
+    ],
+    "reference_map_revision": "gray-v0.9.20-region-local",
+    "business_frame_identity_field": "frame_id",
+    "calibration_identity_field": "calibration_id",
+    "passive_state_action": "calibration-status",
+    "passive_state_action_rule": "manual_diagnostic_only_zero_screenshot_zero_ocr_zero_click_zero_window_mutation_and_never_a_per_transaction_business_gate",
+    "startup_normalization_rule": "normalize_once_after_wechat_appears_then_status_and_heartbeat_are_passive",
+    "startup_dpi_awareness_rule": "query_actual_process_awareness_and_require_per_monitor_aware_before_normalization_or_calibration",
+    "startup_dpi_awareness_failure_rule": "WECHAT_UI_STARTUP_CALIBRATION_FAILED_zero_click_and_never_silently_continue",
+    "runtime_change_rule": "never_poll_or_compare_window_geometry_size_or_dpi_per_transaction; only an already_available_windows_event_may_invalidate_the_map_and_prompt_restart",
+    "inflight_change_rule": "no_worker_geometry_gate; an already_invalidated_map_settles_via_existing_journal_outbox_sent_ack_without_new_ui_actions",
+    "business_window_rule": "c1_c2_c3_c4_never_move_resize_restore_or_normalize_wechat",
+    "business_entry_rule": "select_primary_visible_main_window_then_activate_window_then_original_gray_v0_9_20_dispatch",
+    "calibration_owner_rule": "selected_visible_hwnd_must_equal_calibration_hwnd_before_map_consumption",
+    "business_geometry_gate_rule": "forbidden_to_compare_window_rect_client_size_or_dpi_again_at_worker_transaction_entry_or_sidecar_business_dispatch",
+    "popup_foreground_rule": "wechat_menu_dialog_and_form_hwnds_must_not_be_rejected_by_main_hwnd_foreground_equality",
+    "input_click_surface_rule": "physical_input_focus_and_clicks_use_the_full_calibrated_input_bounds",
+    "input_text_detection_rule": "draft_ocr_and_visual_text_detection_use_a_calibrated_proportional_inner_roi_that_excludes_the_bottom_toolbar; toolbar_pixels_never_establish_a_draft_but_text_shaped_pixels_inside_the_text_roi_do",
+    "failure_error_code": "WECHAT_UI_STARTUP_CALIBRATION_FAILED",
+    "failure_rule": "zero_wechat_clicks_no_message_fact_no_brain_no_business_handoff"
+  },
+  "historical_text_correction_contract": {
+    "protocol_version": 1,
+    "operation": "historical_text_correction",
+    "capability_field": "local_lock_summary.capabilities.historical_text_correction_version",
+    "route": "/workers/{worker_id}/wechat/message-text-corrections",
+    "authorization": "current_worker_instance_binding_revision_fact_only",
+    "original_read_identity": "audit_only_never_resurrect_flow",
+    "provenance": [
+      "capture_digest",
+      "legacy_correlated"
+    ],
+    "image_max_bytes": 4194304,
+    "image_max_pixels": 20000000,
+    "request_max_bytes": 6291456,
+    "proof_max_bytes": 262144,
+    "immutable_original": true,
+    "proof_frozen_at_enqueue": true,
+    "outbox_operation": "historical_text_correction",
+    "outbox_terminal_rejection": "correction_rejected",
+    "storage": "message_text_corrections_append_only",
+    "effective_context_policy": "confirmed_versions_only",
+    "pending_read_cause": "historical_text_correction",
+    "generation_policy": "fresh_complete_read_then_existing_async_callback",
+    "old_sending_or_unknown": "busy_defer",
+    "correction_does_not_resume": true
+  },
+  "text_correspondence_contract": {
+    "version": 2,
+    "capability_field": "local_lock_summary.capabilities.text_correspondence_version",
+    "evidence_field": "sequence_alignment_evidence.text_correspondence",
+    "historical_match_policy": {
+      "policy_id": "historical_text_identity_v2",
+      "score_scale": 10000,
+      "text_metric": "normalized_levenshtein_v1",
+      "accept_threshold": 9000,
+      "minimum_margin": 500,
+      "auxiliary_mode": "diagnostic_only",
+      "policy_digest": "7dac02f45c51e0bcef3164c2afa46b95479f55a2be9c7b06bc429385f453e500"
+    },
+    "legacy_v1": {
+      "version": 1,
+      "policy_id": "historical_context_v1",
+      "capability_field": "local_lock_summary.capabilities.text_correspondence_version",
+      "evidence_field": "sequence_alignment_evidence.text_correspondence",
+      "minimum_length": 10,
+      "maximum_edit_distance": 1,
+      "minimum_similarity": 0.9,
+      "maximum_fuzzy_rows": 1,
+      "minimum_distinct_exact_anchors": 2,
+      "require_original_strong_boundary": true,
+      "entity_context": "authoritative_checkpoint_registered_fields_v1",
+      "protected_policy": "bidirectional_numeric_identifiers_units_negation_intent_commitment_registered_entities",
+      "backend_validation": "recompute_optional_proof_against_authoritative_checkpoint_without_allocating_identity",
+      "immutable_original": true,
+      "new_suffix": "never_fuzzy_match_or_rewrite",
+      "media": "completed_voice_text_only_with_original_identity_proof",
+      "expired": "bounded_refresh_then_original_read_only_settlement",
+      "unsupported": "explicit_rejection",
+      "missing": "original_exact_path",
+      "expired_recovery_action": "refresh_and_rebuild",
+      "maximum_authority_refreshes": 2
+    },
+    "backend_validation": "recompute_all_legal_candidates_and_scores_from_authoritative_checkpoint",
+    "immutable_original": true,
+    "new_suffix": "never_fuzzy_match_or_rewrite",
+    "media": "original_identity_receipts_and_completed_voice_bounded_compatibility",
+    "expired_recovery_action": "refresh_and_rebuild",
+    "maximum_authority_refreshes": 2,
+    "candidate_count": "all_legal_suffix_prefix_mappings_including_below_threshold",
+    "retry_budget": "existing_single_persisted_text_recheck_only",
+    "development_only": true
+  },
+  "historical_text_correction_pending_contract": {
+    "version": 1,
+    "evidence_field": "historical_text_correction_pending",
+    "error_code": "HISTORICAL_TEXT_CORRECTION_PENDING",
+    "read_observation": "succeeded_with_identity_mismatch_never_ocr_call_failure",
+    "eligibility": "before_input_with_original_not_attempted_proof",
+    "settlement": "original_task_fail_or_sent_ack_then_original_flow_finish",
+    "durability": "proposal_bytes_and_original_settlement_intent_one_sqlite_transaction",
+    "correction_submission": "after_original_flow_closed_fact_only_no_ui",
+    "continuation": "accepted_correction_then_explicit_start_and_fresh_complete_read",
+    "confirmed_prefix": "preserve_existing_sequence_receipts_never_resend",
+    "offline_cli_option": "--historical-text-correction-request",
+    "invalid_or_unknown_send": "original_fault_path_no_correction_shortcut"
+  },
+  "historical_text_correction_resolution_contract": {
+    "version": 1,
+    "field": "resolution",
+    "kind": "business_ended",
+    "issuer": "authenticated_backend_original_evidence_and_settlement_verified",
+    "binding": "worker_instance_conversation_binding_revision_message_proof_effective_version",
+    "outcome": "rejected_not_corrected",
+    "resume": "explicit_start_with_existing_local_and_backend_barriers",
+    "missing_or_invalid": "preserve_original_rejection_block"
+  },
+  "historical_text_correction_recheck_contract": {
+    "version": 1,
+    "route": "/workers/{worker_id}/wechat/message-text-corrections/resolution",
+    "request": "original_frozen_correction_request",
+    "mode": "resolution_only_never_apply_correction",
+    "eligibility": "durable_rejected_correction",
+    "result": "existing_business_ended_resolution",
+    "durability": "immutable_rejection_and_separate_resolution_receipt",
+    "retry": "existing_outbox_backoff_preserve_original_until_valid_resolution",
+    "resume": "explicit_start_with_existing_local_and_backend_barriers"
+  },
+  "pre_send_setup_recovery_contract": {
+    "protocol_version": 1,
+    "candidate_only": true,
+    "capability_field": "pre_send_setup_recovery_version",
+    "evidence_field": "pre_send_setup_failure",
+    "mutually_exclusive_with": [
+      "pre_send_read_failure",
+      "historical_text_correction_pending"
+    ],
+    "error_process_states": {
+      "RPA_SEND_REQUEST_PREPARE_FAILED": "not_called",
+      "RPA_SEND_PROCESS_NOT_STARTED": "create_failed",
+      "RPA_SEND_REQUEST_INVALID": "rejected_before_ui"
+    },
+    "proof_schema": {
+      "required_fields": [
+        "version",
+        "task_id",
+        "reply_action_id",
+        "conversation_id",
+        "flow_id",
+        "authorization_revision",
+        "reply_text_hash",
+        "launch_attempt_id",
+        "request_id",
+        "request_sha256",
+        "error_code",
+        "process_state",
+        "action_phase",
+        "physical_send_triggered",
+        "terminal_phase_proof"
+      ],
+      "version": 1,
+      "action_phase": "not_attempted",
+      "physical_send_triggered": false
+    },
+    "request_schema": {
+      "schema_version": 1,
+      "encoding": "utf-8",
+      "required_fields": [
+        "schema_version",
+        "request_id",
+        "task_id",
+        "reply_action_id",
+        "target",
+        "reply_text_sha256",
+        "expected_context_guard"
+      ]
+    },
+    "cli_optional_fields": [
+      "--expected-context-guard-file",
+      "--expected-context-guard-sha256",
+      "--send-task-id",
+      "--send-action-id"
+    ],
+    "inline_compatibility_field": "--expected-context-guard",
+    "path_utf16_budget": 240,
+    "command_utf16_budget_including_nul": 32767
+  },
+  "pre_send_read_recovery_contract": {
+    "protocol_version": 1,
+    "candidate_only": true,
+    "capability_field": "local_lock_summary.capabilities.pre_send_read_recovery_version",
+    "capability_value": 1,
+    "receipt_field": "evidence.pre_send_read_failure",
+    "proof_schema": {
+      "type": "object",
+      "required": [
+        "version",
+        "reply_action_id",
+        "task_id",
+        "conversation_id",
+        "flow_id",
+        "authorization_revision",
+        "reply_text_hash",
+        "first_failure",
+        "recheck",
+        "outcome",
+        "terminal_phase_proof",
+        "input_state"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "reply_action_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "conversation_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "flow_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "authorization_revision": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "reply_text_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "outcome": {
+          "enum": [
+            "exhausted",
+            "interrupted"
+          ]
+        },
+        "input_state": {
+          "enum": [
+            "empty",
+            "cleared",
+            "remaining",
+            "unverified"
+          ]
+        },
+        "input_progress": {
+          "enum": [
+            "not_started",
+            "may_have_started"
+          ]
+        },
+        "first_failure": {
+          "type": "object",
+          "required": [
+            "stage",
+            "operation",
+            "call_status",
+            "attempt_id",
+            "error_code",
+            "failure_reason",
+            "physical_send_triggered",
+            "action_phase",
+            "phase_proof",
+            "input_state",
+            "frame_id"
+          ],
+          "properties": {
+            "stage": {
+              "enum": [
+                "pre_send_refresh",
+                "before_input",
+                "before_trigger"
+              ]
+            },
+            "operation": {
+              "enum": [
+                "capture",
+                "read"
+              ]
+            },
+            "call_status": {
+              "const": "failed"
+            },
+            "attempt_id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "error_code": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "failure_reason": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "no_frame_reason": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "physical_send_triggered": {
+              "const": false
+            },
+            "action_phase": {
+              "const": "not_attempted"
+            },
+            "phase_proof": {
+              "type": "object",
+              "required": [
+                "source",
+                "ok",
+                "action_phase"
+              ],
+              "properties": {
+                "source": {
+                  "enum": [
+                    "action_journal",
+                    "read_only_before_claim"
+                  ]
+                },
+                "ok": {
+                  "const": true
+                },
+                "action_phase": {
+                  "const": "not_attempted"
+                }
+              }
+            },
+            "input_state": {
+              "enum": [
+                "empty",
+                "cleared",
+                "remaining",
+                "unverified"
+              ]
+            },
+            "input_progress": {
+              "enum": [
+                "not_started",
+                "may_have_started"
+              ]
+            },
+            "frame_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "frame_id": {
+                    "type": "null"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "no_frame_reason"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "phase_proof": {
+                    "properties": {
+                      "source": {
+                        "const": "read_only_before_claim"
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "stage": {
+                    "const": "pre_send_refresh"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "terminal_phase_proof": {
+          "type": "object",
+          "required": [
+            "source",
+            "ok",
+            "action_phase"
+          ],
+          "properties": {
+            "source": {
+              "enum": [
+                "action_journal",
+                "read_only_before_claim"
+              ]
+            },
+            "ok": {
+              "const": true
+            },
+            "action_phase": {
+              "const": "not_attempted"
+            }
+          }
+        },
+        "recheck": {
+          "type": "object",
+          "required": [
+            "budget_state",
+            "started"
+          ],
+          "properties": {
+            "budget_state": {
+              "enum": [
+                "consumed",
+                "persist_failed"
+              ]
+            },
+            "started": {
+              "type": "boolean"
+            },
+            "failure": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "stage",
+                    "operation",
+                    "call_status",
+                    "attempt_id",
+                    "error_code",
+                    "failure_reason",
+                    "physical_send_triggered",
+                    "action_phase",
+                    "phase_proof",
+                    "input_state",
+                    "frame_id"
+                  ],
+                  "properties": {
+                    "stage": {
+                      "enum": [
+                        "pre_send_refresh",
+                        "before_input",
+                        "before_trigger"
+                      ]
+                    },
+                    "operation": {
+                      "enum": [
+                        "capture",
+                        "read"
+                      ]
+                    },
+                    "call_status": {
+                      "const": "failed"
+                    },
+                    "attempt_id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "failure_reason": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "no_frame_reason": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "physical_send_triggered": {
+                      "const": false
+                    },
+                    "action_phase": {
+                      "const": "not_attempted"
+                    },
+                    "phase_proof": {
+                      "type": "object",
+                      "required": [
+                        "source",
+                        "ok",
+                        "action_phase"
+                      ],
+                      "properties": {
+                        "source": {
+                          "enum": [
+                            "action_journal",
+                            "read_only_before_claim"
+                          ]
+                        },
+                        "ok": {
+                          "const": true
+                        },
+                        "action_phase": {
+                          "const": "not_attempted"
+                        }
+                      }
+                    },
+                    "input_state": {
+                      "enum": [
+                        "empty",
+                        "cleared",
+                        "remaining",
+                        "unverified"
+                      ]
+                    },
+                    "input_progress": {
+                      "enum": [
+                        "not_started",
+                        "may_have_started"
+                      ]
+                    },
+                    "frame_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "frame_id": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "no_frame_reason"
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "phase_proof": {
+                            "properties": {
+                              "source": {
+                                "const": "read_only_before_claim"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "stage": {
+                            "const": "pre_send_refresh"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "interruption_reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "started": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "budget_state": {
+                    "const": "consumed"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "failure": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "exhausted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recheck": {
+                "required": [
+                  "failure"
+                ],
+                "properties": {
+                  "started": {
+                    "const": true
+                  },
+                  "failure": {
+                    "type": "object",
+                    "required": [
+                      "stage",
+                      "operation",
+                      "call_status",
+                      "attempt_id",
+                      "error_code",
+                      "failure_reason",
+                      "physical_send_triggered",
+                      "action_phase",
+                      "phase_proof",
+                      "input_state",
+                      "frame_id"
+                    ],
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "pre_send_refresh",
+                          "before_input",
+                          "before_trigger"
+                        ]
+                      },
+                      "operation": {
+                        "enum": [
+                          "capture",
+                          "read"
+                        ]
+                      },
+                      "call_status": {
+                        "const": "failed"
+                      },
+                      "attempt_id": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "error_code": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "failure_reason": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "no_frame_reason": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "physical_send_triggered": {
+                        "const": false
+                      },
+                      "action_phase": {
+                        "const": "not_attempted"
+                      },
+                      "phase_proof": {
+                        "type": "object",
+                        "required": [
+                          "source",
+                          "ok",
+                          "action_phase"
+                        ],
+                        "properties": {
+                          "source": {
+                            "enum": [
+                              "action_journal",
+                              "read_only_before_claim"
+                            ]
+                          },
+                          "ok": {
+                            "const": true
+                          },
+                          "action_phase": {
+                            "const": "not_attempted"
+                          }
+                        }
+                      },
+                      "input_state": {
+                        "enum": [
+                          "empty",
+                          "cleared",
+                          "remaining",
+                          "unverified"
+                        ]
+                      },
+                      "input_progress": {
+                        "enum": [
+                          "not_started",
+                          "may_have_started"
+                        ]
+                      },
+                      "frame_id": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "frame_id": {
+                              "type": "null"
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "no_frame_reason"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "phase_proof": {
+                              "properties": {
+                                "source": {
+                                  "const": "read_only_before_claim"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "stage": {
+                              "const": "pre_send_refresh"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "recheck": {
+                "required": [
+                  "interruption_reason"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "terminal_phase_proof": {
+                "properties": {
+                  "source": {
+                    "const": "read_only_before_claim"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "first_failure": {
+                "properties": {
+                  "stage": {
+                    "const": "pre_send_refresh"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "budget_rule": "one_extra_fresh_read_per_original_reply_action_committed_before_attempt_shared_across_pre_send_refresh_S0_S1_and_restart",
+    "missing_evidence_rule": "old_path_unchanged",
+    "invalid_evidence_rule": "reject_without_fallback_or_handoff",
+    "phase_rule": "original_journal_or_server_proven_never_claimed_only;_missing_or_contradictory_is_not_not_attempted",
+    "receipt_selection": "server_ever_issued_token_requires_original_sent_ack_otherwise_original_task_fail",
+    "pending_rule": "server_owned_original_unanswered_demand_consumed_only_by_fresh_authoritative_C2_after_explicit_fault_recovery;_all_OLD_may_create_new_batch_but_never_new_messages_or_revive_old_actions",
+    "settlement_only": {
+      "request_field": "settlement_only",
+      "default": false,
+      "strict_boolean": true,
+      "response_required": {
+        "settlement_only": true,
+        "send_allowed": false
+      },
+      "response_fields": [
+        "settlement_only",
+        "send_allowed",
+        "reply_action_id",
+        "task_id",
+        "conversation_id",
+        "flow_id",
+        "lease_fencing_token",
+        "send_token",
+        "reply_text_hash",
+        "action_status",
+        "ack"
+      ],
+      "identity_source": "ReplyAction.ai_payload.send_claim_identity_or_intact_original_claim_task_lease_and_server_Flow",
+      "query_rule": "read_existing_permit_only_no_renewal_state_change_new_authorization_or_reply_body",
+      "worker_rule": "independent_receipt_parser;_ordinary_ReplySendClaim_and_send_entry_reject",
+      "errors": [
+        "REPLY_ACTION_ORIGINAL_PERMIT_MISSING",
+        "REPLY_ACTION_SETTLEMENT_IDENTITY_UNCONFIRMED",
+        "WORKER_PRE_SEND_READ_RECOVERY_UNSUPPORTED",
+        "REPLY_SETTLEMENT_PERMIT_CANNOT_SEND"
+      ]
+    },
+    "input_safety_observation_schema": {
+      "type": "object",
+      "required": [
+        "version",
+        "request_id",
+        "target",
+        "status",
+        "frame_observation",
+        "target_confirmation",
+        "input_region"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "target": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "empty",
+            "not_empty",
+            "unverified",
+            "target_not_observed"
+          ]
+        },
+        "frame_observation": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "target_confirmation": {
+          "type": "object"
+        },
+        "input_region": {
+          "type": "object"
+        },
+        "image_size": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "empty"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "image_size"
+            ],
+            "properties": {
+              "frame_observation": {
+                "type": "object",
+                "required": [
+                  "frame_id",
+                  "screenshot_sha256",
+                  "screenshot_path",
+                  "hwnd"
+                ]
+              },
+              "input_region": {
+                "required": [
+                  "bounds",
+                  "has_visible_text",
+                  "reason"
+                ],
+                "properties": {
+                  "has_visible_text": {
+                    "const": false
+                  },
+                  "reason": {
+                    "const": "input_region_blank"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "input_safety_observation": {
+      "optional": true,
+      "transport": "messages",
+      "mode": "current",
+      "max_snapshots": 1,
+      "max_scroll_steps": 0,
+      "restore_to_latest": false,
+      "fresh_frame": true,
+      "ui_actions_allowed": false,
+      "clears_only_original_pending_input": true,
+      "explicit_start_still_required": true
+    }
+  }
+}

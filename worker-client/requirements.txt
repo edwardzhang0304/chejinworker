@@ -1,0 +1,17 @@
+numpy<2
+PySide6==6.6.3.1
+requests==2.32.3
+cryptography>=42.0,<46
+pyinstaller==6.11.1
+pywin32==308; platform_system == "Windows"
+pywinauto==0.6.9; platform_system == "Windows"
+uiautomation==2.0.29; platform_system == "Windows"
+pyperclip==1.9.0
+Pillow>=10,<13
+jsonschema>=4.22,<5
+psutil==5.9.8
+openpyxl>=3.1,<4
+fastapi>=0.115,<1
+onnxruntime==1.20.1; platform_system == "Windows"
+rapidocr-onnxruntime==1.4.4; platform_system == "Windows"
+opencv-python==4.10.0.84; platform_system == "Windows"

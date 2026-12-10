@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>车金 Worker 客户端</title>
+    <link rel="stylesheet" href="./worker-ui.tokens.css" />
+    <link rel="stylesheet" href="./worker-ui.css" />
+    <style>
+      html,
+      body,
+      #root {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+
+      .cw-window { width: 100%; height: 100%; }
+    </style>
+    <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+    <link rel="stylesheet" href="./worker-presentation.css" />
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./worker-web-app.js"></script>
+  </body>
+</html>

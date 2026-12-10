@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>车金 Worker 客户端 - 苹果风格试验版</title>
+    <link rel="stylesheet" href="./worker-workbench-apple.css?v=20260618b" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-step-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5"></path>
+      </symbol>
+      <symbol id="icon-step-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </symbol>
+      <symbol id="icon-step-x" viewBox="0 0 24 24">
+        <path d="m18 6-12 12"></path>
+        <path d="m6 6 12 12"></path>
+      </symbol>
+    </svg>
+    <main class="design-page">
+      <aside class="scenario-panel" aria-label="设计稿场景切换">
+        <p class="eyebrow">P1a / Windows 单应用</p>
+        <h1>车金 Worker 客户端</h1>
+        <p class="scenario-copy">
+          苹果风格试验版，仅用于视觉方向确认。右侧为客户端真实窗口，左侧按钮用于切换 13 个验收场景。
+        </p>
+        <nav class="scenario-list" aria-label="页面场景">
+          <button class="active" type="button" data-screen="bind">1. 首次绑定页</button>
+          <button type="button" data-screen="paused-empty">2. 暂停接单 + 无任务</button>
+          <button type="button" data-screen="accepting-wait">3. 接单中 + 等待任务</button>
+          <button type="button" data-screen="schedule-paused">4. 非接单时段 + 无任务</button>
+          <button type="button" data-screen="running">5. 执行任务中</button>
+          <button type="button" data-screen="completed">6. 任务执行完成</button>
+          <button type="button" data-screen="paused-running">7. 暂停接单 + 有任务执行中</button>
+          <button type="button" data-screen="paused-empty-2">8. 暂停接单 + 无任务</button>
+          <button type="button" data-screen="offline">9. 服务端不可达 / 离线</button>
+          <button type="button" data-screen="failed">10. 任务执行失败</button>
+          <button type="button" data-screen="settings">11. 设置页</button>
+          <button type="button" data-screen="schedule-settings">12. 接单时段设置页</button>
+          <button type="button" data-screen="logs">13. 本机执行日志明细页</button>
+        </nav>
+      </aside>
+
+      <section class="stage" aria-label="车金 Worker 客户端窗口预览">
+        <div class="stage-title">
+          <span>当前场景</span>
+          <strong data-screen-title>首次绑定页</strong>
+        </div>
+
+        <section class="app-window" aria-label="车金 Worker 客户端">
+          <header class="titlebar">
+            <div class="titlebar-brand">
+              <span class="brand-mark">车</span>
+              <span>车金 Worker 客户端</span>
+            </div>
+            <div class="window-controls" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14"></path></svg>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"></path></svg>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+              </span>
+            </div>
+          </header>
+
+          <div class="app-body">
+            <header class="client-bar">
+              <button class="client-menu" type="button" data-client-back aria-label="返回">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 19-7-7 7-7"></path>
+                  <path d="M19 12H5"></path>
+                </svg>
+              </button>
+              <strong data-client-title>Worker 工作台</strong>
+              <button class="client-settings" type="button" data-jump="settings" aria-label="打开设置">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </header>
+
+            <section class="screen active" data-screen-view="bind">
+              <div class="bind-layout">
+                <form class="form-panel">
+                  <div class="form-title">
+                    <h2>绑定本机 Worker</h2>
+                    <p class="helper-text">输入后台生成的 Worker ID 和 Token。</p>
+                  </div>
+                  <label>
+                    <span>Worker ID</span>
+                    <input value="wk_20260611_8f3a2c9b" />
+                  </label>
+                  <label>
+                    <span>Worker Token</span>
+                    <input type="password" value="worker-token-value" />
+                  </label>
+                  <button class="primary" type="button">绑定 Worker</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="paused-empty">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line">连接正常 · 最近心跳 10:24:18</p>
+                  </div>
+                  <button class="primary" type="button">开始接单</button>
+                </header>
+                <div class="status-grid">
+                  <article class="status-tile">
+                    <span>当前绑定销售</span>
+                    <strong>张伟</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>Worker 状态</span>
+                    <strong class="chip paused">暂停接单</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>自动化组件</span>
+                    <strong><i class="dot online"></i>可用</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>微信状态</span>
+                    <strong><i class="dot online"></i>已连接</strong>
+                  </article>
+                </div>
+                <section class="empty-card">
+                  <h3>暂无可领取任务</h3>
+                  <p>暂停接单后不会领取新的任务。</p>
+                </section>
+                <footer class="dock-action">
+                  <span>暂停接单</span>
+                  <button class="primary" type="button">开始接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="accepting-wait">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line">连接正常 · 最近心跳 10:24:18</p>
+                  </div>
+                  <button type="button">暂停接单</button>
+                </header>
+                <div class="status-grid">
+                  <article class="status-tile">
+                    <span>当前绑定销售</span>
+                    <strong>张伟</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>Worker 状态</span>
+                    <strong class="chip accepting">接单中</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>自动化组件</span>
+                    <strong><i class="dot online"></i>可用</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>微信状态</span>
+                    <strong><i class="dot online"></i>已连接</strong>
+                  </article>
+                </div>
+                <section class="empty-card is-waiting">
+                  <h3>接单中，等待服务端分配任务</h3>
+                  <p>有可执行任务时，Worker 会领取并进入任务链路页面。</p>
+                </section>
+                <footer class="dock-action">
+                  <span>接单中</span>
+                  <button type="button">暂停接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="schedule-paused">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line">连接正常 · 最近心跳 10:24:18</p>
+                  </div>
+                </header>
+                <div class="status-grid">
+                  <article class="status-tile">
+                    <span>当前绑定销售</span>
+                    <strong>张伟</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>Worker 状态</span>
+                    <strong class="chip paused">暂停接单</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>自动化组件</span>
+                    <strong><i class="dot online"></i>可用</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>微信状态</span>
+                    <strong><i class="dot online"></i>已连接</strong>
+                  </article>
+                </div>
+                <section class="empty-card">
+                  <h3>当前不领取新任务</h3>
+                  <p>非接单时段客户端保持连接，但不会领取新的任务。</p>
+                </section>
+                <footer class="dock-action is-disabled">
+                  <span>暂停接单</span>
+                  <button type="button" disabled>开始接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="running">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line">连接正常 · 最近心跳 10:24:18</p>
+                  </div>
+                  <button type="button">暂停接单</button>
+                </header>
+                <section class="task-layout">
+                  <article class="task-summary task-summary-compact">
+                    <div class="task-title-row">
+                      <div>
+                        <p class="task-id">TASK-1831</p>
+                        <h3>添加通讯录邀请</h3>
+                      </div>
+                      <span class="chip accepting">接单中</span>
+                    </div>
+                    <p class="task-mini-meta">王先生 · 13800000110 · 张伟 · 备注短码：CJ-5739</p>
+                  </article>
+                  <article class="timeline-card focus-chain">
+                    <div class="chain-viewport">
+                      <ol class="step-list">
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>任务已领取</strong><p>10:26:10</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>环境检查完成</strong><p>自动化组件可用，微信已连接。</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>打开微信桌面客户端</strong><p>10:26:15</p></div></li>
+                        <li class="current">
+                          <span><svg viewBox="0 0 24 24"><use href="#icon-step-search"></use></svg></span>
+                          <div>
+                            <strong>正在搜索客户</strong>
+                            <p>按手机号 13800000110 搜索。</p>
+                            <figure class="step-shot" aria-label="视觉 RPA 当前截图">
+                              <div class="shot-window">
+                                <div class="shot-search">13800000110</div>
+                                <div class="shot-empty">正在搜索</div>
+                              </div>
+                              <figcaption>当前截图 · 微信搜索结果</figcaption>
+                            </figure>
+                          </div>
+                        </li>
+                      </ol>
+                    </div>
+                  </article>
+                </section>
+                <footer class="dock-action">
+                  <span>接单中</span>
+                  <button type="button">暂停接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="completed">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line">连接正常 · 最近心跳 10:24:18</p>
+                  </div>
+                  <button type="button">暂停接单</button>
+                </header>
+                <section class="result-layout">
+                  <article class="task-summary task-summary-compact">
+                    <div class="task-title-row">
+                      <div>
+                        <p class="task-id">TASK-1831</p>
+                        <h3>添加通讯录邀请</h3>
+                      </div>
+                      <span class="chip accepting">已完成</span>
+                    </div>
+                    <p class="task-mini-meta">王先生 · 13800000110 · 张伟 · 备注短码：CJ-5739</p>
+                  </article>
+                  <article class="timeline-card focus-chain complete-chain">
+                    <div class="chain-viewport complete-viewport">
+                      <ol class="step-list compact complete-history">
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>任务已领取</strong><p>10:26:10</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>环境检查完成</strong><p>10:26:13</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>搜索客户</strong><p>10:26:18</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>进入添加通讯录流程</strong><p>10:26:31</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>写入备注短码与申请说明</strong><p>10:26:46</p></div></li>
+                        <li class="done step-with-shot">
+                          <span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span>
+                          <div>
+                            <strong>发送添加通讯录邀请</strong>
+                            <p>10:27:02</p>
+                            <figure class="step-shot" aria-label="视觉 RPA 邀请发送截图">
+                              <div class="shot-window">
+                                <div class="shot-search">申请说明已填写</div>
+                                <div class="shot-empty">添加通讯录邀请已发送</div>
+                              </div>
+                              <figcaption>截图 · 邀请发送结果</figcaption>
+                            </figure>
+                          </div>
+                        </li>
+                        <li class="done final-step">
+                          <span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span>
+                          <div>
+                            <strong>回传执行结果</strong>
+                            <p>10:27:05</p>
+                            <p>已发送添加通讯录邀请，不代表客户已同意好友申请。</p>
+                            <em>任务执行完成</em>
+                          </div>
+                        </li>
+                      </ol>
+                    </div>
+                  </article>
+                </section>
+                <footer class="dock-action">
+                  <span>接单中</span>
+                  <button type="button">暂停接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="paused-running">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line">连接正常 · 最近心跳 10:24:18</p>
+                  </div>
+                  <button class="primary" type="button">开始接单</button>
+                </header>
+                <section class="task-layout">
+                  <article class="task-summary task-summary-compact">
+                    <div class="task-title-row">
+                      <div>
+                        <p class="task-id">TASK-1831</p>
+                        <h3>添加通讯录邀请</h3>
+                      </div>
+                      <span class="chip paused">暂停接单</span>
+                    </div>
+                    <p class="task-mini-meta">王先生 · 13800000110 · 张伟 · 备注短码：CJ-5739</p>
+                  </article>
+                  <article class="timeline-card focus-chain">
+                    <div class="chain-viewport">
+                      <ol class="step-list">
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>任务已领取</strong><p>10:26:10</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>环境检查完成</strong><p>10:26:13</p></div></li>
+                        <li class="current">
+                          <span><svg viewBox="0 0 24 24"><use href="#icon-step-search"></use></svg></span>
+                          <div>
+                            <strong>正在搜索客户</strong>
+                            <p>暂停接单后仍继续当前步骤。</p>
+                            <figure class="step-shot" aria-label="视觉 RPA 当前截图">
+                              <div class="shot-window">
+                                <div class="shot-search">13800000110</div>
+                                <div class="shot-empty">正在等待搜索结果</div>
+                              </div>
+                              <figcaption>当前截图 · 微信搜索中</figcaption>
+                            </figure>
+                          </div>
+                        </li>
+                      </ol>
+                    </div>
+                  </article>
+                </section>
+                <footer class="dock-action">
+                  <span>暂停接单</span>
+                  <button class="primary" type="button">开始接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="paused-empty-2">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line">连接正常 · 最近心跳 10:24:18</p>
+                  </div>
+                  <button class="primary" type="button">开始接单</button>
+                </header>
+                <div class="status-grid">
+                  <article class="status-tile">
+                    <span>当前绑定销售</span>
+                    <strong>张伟</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>Worker 状态</span>
+                    <strong class="chip paused">暂停接单</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>自动化组件</span>
+                    <strong><i class="dot online"></i>可用</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>微信状态</span>
+                    <strong><i class="dot online"></i>已连接</strong>
+                  </article>
+                </div>
+                <section class="empty-card">
+                  <h3>暂无可领取任务</h3>
+                  <p>上一条任务已结束，当前暂停接单，不会继续领取下一条任务。</p>
+                </section>
+                <footer class="dock-action">
+                  <span>暂停接单</span>
+                  <button class="primary" type="button">开始接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="offline">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line danger">连接异常 · 最近心跳 10:22:18</p>
+                  </div>
+                  <span class="chip offline">离线</span>
+                </header>
+                <article class="task-summary task-summary-compact">
+                  <div class="task-title-row">
+                    <div>
+                      <p class="task-id">TASK-1831</p>
+                      <h3>添加通讯录邀请</h3>
+                    </div>
+                    <span class="chip offline">离线</span>
+                  </div>
+                  <p class="task-mini-meta">当前步骤：正在搜索客户 · 王先生 · 13800000110 · 张伟 · 备注短码：CJ-5739</p>
+                </article>
+                <div class="status-grid">
+                  <article class="status-tile">
+                    <span>当前绑定销售</span>
+                    <strong>张伟</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>Worker 状态</span>
+                    <strong class="chip paused">接单中</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>自动化组件</span>
+                    <strong><i class="dot online"></i>可用</strong>
+                  </article>
+                  <article class="status-tile">
+                    <span>微信状态</span>
+                    <strong><i class="dot online"></i>已连接</strong>
+                  </article>
+                </div>
+                <footer class="dock-action is-offline">
+                  <span>离线</span>
+                  <button type="button" disabled>开始接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="failed">
+              <div class="workspace">
+                <header class="workspace-head">
+                  <div>
+                    <p class="connection-line">连接正常 · 最近心跳 10:24:18</p>
+                  </div>
+                  <button type="button">暂停接单</button>
+                </header>
+                <section class="result-layout">
+                  <article class="task-summary task-summary-compact">
+                    <div class="task-title-row">
+                      <div>
+                        <p class="task-id">TASK-1831</p>
+                        <h3>添加通讯录邀请</h3>
+                      </div>
+                      <span class="chip offline">失败</span>
+                    </div>
+                    <p class="task-mini-meta">手机号未找到客户 · 备注短码：CJ-5739 · 失败原因已回传任务中心</p>
+                  </article>
+                  <article class="timeline-card focus-chain">
+                    <div class="chain-viewport">
+                      <ol class="step-list">
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>任务已领取</strong><p>10:26:10</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>环境检查完成</strong><p>10:26:13</p></div></li>
+                        <li class="done"><span><svg viewBox="0 0 24 24"><use href="#icon-step-check"></use></svg></span><div><strong>打开微信桌面客户端</strong><p>10:26:15</p></div></li>
+                        <li class="error">
+                          <span><svg viewBox="0 0 24 24"><use href="#icon-step-x"></use></svg></span>
+                          <div>
+                            <strong>搜索客户失败</strong>
+                            <p>PHONE_NOT_FOUND / 手机号未找到客户。</p>
+                            <figure class="step-shot" aria-label="视觉 RPA 失败截图">
+                              <div class="shot-window">
+                                <div class="shot-search">13800000110</div>
+                                <div class="shot-empty">未找到匹配联系人</div>
+                              </div>
+                              <figcaption>截图 · 搜索失败结果</figcaption>
+                            </figure>
+                          </div>
+                        </li>
+                      </ol>
+                    </div>
+                  </article>
+                </section>
+                <footer class="dock-action">
+                  <span>接单中</span>
+                  <button type="button">暂停接单</button>
+                </footer>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="settings">
+              <div class="settings-page">
+                <header class="workspace-head">
+                  <div>
+                    <p class="eyebrow">设置</p>
+                    <h2>客户端设置</h2>
+                  </div>
+                </header>
+                <section class="settings-list">
+                  <button class="settings-row" type="button" data-jump="schedule-settings">
+                    <span>
+                      <strong>自动接单时段</strong>
+                      <em>关闭 · 09:00 至 21:00</em>
+                    </span>
+                    <svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                  </button>
+                  <button class="settings-row" type="button" data-jump="logs">
+                    <span>
+                      <strong>本机执行日志</strong>
+                      <em>查看最近 30 天，最多 1000 条本机日志</em>
+                    </span>
+                    <svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                  </button>
+                  <div class="settings-row static-row">
+                    <span>
+                      <strong>客户端版本号</strong>
+                      <em>v0.1.0</em>
+                    </span>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="schedule-settings">
+              <div class="settings-page schedule-settings-page">
+                <header class="workspace-head">
+                  <div>
+                    <p class="eyebrow">设置 / 接单时段设置</p>
+                    <h2>接单时段</h2>
+                  </div>
+                </header>
+                <section class="settings-list schedule-detail">
+                  <div class="settings-row schedule-toggle-row">
+                    <span>
+                      <strong>自动接单</strong>
+                      <em>仅在设定时间内领取新任务</em>
+                    </span>
+                    <button class="switch-control" type="button" aria-pressed="false">
+                      <span></span>
+                      关闭
+                    </button>
+                  </div>
+                  <div class="settings-row schedule-time-row">
+                    <span>
+                      <strong>接单时间</strong>
+                      <em>每天一个时间段，支持跨天</em>
+                    </span>
+                    <div class="time-range">
+                      <label>
+                        <span>开始</span>
+                        <input type="time" value="09:00" />
+                      </label>
+                      <b>至</b>
+                      <label>
+                        <span>结束</span>
+                        <input type="time" value="21:00" />
+                      </label>
+                    </div>
+                  </div>
+                  <div class="settings-note">
+                    非接单时段保持连接，但不领取新任务；执行中的任务会先完成。
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section class="screen" data-screen-view="logs">
+              <div class="logs-page">
+                <header class="workspace-head">
+                  <div>
+                    <p class="eyebrow">设置 / 本机执行日志</p>
+                    <h2>本机执行日志明细</h2>
+                  </div>
+                </header>
+                <section class="log-table" aria-label="本机执行日志">
+                  <div class="log-head"><span>时间</span><span>级别</span><span>任务</span><span>内容</span></div>
+                  <div class="log-row"><span>10:27:05</span><strong>INFO</strong><span>TASK-1831</span><p>回传执行结果：已发送添加通讯录邀请。</p></div>
+                  <div class="log-row"><span>10:26:46</span><strong>INFO</strong><span>TASK-1831</span><p>写入备注短码与申请说明。</p></div>
+                  <div class="log-row"><span>10:26:18</span><strong>INFO</strong><span>TASK-1831</span><p>搜索客户：13800000110。</p></div>
+                  <div class="log-row"><span>10:21:02</span><strong>INFO</strong><span>-</span><p>开始接单。</p></div>
+                  <div class="log-row"><span>10:18:40</span><strong>INFO</strong><span>-</span><p>绑定 Worker 成功。</p></div>
+                </section>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="./worker-workbench-apple.js?v=20260618b"></script>
+  </body>
+</html>

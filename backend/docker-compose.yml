@@ -1,0 +1,83 @@
+services:
+  api:
+    image: ${BACKEND_IMAGE:-chejin-api:0.11.6}
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: ${API_CONTAINER_NAME:-chejin-leads-api}
+    env_file:
+      - path: ${BACKEND_ENV_FILE:-.env}
+        required: false
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://chejin:chejin_password@db:5432/chejin_leads}
+      PHONE_HASH_SECRET: ${PHONE_HASH_SECRET:-dev-only-phone-hash-secret-change-before-production}
+      CONTACT_ENCRYPTION_SECRET: ${CONTACT_ENCRYPTION_SECRET:-dev-only-contact-encryption-secret-change-before-production}
+      AUTO_CREATE_TABLES: ${AUTO_CREATE_TABLES:-false}
+      DOCS_ENABLED: ${DOCS_ENABLED:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,null}
+      ADMIN_COOKIE_SECURE: ${ADMIN_COOKIE_SECURE:-false}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-dev-only-internal-service-token-change-before-production}
+      C3_OMNIAUTO_CONFIG_PATH: ${C3_OMNIAUTO_CONFIG_PATH:-/app/configs/chejin_c3_brain.json}
+      WECHAT_KNOWLEDGE_TENANT: ${WECHAT_KNOWLEDGE_TENANT:-chejin}
+      WECHAT_STORAGE_BACKEND: postgres
+      WECHAT_POSTGRES_DSN: ${WECHAT_POSTGRES_DSN:-postgresql://chejin:chejin_password@db:5432/chejin_leads}
+      WECHAT_POSTGRES_SCHEMA: ${WECHAT_POSTGRES_SCHEMA:-wechat_ai_customer_service}
+      WECHAT_POSTGRES_MIRROR_FILES: "false"
+      OPENAI_FLASH_REASONING_EFFORT: ${OPENAI_FLASH_REASONING_EFFORT:-xhigh}
+      OPENAI_PRO_REASONING_EFFORT: ${OPENAI_PRO_REASONING_EFFORT:-xhigh}
+      FEISHU_APP_ID: ${FEISHU_APP_ID:-}
+      FEISHU_APP_SECRET: ${FEISHU_APP_SECRET:-}
+      FEISHU_BASE_URL: ${FEISHU_BASE_URL:-https://open.feishu.cn}
+      FEISHU_HTTP_TIMEOUT_SECONDS: ${FEISHU_HTTP_TIMEOUT_SECONDS:-10}
+      OMNIAUTO_KNOWLEDGE_TENANT: ${WECHAT_KNOWLEDGE_TENANT:-chejin}
+      OMNIAUTO_KNOWLEDGE_SCHEMA: ${WECHAT_POSTGRES_SCHEMA:-wechat_ai_customer_service}
+      VEHICLE_IMAGE_STORAGE_ROOT: /app/data/vehicle-images
+      CLIENT_RELEASE_ARTIFACT_ROOT: /app/data/client-releases
+      CLIENT_RELEASE_PUBLIC_BASE_URL: ${CLIENT_RELEASE_PUBLIC_BASE_URL:-https://127.0.0.1:8000/api}
+      WAIT_FOR_DB: "1"
+      RUN_MIGRATIONS: "1"
+    ports:
+      - "${API_BIND_ADDRESS:-127.0.0.1}:${API_PORT:-8000}:8000"
+    volumes:
+      - chejin_vehicle_images:/app/data/vehicle-images
+      - chejin_client_releases:/app/data/client-releases
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/readyz', timeout=2).read()",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    container_name: ${DB_CONTAINER_NAME:-chejin-leads-db}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-chejin_leads}
+      POSTGRES_USER: ${POSTGRES_USER:-chejin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chejin_password}
+    ports:
+      - "${POSTGRES_BIND_ADDRESS:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - chejin_leads_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chejin} -d ${POSTGRES_DB:-chejin_leads}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  chejin_leads_pgdata:
+  chejin_vehicle_images:
+  chejin_client_releases:
